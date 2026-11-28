@@ -60,7 +60,7 @@ export default function NewExam() {
         </View>
       ) : null}
       <View style={{ flexDirection: "row", gap: space.md }}>
-        <Button tone={pages.length ? "white" : "brand"} icon="camera" label="Photo" onPress={() => add("camera")} style={{ flex: 1 }} />
+        <Button tone={pages.length ? "white" : "brand"} emoji="📷" label="Photo" onPress={() => add("camera")} style={{ flex: 1 }} />
         <Button tone="white" icon="images" label="Galerie" onPress={() => add("library")} style={{ flex: 1 }} />
       </View>
       {ready.length ? (
@@ -76,7 +76,7 @@ export default function NewExam() {
         </View>
       ) : null}
       {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
-      <Button icon="sparkles" label="Analyser ma copie" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
+      <Button emoji="✨" label="Analyser ma copie" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
     </Page>
   );
 }

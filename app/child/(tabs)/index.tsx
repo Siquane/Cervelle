@@ -235,14 +235,14 @@ export default function ChildHome() {
                   </View>
                 </View>
                 <ProgressBar value={focus.progress} tint={tint.main} track={color.line} height={10} />
-                <Button icon="flash" label="C'est parti : 5 minutes" onPress={() => go("/quiz", { revisionId: focus.id, mode: "express" })} />
+                <Button emoji="⚡" label="C'est parti : 5 minutes" onPress={() => go("/quiz", { revisionId: focus.id, mode: "express" })} />
               </Card>
             ) : (
               <Card style={{ alignItems: "center", gap: space.md, boxShadow: "0 6px 18px rgba(31,26,61,0.10)" }}>
                 <T v="body" style={{ textAlign: "center" }}>
                   Prends ta leçon en photo : Cervelle prépare des fiches et des quiz en une minute.
                 </T>
-                <Button label="Ajouter une révision" icon="camera" onPress={() => go("/revision/new")} />
+                <Button label="Ajouter une révision" emoji="📷" onPress={() => go("/revision/new")} />
               </Card>
             )}
           </Cascade>
@@ -256,12 +256,12 @@ export default function ChildHome() {
             </View>
           ) : null}
           {teachUnseen.data ? (
-            <Button tone="sky" icon="school" label={teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz !" : "Un parent a répondu à ton quiz !"} onPress={() => go("/apprends")} />
+            <Button tone="sky" emoji="🎒" label={teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz !" : "Un parent a répondu à ton quiz !"} onPress={() => go("/apprends")} />
           ) : null}
           {albumPending.data ? (
-            <Button tone="sun" icon="albums" label={`${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""} pour ton album ! 🎁`} onPress={() => go("/album")} />
+            <Button tone="sun" emoji="🃏" label={`${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""} pour ton album ! 🎁`} onPress={() => go("/album")} />
           ) : null}
-          {sunday && pride.data && !pride.data.pride.sent ? <Button tone="sun" icon="star" label="C'est dimanche : prépare ton journal de fierté !" onPress={() => go("/fierte")} /> : null}
+          {sunday && pride.data && !pride.data.pride.sent ? <Button tone="sun" emoji="🌟" label="C'est dimanche : prépare ton journal de fierté !" onPress={() => go("/fierte")} /> : null}
           {advent.data ? <AdventCard a={advent.data} onPress={() => go("/avent")} /> : null}
 
           <RoutineCard lid={lid} />
@@ -314,7 +314,7 @@ export default function ChildHome() {
                         </T>
                       </View>
                     </View>
-                    {!missions.chestOpened && missions.done === missions.total ? <Button small tone="sun" icon="gift" label="Ouvrir le coffre" loading={chest.isPending} onPress={() => chest.mutate()} /> : null}
+                    {!missions.chestOpened && missions.done === missions.total ? <Button small tone="sun" emoji="🎁" label="Ouvrir le coffre" loading={chest.isPending} onPress={() => chest.mutate()} /> : null}
                   </View>
                 </View>
               </View>
@@ -439,13 +439,13 @@ export default function ChildHome() {
 
       <BottomSheet open={allCorners} onClose={() => setCorners(false)} title="Tous mes coins">
         <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ gap: space.sm }}>
-          <Button tone="white" icon="list" label="Mes tâches" onPress={sheet(() => go("/todos"))} />
-          <Button tone="white" icon="repeat" label="Mes habitudes" onPress={sheet(() => go("/habits"))} />
-          <Button tone="white" icon="school" label="Mon programme de l'année" onPress={sheet(() => go("/programme"))} />
-          <Button tone="white" icon="calculator" label="Calcul mental" onPress={sheet(() => go("/calcul"))} />
-          <Button tone="white" icon="star" label="Mon journal de fierté" onPress={sheet(() => go("/fierte"))} />
-          {/^(3|troisi)/i.test(learner.grade.trim()) ? <Button tone="white" icon="ribbon" label="Mode Brevet" onPress={sheet(() => go("/brevet"))} /> : null}
-          <Button tone="white" icon="document-text" label="Mes interros corrigées" onPress={sheet(() => go("/exam"))} />
+          <Button tone="white" emoji="📝" label="Mes tâches" onPress={sheet(() => go("/todos"))} />
+          <Button tone="white" emoji="🔁" label="Mes habitudes" onPress={sheet(() => go("/habits"))} />
+          <Button tone="white" emoji="🎒" label="Mon programme de l'année" onPress={sheet(() => go("/programme"))} />
+          <Button tone="white" emoji="🧮" label="Calcul mental" onPress={sheet(() => go("/calcul"))} />
+          <Button tone="white" emoji="🌟" label="Mon journal de fierté" onPress={sheet(() => go("/fierte"))} />
+          {/^(3|troisi)/i.test(learner.grade.trim()) ? <Button tone="white" emoji="🏆" label="Mode Brevet" onPress={sheet(() => go("/brevet"))} /> : null}
+          <Button tone="white" emoji="📝" label="Mes interros corrigées" onPress={sheet(() => go("/exam"))} />
           {revisions.length ? (
             <>
               <T v="h3" style={{ marginTop: space.sm }}>
@@ -460,10 +460,10 @@ export default function ChildHome() {
       </BottomSheet>
 
       <BottomSheet open={menu} onClose={() => setMenu(false)} title="Menu">
-        <Button tone="white" icon="shirt" label="Habiller Cervelle" onPress={() => { setMenu(false); go("/child/shop"); }} />
-        <Button tone="white" icon="chatbubbles" label="Poser une question à Cervelle" onPress={() => { setMenu(false); go("/assistant"); }} />
-        <Button tone="white" icon="journal" label="Journal de bord" onPress={() => { setMenu(false); go("/journal"); }} />
-        <Button tone="white" icon="bulb" label="Quel élève es-tu ?" onPress={() => { setMenu(false); go("/profil"); }} />
+        <Button tone="white" emoji="👕" label="Habiller Cervelle" onPress={() => { setMenu(false); go("/child/shop"); }} />
+        <Button tone="white" emoji="💬" label="Poser une question à Cervelle" onPress={() => { setMenu(false); go("/assistant"); }} />
+        <Button tone="white" emoji="📖" label="Journal de bord" onPress={() => { setMenu(false); go("/journal"); }} />
+        <Button tone="white" emoji="💡" label="Quel élève es-tu ?" onPress={() => { setMenu(false); go("/profil"); }} />
         <Button tone="white" icon="settings" label="Réglages" onPress={() => { setMenu(false); router.push("/reglages"); }} />
         {asParent ? null : (
           <Button tone="white" icon="log-out" label="Déconnecter ce téléphone" onPress={async () => { setMenu(false); await signOut(); router.replace("/auth"); }} />

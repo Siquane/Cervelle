@@ -298,9 +298,9 @@ export default function FriendsTab() {
           ))}
         </View>
         {!asParent ? (
-          <Button icon="flash" label="Défi quiz sur une de mes leçons" onPress={() => { setDuelFor(picked); setPicked(null); }} />
+          <Button emoji="⚡" label="Défi quiz sur une de mes leçons" onPress={() => { setDuelFor(picked); setPicked(null); }} />
         ) : null}
-        <Button tone="sun" icon="trophy" label="Lancer un défi pour la semaine" loading={challenge.isPending} onPress={() => picked && challenge.mutate(picked.id)} />
+        <Button tone="sun" emoji="🏆" label="Lancer un défi pour la semaine" loading={challenge.isPending} onPress={() => picked && challenge.mutate(picked.id)} />
         {picked?.friendshipId ? <Button tone="ghost" icon="person-remove" label="Retirer de mes amis" onPress={() => unfriend.mutate(picked.friendshipId!)} /> : null}
       </BottomSheet>
     </SafeAreaView>

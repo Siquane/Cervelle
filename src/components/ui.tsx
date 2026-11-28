@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import { color, font, GUTTER, onColor, radius, reading, size, space, themed } from "../theme/tokens";
 import { useFontRefresh } from "../state/reading";
 import { Coin } from "./Coin";
-import { withEmojis } from "./Emoji";
+import { Emoji, withEmojis } from "./Emoji";
 import { motionReduced, useFill } from "./motion";
 
 type Variant = "title" | "h2" | "h3" | "body" | "bodyBold" | "small" | "label";
@@ -45,13 +45,20 @@ function readStyle(v: Variant): TextStyle | null {
   };
 }
 
+/** Hauteur de ligne sûre pour une taille de texte (pas de lettre ni d'émoji coupé). */
+export const lineFor = (fontSize: number) => Math.ceil(fontSize * 1.3);
+
 export function T({ v = "body", read = false, style, children, ...rest }: TextProps & { v?: Variant; read?: boolean; style?: StyleProp<TextStyle> }) {
   useFontRefresh();
-  const st = [textStyle(v), read ? readStyle(v) : null, style];
+  const flat = StyleSheet.flatten([textStyle(v), read ? readStyle(v) : null, style]) ?? {};
+  const fontSize = flat.fontSize ?? size.md;
+  // Une ligne trop basse pour la taille du texte coupe le haut des lettres et
+  // des illustrations (émojis en 1,15 × la taille) : jamais moins de 1,3 ×.
+  const lineHeight = Math.max(flat.lineHeight ?? 0, lineFor(fontSize));
   // Emojis become 3D images (Emoji.tsx), at the size of the letters.
   return (
-    <RNText {...rest} style={st}>
-      {withEmojis(children, StyleSheet.flatten(st)?.fontSize ?? size.md)}
+    <RNText {...rest} style={[flat, { lineHeight }]}>
+      {withEmojis(children, fontSize)}
     </RNText>
   );
 }
@@ -133,11 +140,14 @@ export function Button({
   disabled,
   style,
   small,
+  emoji,
 }: {
   label: string;
   onPress?: () => void;
   tone?: BtnTone;
   icon?: keyof typeof Ionicons.glyphMap | "coin";
+  /** Une illustration 3D (émoji de emojiImages.ts) à la place de l'icône. */
+  emoji?: string;
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -164,8 +174,8 @@ export function Button({
         <ActivityIndicator color={t.fg} />
       ) : (
         <>
-          {icon === "coin" ? <Coin size={small ? 18 : 22} /> : icon ? <Ionicons name={icon} size={small ? 18 : 22} color={t.fg} /> : null}
-          <RNText style={[styles.btnText, { fontFamily: font.textBlack }, small && { fontSize: size.sm }, { color: t.fg }]}>{withEmojis(label, small ? size.sm : size.md)}</RNText>
+          {emoji ? <Emoji e={emoji} size={small ? 22 : 28} /> : icon === "coin" ? <Coin size={small ? 18 : 22} /> : icon ? <Ionicons name={icon} size={small ? 18 : 22} color={t.fg} /> : null}
+          <RNText style={[styles.btnText, { fontFamily: font.textBlack }, small && { fontSize: size.sm }, { color: t.fg, lineHeight: lineFor(small ? size.sm : size.md) }]}>{withEmojis(label, small ? size.sm : size.md)}</RNText>
         </>
       )}
     </Pressable>

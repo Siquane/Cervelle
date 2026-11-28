@@ -91,7 +91,7 @@ export default function PrideScreen() {
       {empty ? (
         <Card style={{ gap: space.sm }}>
           <T v="body">Ta page est encore vide. Écris dans ton journal de bord ce que tu as appris aujourd'hui, et révise un peu : tout s'ajoutera ici.</T>
-          {!asParent ? <Button small tone="white" icon="journal" label="Ouvrir mon journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid } })} /> : null}
+          {!asParent ? <Button small tone="white" emoji="📖" label="Ouvrir mon journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid } })} /> : null}
         </Card>
       ) : null}
 

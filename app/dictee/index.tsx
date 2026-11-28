@@ -68,14 +68,14 @@ export default function DictationHome() {
       ) : typing ? (
         <Card style={{ gap: space.md }}>
           <Field label="Tes mots" hint="Un mot par ligne, ou séparés par des virgules." value={words} onChangeText={setWords} multiline autoCapitalize="none" autoCorrect={false} spellCheck={false} />
-          <Button icon="sparkles" label="Faire ma dictée" disabled={typed.length < 2} onPress={() => create.mutate({ words: typed })} />
+          <Button emoji="✨" label="Faire ma dictée" disabled={typed.length < 2} onPress={() => create.mutate({ words: typed })} />
           <Button small tone="ghost" label="Annuler" onPress={() => setTyping(false)} />
         </Card>
       ) : (
         <View style={{ gap: space.md }}>
-          <Button icon="camera" label="Prendre ma liste en photo" onPress={() => photo("camera")} disabled={picking} />
+          <Button emoji="📷" label="Prendre ma liste en photo" onPress={() => photo("camera")} disabled={picking} />
           <Button small tone="white" icon="images" label="Choisir dans la galerie" onPress={() => photo("library")} disabled={picking} />
-          <Button small tone="white" icon="create" label="Écrire mes mots" onPress={() => setTyping(true)} />
+          <Button small tone="white" emoji="✍" label="Écrire mes mots" onPress={() => setTyping(true)} />
         </View>
       )}
       {create.error ? <ErrorBox message={errorMessage(create.error)} /> : null}

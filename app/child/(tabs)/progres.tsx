@@ -1,4 +1,5 @@
 import { ScrollView, View } from "react-native";
+import { Emoji } from "../../../src/components/Emoji";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -203,14 +204,14 @@ export default function ProgressTab() {
         </View>
 
         <Card onPress={() => router.push({ pathname: "/profil", params: { lid } })} style={{ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: tint.soft, borderColor: tint.soft }}>
-          <T style={{ fontSize: 40 }}>{p?.emoji ?? "🧠"}</T>
+          <Emoji e={p?.emoji ?? "🧠"} size={46} />
           <View style={{ flex: 1 }}>
             <T v="bodyBold">{p ? `Tu es ${p.name.toLowerCase()}` : "Quel élève es-tu ?"}</T>
             <T v="small">{p ? "Revois tes méthodes de travail" : "10 questions pour trouver les méthodes faites pour toi"}</T>
           </View>
           <Ionicons name="chevron-forward" size={24} color={tint.dark} />
         </Card>
-        <Button tone="white" icon="journal" label="Mon journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid } })} />
+        <Button tone="white" emoji="📖" label="Mon journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid } })} />
       </ScrollView>
     </SafeAreaView>
   );

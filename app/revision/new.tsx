@@ -89,7 +89,7 @@ export default function NewRevision() {
 
       {!isPdf && pages.length < MAX_PAGES ? (
         <View style={{ gap: space.md }}>
-          <Button tone={pages.length ? "white" : "brand"} icon="camera" label={pages.length ? "Photographier une autre page" : "Prendre la leçon en photo"} onPress={() => add("camera")} disabled={picking} />
+          <Button tone={pages.length ? "white" : "brand"} emoji="📷" label={pages.length ? "Photographier une autre page" : "Prendre la leçon en photo"} onPress={() => add("camera")} disabled={picking} />
           <View style={{ flexDirection: "row", gap: space.md }}>
             <Button small tone="white" icon="images" label="Galerie" onPress={() => add("library")} disabled={picking} style={{ flex: 1 }} />
             <Button small tone="white" icon="document" label="PDF" onPress={() => add("pdf")} disabled={picking} style={{ flex: 1 }} />
@@ -104,7 +104,7 @@ export default function NewRevision() {
       </Card>
 
       {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
-      <Button label="Préparer mes fiches et mes quiz" icon="sparkles" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
+      <Button label="Préparer mes fiches et mes quiz" emoji="✨" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
       <T v="small" style={{ textAlign: "center" }}>
         Ça prend environ une minute. Tu peux fermer l'écran : la révision apparaîtra quand elle sera prête.
       </T>

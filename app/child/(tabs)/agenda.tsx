@@ -125,7 +125,7 @@ export default function AgendaTab() {
         )}
 
         <Button icon="add" label="Ajouter à mon agenda" onPress={() => router.push({ pathname: "/agenda/event", params: { lid, day } })} />
-        <Button tone="white" icon="camera" label="Importer mon emploi du temps" onPress={() => router.push({ pathname: "/agenda/import", params: { lid } })} />
+        <Button tone="white" emoji="📷" label="Importer mon emploi du temps" onPress={() => router.push({ pathname: "/agenda/import", params: { lid } })} />
         {asParent ? <Button tone="white" icon="sync" label="Synchroniser avec Passerelle" onPress={() => setSyncOpen(true)} /> : null}
       </ScrollView>
 

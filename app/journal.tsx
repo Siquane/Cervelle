@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Emoji } from "../src/components/Emoji";
 import { Pressable, View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
 import { api, errorMessage } from "../src/api/client";
@@ -86,7 +87,7 @@ export default function Journal() {
       {past.map((e) => (
         <Card key={e.day} style={{ gap: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-            <T style={{ fontSize: 24 }}>{MOODS[e.mood - 1]?.emoji}</T>
+            <Emoji e={MOODS[e.mood - 1]?.emoji} size={28} />
             <T v="bodyBold" style={{ flex: 1 }}>
               {longDate(e.day).replace(/^./, (c) => c.toUpperCase())}
             </T>

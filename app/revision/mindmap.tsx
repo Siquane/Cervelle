@@ -7,6 +7,7 @@ import { useMindMap } from "../../src/api/hooks";
 import type { MindMap } from "../../src/api/types";
 import { BottomSheet } from "../../src/components/bits";
 import { Mascot } from "../../src/components/mascot/Mascot";
+import { Emoji } from "../../src/components/Emoji";
 import { Cascade } from "../../src/components/motion";
 import { SpeakButton } from "../../src/components/VoiceButtons";
 import { Button, Card, ErrorBox, Loading, Page, T, TopBar } from "../../src/components/ui";
@@ -23,6 +24,8 @@ import { color, font, learnerColorOf, radius, space } from "../../src/theme/toke
 const TINTS = ["ciel", "menthe", "corail", "violet", "soleil", "framboise"];
 type Branch = MindMap["branches"][number];
 const TRUNK = 6;
+// Cartes faites avant les illustrations : une image par branche quand même.
+const FALLBACK = ["💡", "🔍", "📚", "🧩", "🎯", "⭐"];
 const TRUNK_X = 22;
 
 function BranchRow({ b, i, last, done, onPress }: { b: Branch; i: number; last: boolean; done: boolean; onPress: () => void }) {
@@ -41,7 +44,10 @@ function BranchRow({ b, i, last, done, onPress }: { b: Branch; i: number; last: 
         onPress={onPress}
         style={({ pressed }) => ({ flex: 1, gap: space.xs, paddingBottom: space.lg, opacity: pressed ? 0.85 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] })}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: space.xs, minHeight: 54, maxWidth: "100%", paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.lg, backgroundColor: t.fill, borderBottomWidth: 4, borderColor: t.edge }}>
+        <View style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: space.sm, minHeight: 58, maxWidth: "100%", paddingLeft: space.sm, paddingRight: space.md, paddingVertical: 6, borderRadius: radius.lg, backgroundColor: t.fill, borderBottomWidth: 4, borderColor: t.edge }}>
+          <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: color.white, alignItems: "center", justifyContent: "center" }}>
+            <Emoji e={b.emoji || FALLBACK[i % FALLBACK.length]} size={34} />
+          </View>
           <T style={{ fontFamily: font.title, fontSize: 19, color: color.white, flexShrink: 1 }}>{b.title}</T>
           {done ? <Ionicons name="checkmark-circle" size={24} color={color.white} /> : <Ionicons name="volume-high" size={20} color={color.white} />}
         </View>
@@ -87,8 +93,9 @@ export default function MindMapScreen() {
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
             <Mascot size={92} mood="happy" accessories={mastered === map.branches.length ? ["couronne_or"] : []} />
             <View style={{ flex: 1, gap: 4 }}>
-              <View style={{ alignSelf: "flex-start", maxWidth: "100%", paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.lg, backgroundColor: color.brandFill, borderBottomWidth: 4, borderColor: color.brandEdge }}>
-                <T style={{ fontFamily: font.title, fontSize: 21, color: color.white }}>{map.centre}</T>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: space.xs, alignSelf: "flex-start", maxWidth: "100%", paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.lg, backgroundColor: color.brandFill, borderBottomWidth: 4, borderColor: color.brandEdge }}>
+                {map.emoji ? <Emoji e={map.emoji} size={30} /> : null}
+                <T style={{ fontFamily: font.title, fontSize: 21, color: color.white, flexShrink: 1 }}>{map.centre}</T>
               </View>
               <T v="small">
                 {mastered ? `${mastered} branche${mastered > 1 ? "s" : ""} sur ${map.branches.length} maîtrisée${mastered > 1 ? "s" : ""}. ` : ""}Touche une branche pour l'écouter et te tester.

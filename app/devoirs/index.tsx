@@ -61,7 +61,7 @@ export default function HomeworkHome() {
         </Card>
       ) : (
         <View style={{ gap: space.md }}>
-          <Button icon="camera" label="Prendre l'exercice en photo" onPress={() => take("camera")} disabled={picking} />
+          <Button emoji="📷" label="Prendre l'exercice en photo" onPress={() => take("camera")} disabled={picking} />
           <Button small tone="white" icon="images" label="Choisir dans la galerie" onPress={() => take("library")} disabled={picking} />
         </View>
       )}

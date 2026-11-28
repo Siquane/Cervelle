@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Emoji } from "../src/components/Emoji";
 import { Alert, Pressable, View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
 import { api, errorMessage } from "../src/api/client";
@@ -88,7 +89,7 @@ export default function Habits() {
         return (
           <Card key={h.id} style={{ gap: space.md }}>
             <Pressable accessibilityRole="button" onPress={() => open(h)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-              <T style={{ fontSize: 28 }}>{h.emoji}</T>
+              <Emoji e={h.emoji} size={32} />
               <View style={{ flex: 1 }}>
                 <T v="bodyBold">{h.title}</T>
                 <T v="small">
@@ -158,7 +159,7 @@ export default function Habits() {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
           {HABIT_EMOJIS.map((e) => (
             <Pressable key={e} accessibilityRole="radio" accessibilityState={{ selected: emoji === e }} onPress={() => setEmoji(e)} style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: emoji === e ? color.brandSoft : color.bg, borderWidth: 2, borderColor: emoji === e ? color.brand : "transparent" }}>
-              <T style={{ fontSize: 22 }}>{e}</T>
+              <Emoji e={e} size={25} />
             </Pressable>
           ))}
         </View>

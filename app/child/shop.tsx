@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { FitLabel } from "../../src/components/FitLabel";
 import { Alert, Pressable, ScrollView, View, type ScrollViewInstance } from "react-native";
 import { router } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
@@ -88,9 +89,7 @@ function ItemCard({ item, tried, onTry, coins, busy, onBuy, onWear, onHow }: { i
             <Mascot size={62} />
           </Scene>
         )}
-        <T v="bodyBold" style={{ textAlign: "center", fontSize: size.sm, lineHeight: 19 }} numberOfLines={2}>
-          {item.name}
-        </T>
+        <FitLabel text={item.name} base={size.sm} style={{ fontFamily: font.textBold, color: color.ink }} />
       </Pressable>
       {action}
     </View>
@@ -201,7 +200,7 @@ export default function Shop() {
                   <View style={{ flexDirection: "row", gap: space.sm }}>
                     <Button small tone="white" icon="close" label="Enlever" onPress={() => setTrying(null)} style={{ flex: 1 }} />
                     {tried.owned ? (
-                      <Button small icon="shirt" label="Garder" loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.3 }} />
+                      <Button small emoji="👕" label="Garder" loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.3 }} />
                     ) : tried.kind !== "badge" && tried.kind !== "chemin" && tried.kind !== "avent" && tried.kind !== "tresor" && tried.onSale ? (
                       <Button small tone="sun" icon="coin" label={`Acheter · ${tried.price}`} disabled={data.coins < tried.price} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} style={{ flex: 1.3 }} />
                     ) : null}

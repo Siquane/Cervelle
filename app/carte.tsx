@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Emoji } from "../src/components/Emoji";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -104,7 +105,7 @@ function IslandCard({ island, onPress }: { island: Island; onPress: () => void }
       style={({ pressed }) => ({ borderRadius: radius.lg, backgroundColor: "rgba(255,255,255,0.08)", borderWidth: 2, borderColor: island.complete ? GOLD : "rgba(255,255,255,0.18)", padding: space.sm, opacity: pressed ? 0.9 : 1 })}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: space.xs }}>
-        <T style={{ fontSize: 22 }}>{look.emoji}</T>
+        <Emoji e={look.emoji} size={25} />
         <T style={{ flex: 1, fontFamily: font.title, fontSize: size.lg, color: "#FFFFFF" }} numberOfLines={1}>
           {island.name}
         </T>

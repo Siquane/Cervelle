@@ -68,7 +68,7 @@ function ChapterCard({ c, lid, subject }: { c: ProgrammeChapter; lid: string; su
               <ProgressBar value={r.progress} tint={color.teal} height={8} />
             </Card>
           ))}
-          <Button small tone="white" icon="camera" label={c.revisions.length ? "Ajouter un autre cours" : "Réviser ce chapitre"} onPress={() => router.push({ pathname: "/revision/new", params: { lid, subject } })} />
+          <Button small tone="white" emoji="📷" label={c.revisions.length ? "Ajouter un autre cours" : "Réviser ce chapitre"} onPress={() => router.push({ pathname: "/revision/new", params: { lid, subject } })} />
         </View>
       ) : null}
     </Card>

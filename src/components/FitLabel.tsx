@@ -7,7 +7,8 @@ import { T } from "./ui";
 // coupé en deux), sur 2 lignes au plus. On estime la largeur du plus long mot
 // (≈ 0,6 em par lettre en Atkinson ou Outfit), sans descendre sous 70 %.
 
-const EM = 0.62;
+// Mesuré sur l'écran : ≈ 0,5 em par lettre en moyenne ; 0,55 garde une marge.
+const EM = 0.55;
 
 /** Nombre de lignes du texte coupé aux espaces, à cette taille, dans `width`. */
 function linesAt(words: string[], width: number, fontSize: number): number {

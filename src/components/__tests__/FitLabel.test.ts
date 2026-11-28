@@ -13,7 +13,7 @@ describe("fitSize", () => {
     const size = fitSize("Préparer mon cartable", 90, 15);
     expect(size).toBeLessThan(15);
     expect(size).toBeGreaterThanOrEqual(10.5);
-    expect(Math.floor(90 / (size * 0.62))).toBeGreaterThanOrEqual(12);
+    expect(Math.floor(90 / (size * 0.55))).toBeGreaterThanOrEqual(12);
   });
   it("never goes below 70 %", () => {
     expect(fitSize("Anticonstitutionnellement", 60, 15)).toBe(10.5);

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Emoji } from "../src/components/Emoji";
 import { FitLabel } from "../src/components/FitLabel";
 import { Animated, Easing, Image, Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -104,7 +105,7 @@ function Flip({ k, children }: { k: string; children: React.ReactNode }) {
     <View>
       <Animated.View style={{ opacity: v.interpolate({ inputRange: [0, 0.5, 0.501, 1], outputRange: [0, 0, 1, 1] }), transform: [{ perspective: 900 }, { rotateY }] }}>{children}</Animated.View>
       <Animated.View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, opacity: back, borderRadius: radius.lg, backgroundColor: color.brandFill, alignItems: "center", justifyContent: "center", transform: [{ perspective: 900 }, { rotateY: v.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "180deg"] }) }] }}>
-        <T style={{ fontSize: 64 }}>🧠</T>
+        <Emoji e={"🧠"} size={74} />
       </Animated.View>
     </View>
   );

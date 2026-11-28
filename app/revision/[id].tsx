@@ -50,7 +50,7 @@ function BossCard({ r, lid }: { r: RevisionDetail; lid: string }) {
               : "Il arrive quand tu auras travaillé chaque notion de la leçon."}
         </T>
         {boss.ready ? (
-          <Button small tone={boss.beaten ? "white" : "brand"} icon="flash" label={boss.beaten ? "Revanche" : "Combattre"} onPress={() => router.push({ pathname: "/boss", params: { lid, revisionId: r.id } })} style={{ alignSelf: "flex-start" }} />
+          <Button small tone={boss.beaten ? "white" : "brand"} emoji="⚡" label={boss.beaten ? "Revanche" : "Combattre"} onPress={() => router.push({ pathname: "/boss", params: { lid, revisionId: r.id } })} style={{ alignSelf: "flex-start" }} />
         ) : null}
       </View>
     </Card>
@@ -85,11 +85,11 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
         <Step done={r.steps.sheets} label="Fiches de révision" detail={r.steps.sheets ? "Lues" : `${r.sheets.length} fiches à lire`} onPress={() => router.push({ pathname: "/revision/sheets", params: { lid, id: r.id } })} />
         <Step done={r.steps.quizBest !== null} label="Quiz" detail={r.steps.quizBest !== null ? `Fait · ${toReviewLabel}` : "10 questions rapides"} onPress={() => play("qcm")} />
         <Step done={r.steps.examBest !== null} label="Interro" detail={r.steps.examBest !== null ? `Faite · ${toReviewLabel}` : "15 questions de tous types"} onPress={() => play("interro")} />
-        <Button tone="white" small icon="albums" label="Fiches-questions" onPress={() => play("cartes")} style={{ marginTop: space.sm }} />
-        <Button tone="white" small icon="flash" label="Révision express · 6 questions" onPress={() => play("express")} />
-        <Button tone="white" small icon="git-network" label="Carte mentale" onPress={() => router.push({ pathname: "/revision/mindmap", params: { lid, revisionId: r.id } })} />
-        <Button tone="white" small icon="people" label="Réviser à deux" onPress={() => router.push({ pathname: "/duo/[id]", params: { id: r.id, lid } })} />
-        <Button tone="white" small icon="school" label="Apprends-le à tes parents" loading={teach.isPending} onPress={() => teach.mutate()} />
+        <Button tone="white" small emoji="🃏" label="Fiches-questions" onPress={() => play("cartes")} style={{ marginTop: space.sm }} />
+        <Button tone="white" small emoji="⚡" label="Révision express · 6 questions" onPress={() => play("express")} />
+        <Button tone="white" small emoji="🧠" label="Carte mentale" onPress={() => router.push({ pathname: "/revision/mindmap", params: { lid, revisionId: r.id } })} />
+        <Button tone="white" small emoji="🤝" label="Réviser à deux" onPress={() => router.push({ pathname: "/duo/[id]", params: { id: r.id, lid } })} />
+        <Button tone="white" small emoji="🎒" label="Apprends-le à tes parents" loading={teach.isPending} onPress={() => teach.mutate()} />
       </Card>
 
       {r.boss ? <BossCard r={r} lid={lid} /> : null}
@@ -198,7 +198,7 @@ export default function RevisionScreen() {
             {r.error}
           </T>
           <Button label="Réessayer" icon="refresh" loading={retry.isPending} onPress={() => retry.mutate()} />
-          <Button tone="white" label="Reprendre les photos" icon="camera" onPress={() => { remove.mutate(); router.replace({ pathname: "/revision/new", params: { lid } }); }} />
+          <Button tone="white" label="Reprendre les photos" emoji="📷" onPress={() => { remove.mutate(); router.replace({ pathname: "/revision/new", params: { lid } }); }} />
         </Card>
       ) : null}
       {r?.status === "ready" ? (
@@ -253,14 +253,14 @@ export default function RevisionScreen() {
           <SlideIn k={tab} direction={tab === "sheets" ? 1 : -1} style={{ gap: space.lg }}>
             {tab === "progress" ? <Progression r={r} lid={lid} /> : <SheetList r={r} lid={lid} />}
           </SlideIn>
-          <Button tone="white" icon="chatbubbles" label="Poser une question à Cervelle" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: r.id } })} />
+          <Button tone="white" emoji="💬" label="Poser une question à Cervelle" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: r.id } })} />
         </>
       ) : null}
 
       <BottomSheet open={menu} onClose={() => setMenu(false)} title="Options">
         <DateField label="Date de l'interro" value={r?.examDate ?? null} onChange={(d) => setDate.mutate(d)} />
-        {r?.status === "ready" ? <Button tone="white" icon="camera" label="Ajouter des pages à la leçon" onPress={() => { setMenu(false); router.push({ pathname: "/revision/pages", params: { lid, id } }); }} /> : null}
-        <Button tone="white" icon="document-text" label="Envoyer l'interro corrigée" onPress={() => { setMenu(false); router.push({ pathname: "/exam/new", params: { lid, revisionId: id } }); }} />
+        {r?.status === "ready" ? <Button tone="white" emoji="📷" label="Ajouter des pages à la leçon" onPress={() => { setMenu(false); router.push({ pathname: "/revision/pages", params: { lid, id } }); }} /> : null}
+        <Button tone="white" emoji="📝" label="Envoyer l'interro corrigée" onPress={() => { setMenu(false); router.push({ pathname: "/exam/new", params: { lid, revisionId: id } }); }} />
         <Button
           tone="danger"
           icon="trash"

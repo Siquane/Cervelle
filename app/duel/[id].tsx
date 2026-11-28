@@ -62,7 +62,7 @@ export default function DuelScreen() {
               <T v="bodyBold">+{r.coins} pièces</T>
             </View>
           ) : null}
-          <Button label="Retour à mes amis" icon="people" onPress={() => router.back()} style={{ alignSelf: "stretch" }} />
+          <Button label="Retour à mes amis" emoji="🤝" onPress={() => router.back()} style={{ alignSelf: "stretch" }} />
         </Card>
       ) : q ? (
         <>

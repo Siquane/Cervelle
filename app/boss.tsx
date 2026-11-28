@@ -136,7 +136,7 @@ export default function BossFight() {
           {finish.isPending ? <T v="small">Enregistrement…</T> : null}
           {finish.error ? <ErrorBox message={errorMessage(finish.error)} onRetry={() => finish.mutate()} /> : null}
         </Card>
-        {!won ? <Button tone="white" icon="document-text" label="Relire les fiches" onPress={() => router.replace({ pathname: "/revision/sheets", params: { lid, id: revisionId } })} /> : null}
+        {!won ? <Button tone="white" emoji="📝" label="Relire les fiches" onPress={() => router.replace({ pathname: "/revision/sheets", params: { lid, id: revisionId } })} /> : null}
         <Button label="Terminer" icon="checkmark" onPress={() => router.back()} />
       </Page>
     );

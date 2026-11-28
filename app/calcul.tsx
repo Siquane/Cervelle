@@ -94,7 +94,7 @@ function Intro({ s, onStart }: { s: MentalState; onStart: () => void }) {
       ) : (
         <T v="body">Tu es au plus haut niveau. Essaie de battre ton record !</T>
       )}
-      <Button icon="flash" label="C'est parti !" onPress={onStart} />
+      <Button emoji="⚡" label="C'est parti !" onPress={onStart} />
     </>
   );
 }

@@ -77,7 +77,7 @@ export default function AddPages() {
 
       {room > 0 ? (
         <View style={{ gap: space.md }}>
-          <Button tone={pages.length ? "white" : "brand"} icon="camera" label={pages.length ? "Photographier une autre page" : "Photographier une page"} onPress={() => add("camera")} disabled={picking} />
+          <Button tone={pages.length ? "white" : "brand"} emoji="📷" label={pages.length ? "Photographier une autre page" : "Photographier une page"} onPress={() => add("camera")} disabled={picking} />
           <Button small tone="white" icon="images" label="Galerie" onPress={() => add("library")} disabled={picking} />
         </View>
       ) : (
@@ -85,7 +85,7 @@ export default function AddPages() {
       )}
 
       {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
-      <Button label="Ajouter et refaire les fiches" icon="sparkles" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
+      <Button label="Ajouter et refaire les fiches" emoji="✨" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
       <T v="small" style={{ textAlign: "center" }}>
         Ça prend environ une minute. Tes anciennes fiches restent là si ça ne marche pas.
       </T>

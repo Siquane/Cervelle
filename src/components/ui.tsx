@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import { color, font, GUTTER, onColor, radius, reading, size, space, themed } from "../theme/tokens";
 import { useFontRefresh } from "../state/reading";
 import { Coin } from "./Coin";
-import { withEmojis } from "./Emoji";
+import { Emoji, withEmojis } from "./Emoji";
 import { motionReduced, useFill } from "./motion";
 
 type Variant = "title" | "h2" | "h3" | "body" | "bodyBold" | "small" | "label";
@@ -133,11 +133,14 @@ export function Button({
   disabled,
   style,
   small,
+  emoji,
 }: {
   label: string;
   onPress?: () => void;
   tone?: BtnTone;
   icon?: keyof typeof Ionicons.glyphMap | "coin";
+  /** Une illustration 3D (émoji de emojiImages.ts) à la place de l'icône. */
+  emoji?: string;
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -164,7 +167,7 @@ export function Button({
         <ActivityIndicator color={t.fg} />
       ) : (
         <>
-          {icon === "coin" ? <Coin size={small ? 18 : 22} /> : icon ? <Ionicons name={icon} size={small ? 18 : 22} color={t.fg} /> : null}
+          {emoji ? <Emoji e={emoji} size={small ? 22 : 28} /> : icon === "coin" ? <Coin size={small ? 18 : 22} /> : icon ? <Ionicons name={icon} size={small ? 18 : 22} color={t.fg} /> : null}
           <RNText style={[styles.btnText, { fontFamily: font.textBlack }, small && { fontSize: size.sm }, { color: t.fg }]}>{withEmojis(label, small ? size.sm : size.md)}</RNText>
         </>
       )}

@@ -12,7 +12,7 @@ export default function Exams() {
   const exams = useExams(lid);
   return (
     <Page header={<TopBar title="Interros corrigées" />}>
-      <Button icon="camera" label="Envoyer une interro corrigée" onPress={() => router.push({ pathname: "/exam/new", params: { lid } })} />
+      <Button emoji="📷" label="Envoyer une interro corrigée" onPress={() => router.push({ pathname: "/exam/new", params: { lid } })} />
       {exams.isLoading ? <Loading /> : null}
       {exams.error ? <ErrorBox message={errorMessage(exams.error)} onRetry={() => exams.refetch()} /> : null}
       {exams.data?.length === 0 ? <T v="body" style={{ color: color.muted }}>Pas encore d'interro corrigée. Prends ta copie en photo : Cervelle t'explique tes erreurs.</T> : null}

@@ -41,7 +41,7 @@ export default function ExamScreen() {
           <T v="body" style={{ textAlign: "center" }}>
             {e.error}
           </T>
-          <Button label="Renvoyer des photos" icon="camera" onPress={() => { remove.mutate(); router.replace({ pathname: "/exam/new", params: { lid } }); }} />
+          <Button label="Renvoyer des photos" emoji="📷" onPress={() => { remove.mutate(); router.replace({ pathname: "/exam/new", params: { lid } }); }} />
         </Card>
       ) : null}
       {a ? (
@@ -100,7 +100,7 @@ export default function ExamScreen() {
             </Card>
           ) : null}
           {e?.revisionId ? <Button tone="sun" icon="refresh" label="Revoir les notions ratées" onPress={() => router.push({ pathname: "/quiz", params: { lid, mode: "a_revoir" } })} /> : null}
-          <Button tone="white" icon="chatbubbles" label="Demander une explication" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: e?.revisionId ?? undefined } })} />
+          <Button tone="white" emoji="💬" label="Demander une explication" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: e?.revisionId ?? undefined } })} />
         </>
       ) : null}
     </Page>

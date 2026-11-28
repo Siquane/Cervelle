@@ -210,7 +210,7 @@ export default function ProgressTab() {
           </View>
           <Ionicons name="chevron-forward" size={24} color={tint.dark} />
         </Card>
-        <Button tone="white" icon="journal" label="Mon journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid } })} />
+        <Button tone="white" emoji="📖" label="Mon journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid } })} />
       </ScrollView>
     </SafeAreaView>
   );

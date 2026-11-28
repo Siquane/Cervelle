@@ -160,13 +160,13 @@ export default function ChildHome() {
         </Cascade>
 
         {teachUnseen.data ? (
-          <Button tone="sky" icon="school" label={teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz !" : "Un parent a répondu à ton quiz !"} onPress={() => router.push({ pathname: "/apprends", params: { lid } })} />
+          <Button tone="sky" emoji="🎒" label={teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz !" : "Un parent a répondu à ton quiz !"} onPress={() => router.push({ pathname: "/apprends", params: { lid } })} />
         ) : null}
         {albumPending.data ? (
-          <Button tone="sun" icon="albums" label={`${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""} pour ton album ! 🎁`} onPress={() => router.push({ pathname: "/album", params: { lid } })} />
+          <Button tone="sun" emoji="🃏" label={`${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""} pour ton album ! 🎁`} onPress={() => router.push({ pathname: "/album", params: { lid } })} />
         ) : null}
         {sunday && pride.data && !pride.data.pride.sent ? (
-          <Button tone="sun" icon="star" label="C'est dimanche : prépare ton journal de fierté !" onPress={() => router.push({ pathname: "/fierte", params: { lid } })} />
+          <Button tone="sun" emoji="🌟" label="C'est dimanche : prépare ton journal de fierté !" onPress={() => router.push({ pathname: "/fierte", params: { lid } })} />
         ) : null}
         {advent.data ? <AdventCard a={advent.data} onPress={() => router.push({ pathname: "/avent", params: { lid } })} /> : null}
 
@@ -194,7 +194,7 @@ export default function ChildHome() {
                 <T v="body">
                   <T v="bodyBold">Interro {whenLabel(urgentExam.examDate!)}</T> : {urgentExam.title}
                 </T>
-                <Button icon="flash" label="Révision express" onPress={() => router.push({ pathname: "/quiz", params: { lid, revisionId: urgentExam.id, mode: "express" } })} />
+                <Button emoji="⚡" label="Révision express" onPress={() => router.push({ pathname: "/quiz", params: { lid, revisionId: urgentExam.id, mode: "express" } })} />
               </View>
             ) : null}
             {dueReview > 0 ? (
@@ -236,7 +236,7 @@ export default function ChildHome() {
             <T v="body" style={{ textAlign: "center" }}>
               Prends ta leçon en photo : Cervelle prépare des fiches et des quiz en une minute.
             </T>
-            <Button label="Ajouter une révision" icon="camera" onPress={() => router.push({ pathname: "/revision/new", params: { lid } })} />
+            <Button label="Ajouter une révision" emoji="📷" onPress={() => router.push({ pathname: "/revision/new", params: { lid } })} />
           </Card>
         )}
 
@@ -263,7 +263,7 @@ export default function ChildHome() {
           {missions.chestOpened ? (
             <T v="small">Coffre ouvert aujourd'hui. Reviens demain pour de nouvelles missions !</T>
           ) : (
-            <Button tone="sun" icon="gift" label={missions.done === missions.total ? `Ouvrir le coffre (+${missions.chestCoins})` : "Termine tes missions pour ouvrir le coffre"} disabled={missions.done < missions.total} loading={chest.isPending} onPress={() => chest.mutate()} />
+            <Button tone="sun" emoji="🎁" label={missions.done === missions.total ? `Ouvrir le coffre (+${missions.chestCoins})` : "Termine tes missions pour ouvrir le coffre"} disabled={missions.done < missions.total} loading={chest.isPending} onPress={() => chest.mutate()} />
           )}
         </Card>
         </Cascade>
@@ -376,21 +376,21 @@ export default function ChildHome() {
             <T v="small" style={{ color: "rgba(255,255,255,0.8)" }}>
               Envoie-la à Cervelle : il t'explique tes erreurs.
             </T>
-            <Button small tone="white" icon="camera" label="Envoyer" onPress={() => router.push({ pathname: "/exam/new", params: { lid } })} style={{ alignSelf: "flex-start" }} />
+            <Button small tone="white" emoji="📷" label="Envoyer" onPress={() => router.push({ pathname: "/exam/new", params: { lid } })} style={{ alignSelf: "flex-start" }} />
           </View>
           <Mascot size={86} accessories={["lunettes"]} />
         </Card>
         </Cascade>
-        <Button tone="white" icon="school" label="Apprends-le à tes parents" onPress={() => router.push({ pathname: "/apprends", params: { lid } })} />
-        <Button tone="white" icon="albums" label="Mon album de cartes" onPress={() => router.push({ pathname: "/album", params: { lid } })} />
-        <Button tone="white" icon="map" label="Ma carte au trésor" onPress={() => router.push({ pathname: "/carte", params: { lid } })} />
-        <Button tone="white" icon="school" label="Mon programme de l'année" onPress={() => router.push({ pathname: "/programme", params: { lid } })} />
-        <Button tone="white" icon="bulb" label="Aide aux devoirs" onPress={() => router.push({ pathname: "/devoirs", params: { lid } })} />
-        <Button tone="white" icon="create" label="Dictée" onPress={() => router.push({ pathname: "/dictee", params: { lid } })} />
-        <Button tone="white" icon="calculator" label="Calcul mental" onPress={() => router.push({ pathname: "/calcul", params: { lid } })} />
-        <Button tone="white" icon="star" label="Mon journal de fierté" onPress={() => router.push({ pathname: "/fierte", params: { lid } })} />
-        {/^(3|troisi)/i.test(learner.grade.trim()) ? <Button tone="white" icon="ribbon" label="Mode Brevet" onPress={() => router.push({ pathname: "/brevet", params: { lid } })} /> : null}
-        <Button tone="white" icon="document-text" label="Mes interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid } })} />
+        <Button tone="white" emoji="🎒" label="Apprends-le à tes parents" onPress={() => router.push({ pathname: "/apprends", params: { lid } })} />
+        <Button tone="white" emoji="🃏" label="Mon album de cartes" onPress={() => router.push({ pathname: "/album", params: { lid } })} />
+        <Button tone="white" emoji="🗺" label="Ma carte au trésor" onPress={() => router.push({ pathname: "/carte", params: { lid } })} />
+        <Button tone="white" emoji="🎒" label="Mon programme de l'année" onPress={() => router.push({ pathname: "/programme", params: { lid } })} />
+        <Button tone="white" emoji="💡" label="Aide aux devoirs" onPress={() => router.push({ pathname: "/devoirs", params: { lid } })} />
+        <Button tone="white" emoji="✍" label="Dictée" onPress={() => router.push({ pathname: "/dictee", params: { lid } })} />
+        <Button tone="white" emoji="🧮" label="Calcul mental" onPress={() => router.push({ pathname: "/calcul", params: { lid } })} />
+        <Button tone="white" emoji="🌟" label="Mon journal de fierté" onPress={() => router.push({ pathname: "/fierte", params: { lid } })} />
+        {/^(3|troisi)/i.test(learner.grade.trim()) ? <Button tone="white" emoji="🏆" label="Mode Brevet" onPress={() => router.push({ pathname: "/brevet", params: { lid } })} /> : null}
+        <Button tone="white" emoji="📝" label="Mes interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid } })} />
       </ScrollView>
 
       <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: GUTTER, paddingTop: space.sm, paddingBottom: space.lg, backgroundColor: color.bg, flexDirection: "row", gap: space.sm, alignItems: "center" }}>
@@ -414,10 +414,10 @@ export default function ChildHome() {
 
       </KeyboardSafe>
       <BottomSheet open={menu} onClose={() => setMenu(false)} title="Menu">
-        <Button tone="white" icon="shirt" label="Habiller Cervelle" onPress={() => { setMenu(false); router.push({ pathname: "/child/shop", params: { lid } }); }} />
-        <Button tone="white" icon="chatbubbles" label="Poser une question à Cervelle" onPress={() => { setMenu(false); router.push({ pathname: "/assistant", params: { lid } }); }} />
-        <Button tone="white" icon="journal" label="Journal de bord" onPress={() => { setMenu(false); router.push({ pathname: "/journal", params: { lid } }); }} />
-        <Button tone="white" icon="bulb" label="Quel élève es-tu ?" onPress={() => { setMenu(false); router.push({ pathname: "/profil", params: { lid } }); }} />
+        <Button tone="white" emoji="👕" label="Habiller Cervelle" onPress={() => { setMenu(false); router.push({ pathname: "/child/shop", params: { lid } }); }} />
+        <Button tone="white" emoji="💬" label="Poser une question à Cervelle" onPress={() => { setMenu(false); router.push({ pathname: "/assistant", params: { lid } }); }} />
+        <Button tone="white" emoji="📖" label="Journal de bord" onPress={() => { setMenu(false); router.push({ pathname: "/journal", params: { lid } }); }} />
+        <Button tone="white" emoji="💡" label="Quel élève es-tu ?" onPress={() => { setMenu(false); router.push({ pathname: "/profil", params: { lid } }); }} />
         <Button tone="white" icon="settings" label="Réglages" onPress={() => { setMenu(false); router.push("/reglages"); }} />
         {asParent ? null : (
           <Button tone="white" icon="log-out" label="Déconnecter ce téléphone" onPress={async () => { setMenu(false); await signOut(); router.replace("/auth"); }} />

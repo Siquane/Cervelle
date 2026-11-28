@@ -75,12 +75,12 @@ export default function ImportTimetable() {
           ) : null}
           {pages.length < MAX ? (
             <View style={{ flexDirection: "row", gap: space.md }}>
-              <Button tone={pages.length ? "white" : "brand"} icon="camera" label="Photo" onPress={() => add("camera")} style={{ flex: 1 }} />
+              <Button tone={pages.length ? "white" : "brand"} emoji="📷" label="Photo" onPress={() => add("camera")} style={{ flex: 1 }} />
               <Button tone="white" icon="images" label="Galerie" onPress={() => add("library")} style={{ flex: 1 }} />
             </View>
           ) : null}
           {read.error ? <ErrorBox message={errorMessage(read.error)} /> : null}
-          <Button label="Lire mon emploi du temps" icon="sparkles" disabled={!pages.length} loading={read.isPending} onPress={() => read.mutate()} />
+          <Button label="Lire mon emploi du temps" emoji="✨" disabled={!pages.length} loading={read.isPending} onPress={() => read.mutate()} />
           {read.isPending ? (
             <T v="small" style={{ textAlign: "center" }}>
               Cervelle lit ta photo… ça prend quelques secondes.

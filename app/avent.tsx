@@ -202,7 +202,7 @@ export default function AdventScreen() {
               ) : null}
             </View>
           </View>
-          {st.revise ? <Button tone="sun" icon="book" label="Faire une révision" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} /> : null}
+          {st.revise ? <Button tone="sun" emoji="📚" label="Faire une révision" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} /> : null}
 
           <View style={{ gap: space.sm }}>
             {rows.map((row, i) => (

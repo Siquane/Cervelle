@@ -607,7 +607,9 @@ export interface Dictation {
 
 export interface MindMap {
   centre: string;
-  branches: { title: string; notionIds: string[]; ideas: string[] }[];
+  /** Illustration 3D choisie par l'IA (absente sur les premières cartes). */
+  emoji?: string;
+  branches: { title: string; emoji?: string; notionIds: string[]; ideas: string[] }[];
 }
 
 export interface MentalProblem {

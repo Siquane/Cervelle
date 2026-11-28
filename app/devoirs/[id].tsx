@@ -58,7 +58,7 @@ function QuestionCard({ q, lid, id }: { q: Question; lid: string; id: string }) 
       ) : (
         <>
           {q.hintsLeft > 0 ? (
-            <Button small tone="white" icon="bulb" label={q.hints.length ? "Un autre indice" : "Un indice"} loading={hint.isPending} onPress={() => hint.mutate()} />
+            <Button small tone="white" emoji="💡" label={q.hints.length ? "Un autre indice" : "Un indice"} loading={hint.isPending} onPress={() => hint.mutate()} />
           ) : (
             <T v="small">Tu as vu tous les indices. Essaie, puis demande à un adulte si tu bloques.</T>
           )}

@@ -53,7 +53,7 @@ export default function Brevet() {
                   </T>
                 </View>
               </View>
-              <Button small tone="white" icon="document-text" label="Nouveau sujet type" loading={create.isPending && create.variables === s.key} disabled={create.isPending} onPress={() => create.mutate(s.key)} />
+              <Button small tone="white" emoji="📝" label="Nouveau sujet type" loading={create.isPending && create.variables === s.key} disabled={create.isPending} onPress={() => create.mutate(s.key)} />
             </Card>
           ))}
           {create.error ? <ErrorBox message={errorMessage(create.error)} /> : null}

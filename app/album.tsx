@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FitLabel } from "../src/components/FitLabel";
 import { Animated, Easing, Image, Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { errorMessage } from "../src/api/client";
@@ -60,9 +61,7 @@ function CardTile({ card, onPress }: { card: AlbumCard; onPress: () => void }) {
     >
       {/* Pas encore trouvée : l'ombre de l'animal. */}
       <Image source={CARD_IMAGES[card.id]} style={{ width: 64, height: 64, tintColor: owned ? undefined : color.faint, opacity: owned ? 1 : 0.35 }} resizeMode="contain" />
-      <T numberOfLines={1} style={{ fontFamily: font.textBold, fontSize: 13, color: owned ? color.ink : color.faint }}>
-        {owned ? card.name : "???"}
-      </T>
+      <FitLabel text={owned ? card.name : "???"} base={13} style={{ fontFamily: font.textBold, color: owned ? color.ink : color.faint }} />
       {card.count > 1 ? (
         <View style={{ position: "absolute", top: 4, right: 4, backgroundColor: color.brandFill, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
           <T style={{ fontFamily: font.textBold, fontSize: 11, color: color.white }}>×{card.count}</T>

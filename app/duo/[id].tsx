@@ -99,7 +99,7 @@ export default function Duo() {
               style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, paddingHorizontal: 16, fontFamily: font.text, fontSize: size.md, color: color.ink }}
             />
           ))}
-          <Button icon="people" label="C'est parti" disabled={!names[1].trim()} onPress={() => setPhase("handoff")} />
+          <Button emoji="🤝" label="C'est parti" disabled={!names[1].trim()} onPress={() => setPhase("handoff")} />
         </Card>
       ) : null}
 

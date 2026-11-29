@@ -66,9 +66,9 @@ export const WARDROBE: Record<string, Item> = {
   bonnet_noel: {
     // D'un bord à l'autre de la tête ; la pointe retombe à droite.
     shapes: [
-      { kind: "path", d: "M 30 82 C 28 48 64 26 106 24 C 146 22 176 36 186 58 C 189 66 189 74 186 80 L 175 76 C 174 68 171 61 166 56 C 168 62 169 68 168 74 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 44.6 76 C 43 42 71.8 20 105.4 18 C 137.4 16 161.4 30 169.4 52 C 171.8 60 171.8 68 169.4 74 L 160.6 70 C 159.8 62 157.4 55 153.4 50 C 155 56 155.8 62 155 68 Z", fill: "#E5484D", ...st },
       { kind: "path", d: HAT_BAND, fill: "#FFFFFF", ...st },
-      { kind: "circle", cx: 188, cy: 86, r: 10, fill: "#FFFFFF", ...st },
+      { kind: "circle", cx: 171, cy: 80, r: 10, fill: "#FFFFFF", ...st },
     ],
   },
   citrouille: {
@@ -91,11 +91,11 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: CROWN, fill: "#DDEBFF", ...st },
       { kind: "path", d: HAT_BAND, fill: "#B9D2F5", ...st },
-      { kind: "path", d: "M 97 34 L 103 22 L 109 34 L 103 44 Z", fill: "#3D8BFD", ...st },
-      { kind: "circle", cx: 62, cy: 71, r: 5, fill: "#FF5C8A", ...st },
-      { kind: "circle", cx: 103, cy: 65, r: 5, fill: "#3D8BFD", ...st },
-      { kind: "circle", cx: 144, cy: 70, r: 5, fill: "#3DD486", ...st },
-      { kind: "path", d: "M 103 8 L 103 0 M 66 24 L 66 17 M 140 24 L 140 17", fill: "none", stroke: "#FFFFFF", strokeWidth: 3 },
+      { kind: "path", d: "M 98.2 28 L 103 16 L 107.8 28 L 103 38 Z", fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 70.2, cy: 65, r: 5, fill: "#FF5C8A", ...st },
+      { kind: "circle", cx: 103, cy: 59, r: 5, fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 135.8, cy: 64, r: 5, fill: "#3DD486", ...st },
+      { kind: "path", d: "M 103 2 L 103 -6 M 73.4 18 L 73.4 11 M 132.6 18 L 132.6 11", fill: "none", stroke: "#FFFFFF", strokeWidth: 3 },
     ],
   },
 
@@ -103,10 +103,10 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: CROWN, fill: "#FFC23D", ...st },
       { kind: "path", d: HAT_BAND, fill: "#E0A21E", ...st },
-      ...[[30, 34], [66, 24], [103, 8], [140, 24], [176, 34]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 6, fill: "#FFE58A", ...st })),
-      { kind: "circle", cx: 103, cy: 65, r: 5, fill: "#E5484D", ...st },
-      { kind: "circle", cx: 62, cy: 71, r: 3.5, fill: "#3D8BFD", ...st },
-      { kind: "circle", cx: 144, cy: 70, r: 3.5, fill: "#3D8BFD", ...st },
+      ...[[44.6, 28], [73.4, 18], [103, 2], [132.6, 18], [161.4, 28]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 6, fill: "#FFE58A", ...st })),
+      { kind: "circle", cx: 103, cy: 59, r: 5, fill: "#E5484D", ...st },
+      { kind: "circle", cx: 70.2, cy: 65, r: 3.5, fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 135.8, cy: 64, r: 3.5, fill: "#3D8BFD", ...st },
     ],
   },
 

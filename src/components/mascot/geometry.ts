@@ -62,7 +62,7 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
 
   couronne: {
     // Assez large pour couvrir le haut de la tête.
-    shapes: [{ kind: "path", d: "M 56 56 L 62 13 L 85 34 L 103 3 L 121 34 L 144 13 L 150 56 Z", fill: "#FFC23D", stroke: INK, strokeWidth: 4 }],
+    shapes: [{ kind: "path", d: "M 54 62 L 62 13 L 85 34 L 103 3 L 121 34 L 144 13 L 152 62 Q 103 38 54 62 Z", fill: "#FFC23D", stroke: INK, strokeWidth: 4 }],
   },
   toque: {
     // Toque de chef : un haut gonflé en nuage avec des plis, posé derrière un

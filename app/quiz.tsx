@@ -1,6 +1,6 @@
 import { useStopSpeakingOnLeave } from "../src/lib/voice";
 import { useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
@@ -8,7 +8,10 @@ import { api, errorMessage } from "../src/api/client";
 import { cardsKey, learnerPath, useRefreshLearner } from "../src/api/hooks";
 import type { AnswerResult, Question, QuizMode, SessionResult } from "../src/api/types";
 import { MasteryTag } from "../src/components/bits";
+import { Coin } from "../src/components/Coin";
+import { Emoji } from "../src/components/Emoji";
 import { Mascot } from "../src/components/mascot/Mascot";
+import { SpeakButton } from "../src/components/VoiceButtons";
 import { Reaction, StarBurst } from "../src/components/motion";
 import { QuestionView, type Answer } from "../src/components/QuestionView";
 import { Button, Card, ErrorBox, Loading, Page, ProgressBar, T, TopBar } from "../src/components/ui";
@@ -16,7 +19,7 @@ import { MODE_LABEL } from "../src/lib/format";
 import { useLid } from "../src/lib/lid";
 import { isNetworkError, queueOffline, withOffline } from "../src/lib/offline";
 import { syncNotifications } from "../src/lib/notifications";
-import { color, font, space } from "../src/theme/tokens";
+import { color, font, radius, space } from "../src/theme/tokens";
 
 function Feedback({ r, mode }: { r: AnswerResult; mode: string }) {
   const selfGraded = mode === "cartes";
@@ -58,6 +61,8 @@ export default function Quiz() {
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<AnswerResult | null>(null);
   const [score, setScore] = useState({ correct: 0, total: 0, coins: 0 });
+  // Chaque réponse, pour le bilan par notion à la fin.
+  const [log, setLog] = useState<{ notionId: string; notionTitle: string; correct: boolean }[]>([]);
   const [summary, setSummary] = useState<SessionResult | null>(null);
   const startedAt = useRef(Date.now());
 
@@ -74,9 +79,10 @@ export default function Quiz() {
         return { correct, expected: "", explanation: "", comment: "", mastery: correct ? "mastered" : "review", coins: 0, xp: 0, levelUp: null };
       }
     },
-    onSuccess: (r) => {
+    onSuccess: (r, { q }) => {
       setResult(r);
       setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), total: s.total + 1, coins: s.coins + r.coins }));
+      setLog((l) => [...l, { notionId: q.notionId, notionTitle: q.notionTitle, correct: r.correct }]);
     },
   });
   const finish = useMutation({
@@ -133,63 +139,229 @@ export default function Quiz() {
 
   if (done) {
     const pct = score.total ? Math.round((score.correct / score.total) * 100) : 0;
-    // Learning first: what is understood and what is left to review; the mark comes second, small.
+    // L'apprentissage d'abord : les notions comprises et celles à revoir ; la note vient après, en petit.
     const left = score.total - score.correct;
-    const great = left === 0;
+    const notions = new Map<string, { title: string; ok: boolean }>();
+    for (const e of log) notions.set(e.notionId, { title: e.notionTitle, ok: (notions.get(e.notionId)?.ok ?? true) && e.correct });
+    const learned = [...notions.values()].filter((n) => n.ok);
+    const toReview = [...notions.entries()].filter(([, n]) => !n.ok);
+    const name = summary?.learner.name;
+    const fan = log.slice(0, 5);
     return (
       <Page header={<TopBar title={title} />}>
-        <Card style={{ alignItems: "center", gap: space.md, paddingVertical: space.xl }}>
-          <Mascot size={160} mood={great ? "wow" : "happy"} accessories={summary?.learner.equipped ?? []} />
-          <T v="h2" style={{ textAlign: "center" }}>
-            {great ? "Tout est compris, bravo !" : "Bien travaillé !"}
-          </T>
-          <T v="body" style={{ textAlign: "center" }}>
-            Tu as travaillé {score.total} question{score.total > 1 ? "s" : ""}.{" "}
-            {great ? "Tu sais tout ce qui était demandé." : `Il te reste ${left} question${left > 1 ? "s" : ""} à revoir : c'est comme ça qu'on apprend.`}
-          </T>
-          <T v="small">
-            {score.correct} réponse{score.correct > 1 ? "s" : ""} juste{score.correct > 1 ? "s" : ""} sur {score.total}
-            {mode === "interro" ? ` · ${Math.round(pct / 5)}/20` : ""}
-          </T>
-          <View style={{ flexDirection: "row", gap: space.lg }}>
-            <T v="bodyBold" style={{ color: color.sunDark }}>
-              +{score.coins + (summary?.session.coins ?? 0)} pièces
-            </T>
-            {summary?.streakIncreased ? <T v="bodyBold" style={{ color: color.sunDark }}>🔥 {summary.learner.streak} jour{summary.learner.streak > 1 ? "s" : ""} d'affilée</T> : null}
+        {/* Les cartes travaillées, en éventail, et Cervelle épatée. */}
+        <View style={{ height: 150, alignItems: "center", justifyContent: "flex-end" }}>
+          {fan.map((e, i) => {
+            const mid = (fan.length - 1) / 2;
+            return (
+              <View key={i} style={{ position: "absolute", top: 10, width: 74, height: 100, borderRadius: 16, backgroundColor: e.correct ? color.greenSoft : color.sunSoft, borderWidth: 2, borderColor: color.line, alignItems: "center", justifyContent: "center", transform: [{ translateX: (i - mid) * 44 }, { rotate: `${(i - mid) * 11}deg` }] }}>
+                <Ionicons name={e.correct ? "checkmark-circle" : "refresh-circle"} size={30} color={e.correct ? color.green : color.sunDark} />
+              </View>
+            );
+          })}
+          <View style={{ position: "absolute", right: 0, bottom: -6 }}>
+            <Mascot size={92} mood="wow" accessories={summary?.learner.equipped ?? []} />
           </View>
-          {finish.isPending ? <T v="small">Enregistrement…</T> : null}
-          {finish.error ? <ErrorBox message={errorMessage(finish.error)} onRetry={() => finish.mutate()} /> : null}
-        </Card>
-        {score.correct < score.total ? <Button tone="sun" icon="refresh" label="Revoir mes erreurs" onPress={() => router.replace({ pathname: "/quiz", params: { lid, mode: "a_revoir" } })} /> : null}
+        </View>
+        <View style={{ alignItems: "center", gap: 2 }}>
+          <T v="h2" style={{ textAlign: "center" }}>
+            {name ? `Tu as bien travaillé, ${name} !` : "Tu as bien travaillé !"}
+          </T>
+          <T v="body" style={{ textAlign: "center", color: color.muted }}>
+            {score.total} carte{score.total > 1 ? "s" : ""} travaillée{score.total > 1 ? "s" : ""}
+          </T>
+        </View>
+        <View style={{ flexDirection: "row", gap: space.md }}>
+          <View style={{ flex: 1, borderRadius: radius.lg, backgroundColor: color.greenSoft, padding: space.md, gap: 2 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <Ionicons name="checkmark-circle" size={24} color={color.green} />
+              <T v="title" style={{ color: color.green }}>
+                {score.correct}
+              </T>
+            </View>
+            <T v="bodyBold">carte{score.correct > 1 ? "s" : ""} que tu sais</T>
+          </View>
+          <View style={{ flex: 1, borderRadius: radius.lg, backgroundColor: color.sunSoft, padding: space.md, gap: 2 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <Ionicons name="refresh-circle" size={24} color={color.sunDark} />
+              <T v="title" style={{ color: color.sunDark }}>
+                {left}
+              </T>
+            </View>
+            <T v="bodyBold">carte{left > 1 ? "s" : ""} à revoir</T>
+          </View>
+        </View>
+        {learned.length ? (
+          <Card style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
+            <Emoji e="🧠" size={34} />
+            <View style={{ flex: 1 }}>
+              <T v="bodyBold">
+                Tu as appris {learned.length} notion{learned.length > 1 ? "s" : ""}
+              </T>
+              <T v="small" numberOfLines={2}>
+                {learned.map((n) => n.title).join(" · ")}
+              </T>
+            </View>
+            <MasteryTag value="mastered" compact />
+          </Card>
+        ) : null}
+        {toReview.length ? (
+          <Card style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
+            <Emoji e="🔁" size={34} />
+            <View style={{ flex: 1 }}>
+              <T v="bodyBold">
+                {toReview.length} notion{toReview.length > 1 ? "s" : ""} à revoir
+              </T>
+              <T v="small" numberOfLines={2}>
+                {toReview.map(([, n]) => n.title).join(" · ")}
+              </T>
+            </View>
+            <MasteryTag value="review" compact />
+          </Card>
+        ) : null}
+        <View style={{ flexDirection: "row", gap: space.md }}>
+          <Card style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: space.sm, padding: space.md }}>
+            <Coin size={22} />
+            <T v="bodyBold">+{score.coins + (summary?.session.coins ?? 0)} pièces</T>
+          </Card>
+          {summary?.streakIncreased ? (
+            <Card style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: space.sm, padding: space.md }}>
+              <Emoji e="🔥" size={22} />
+              <T v="bodyBold">
+                {summary.learner.streak} jour{summary.learner.streak > 1 ? "s" : ""} d'affilée
+              </T>
+            </Card>
+          ) : null}
+        </View>
+        <T v="small" style={{ textAlign: "center" }}>
+          {score.correct} réponse{score.correct > 1 ? "s" : ""} juste{score.correct > 1 ? "s" : ""} sur {score.total}
+          {mode === "interro" ? ` · ${Math.round(pct / 5)}/20` : ""}
+        </T>
+        {finish.isPending ? <T v="small" style={{ textAlign: "center" }}>Enregistrement…</T> : null}
+        {finish.error ? <ErrorBox message={errorMessage(finish.error)} onRetry={() => finish.mutate()} /> : null}
+        {toReview.length ? (
+          <Button
+            tone="sun"
+            icon="albums"
+            label={`Rejouer ${left > 1 ? `les ${left} cartes` : "la carte"}`}
+            onPress={() => router.replace({ pathname: "/quiz", params: { lid, mode, ...(revisionId ? { revisionId } : {}), notionIds: toReview.map(([id]) => id).join(",") } })}
+          />
+        ) : null}
         <Button label="Terminer" icon="checkmark" onPress={() => router.back()} />
       </Page>
     );
   }
 
-  return (
-    <Page
-      header={<TopBar title={title} />}
-      footer={
-        result ? (
-          <View style={{ padding: 20 }}>
-            <Button label={index + 1 === questions.length ? "Voir mon score" : "Continuer"} icon="arrow-forward" onPress={() => { setResult(null); answer.reset(); setIndex(index + 1); }} />
-          </View>
-        ) : null
-      }
-    >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
-        <View style={{ flex: 1 }}>
-          <ProgressBar value={(index / questions.length) * 100} tint={color.brand} />
+  // La carte se retourne : verte si tu la sais, violette si on la reverra.
+  const flipped = result && mode !== "cartes";
+  const back = flipped ? (
+    <Reaction good={result.correct}>
+      <View style={{ minHeight: 210, borderRadius: 28, backgroundColor: result.correct ? color.greenFill : QUIZ_VIOLET, borderBottomWidth: 6, borderColor: result.correct ? "#015C2E" : "#3F2394", padding: space.lg, gap: space.md, transform: [{ rotate: result.correct ? "-1.5deg" : "1.5deg" }] }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+          <Ionicons name={result.correct ? "checkmark-circle" : "bulb"} size={28} color={color.white} />
+          <T v="h3" style={{ flex: 1, color: color.white }}>
+            {result.correct ? "Tu la sais !" : "Presque ! On la reverra"}
+          </T>
+          <SpeakButton id={`r-${q.id}`} text={[result.correct ? "" : `La réponse : ${result.expected}`, result.comment, result.explanation].filter(Boolean).join(". ")} />
         </View>
-        <T v="bodyBold" style={{ fontVariant: ["tabular-nums"] }}>
-          {index + 1}/{questions.length}
-        </T>
+        {!result.correct && result.expected ? (
+          <View style={{ borderRadius: radius.md, backgroundColor: "rgba(255,255,255,0.16)", padding: space.md }}>
+            <T v="small" style={{ color: "rgba(255,255,255,0.9)" }}>
+              La réponse
+            </T>
+            <T read v="bodyBold" style={{ color: color.white }}>
+              {result.expected}
+            </T>
+          </View>
+        ) : null}
+        {result.comment ? (
+          <T read v="body" style={{ color: color.white }}>
+            {result.comment}
+          </T>
+        ) : null}
+        {result.explanation ? (
+          <T read v="body" style={{ color: color.white }}>
+            {result.explanation}
+          </T>
+        ) : null}
+        <View style={{ flex: 1 }} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <Ionicons name="sync" size={14} color="rgba(255,255,255,0.9)" />
+          <T v="small" style={{ color: "rgba(255,255,255,0.9)" }}>
+            {result.mastery === "mastered" ? "Rangée dans « Je sais »" : result.correct ? "Encore une fois et elle est maîtrisée" : "Rangée dans « À revoir »"}
+          </T>
+        </View>
       </View>
-      <T v="label">{q.notionTitle}</T>
-      <QuestionView q={q} mode={mode} locked={!!result || answer.isPending} verdict={result} onAnswer={(a) => answer.mutate({ q, a })} />
+      {result.correct ? <StarBurst k={result.expected} now /> : null}
+    </Reaction>
+  ) : undefined;
+  const typed = q.type === "courte" || q.type === "trous";
+  const hint = typed ? "Écris ta réponse, ou dis-la au micro !" : q.type === "ordre" ? "Touche les éléments dans le bon ordre." : "Choisis ta réponse : la carte va se retourner !";
+  const footer = result ? (
+    <View style={{ paddingHorizontal: 20, paddingTop: space.md, paddingBottom: 20, gap: space.md, backgroundColor: result.correct ? color.greenSoft : color.sunSoft, borderTopLeftRadius: 28, borderTopRightRadius: 28 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+        <Mascot size={64} mood={result.correct ? "wow" : "sad"} />
+        <View style={{ flex: 1, backgroundColor: color.card, borderRadius: 18, borderBottomLeftRadius: 6, paddingHorizontal: space.md, paddingVertical: space.sm }}>
+          <T v="body">
+            <T v="bodyBold" style={{ color: result.correct ? color.green : color.sunDark }}>
+              {result.correct ? "Bravo ! " : "Presque ! "}
+            </T>
+            {mode === "cartes" ? (result.correct ? "Tu la savais." : "On la reverra bientôt.") : result.correct ? "Tu la sais." : "Lis le dos de la carte, on la reverra."}
+          </T>
+        </View>
+        {result.coins ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <Coin size={20} />
+            <T v="bodyBold">+{result.coins}</T>
+          </View>
+        ) : null}
+      </View>
+      <Button
+        tone={result.correct ? "teal" : "sun"}
+        icon="arrow-forward"
+        label={index + 1 === questions.length ? "Voir ce que j'ai appris" : result.correct ? "Carte suivante" : "J'ai compris"}
+        onPress={() => {
+          setResult(null);
+          answer.reset();
+          setIndex(index + 1);
+        }}
+      />
+    </View>
+  ) : (
+    <View style={{ flexDirection: "row", alignItems: "flex-end", gap: space.sm, paddingHorizontal: 20, paddingBottom: space.md }}>
+      <Mascot size={64} />
+      <View style={{ flex: 1, backgroundColor: color.card, borderWidth: 1, borderColor: color.line, borderRadius: 18, borderBottomLeftRadius: 6, padding: space.md, marginBottom: space.sm }}>
+        <T v="body">{hint}</T>
+      </View>
+    </View>
+  );
+
+  return (
+    <Page header={<QuizBar index={index} total={questions.length} />} footer={footer}>
+      <QuestionView q={q} mode={mode} locked={!!result || answer.isPending} verdict={result} onAnswer={(a) => answer.mutate({ q, a })} frame={mode === "cartes" ? undefined : { index: index + 1, total: questions.length, back }} />
       {answer.isPending ? <T v="small">Correction…</T> : null}
       {answer.error ? <ErrorBox message={errorMessage(answer.error)} onRetry={() => answer.reset()} /> : null}
-      {result ? <Feedback r={result} mode={mode} /> : null}
+      {result && mode === "cartes" ? <Feedback r={result} mode={mode} /> : null}
     </Page>
+  );
+}
+
+/** Un violet assez foncé pour du texte blanc, dans les deux thèmes. */
+const QUIZ_VIOLET = "#5B34C9";
+
+/** En haut : fermer, et une fine barre qui avance avec les cartes. */
+function QuizBar({ index, total }: { index: number; total: number }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: 20, paddingVertical: space.md }}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Quitter le quiz" hitSlop={10} onPress={() => router.back()}>
+        <Ionicons name="close" size={28} color={color.muted} />
+      </Pressable>
+      <View style={{ flex: 1 }}>
+        <ProgressBar value={(index / total) * 100} tint={color.ink} track={color.line} height={6} />
+      </View>
+      <T v="small" style={{ fontFamily: font.textBold, fontVariant: ["tabular-nums"] }}>
+        {Math.min(index + 1, total)} sur {total}
+      </T>
+    </View>
   );
 }

@@ -40,6 +40,13 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false): Shape[] {
   ];
 }
 
+// Bas des chapeaux et des couronnes : une bande de 14 qui suit la tête, d'un
+// bord à l'autre (x 48 → 158). Haut de la bande : TOP, bas : BOTTOM.
+export const HAT_TOP = "M 45.4 53 C 73 34 133 30.4 160.6 48";
+export const HAT_BAND = `${HAT_TOP} L 160.6 62 C 133 44.4 73 48 45.4 67 Z`;
+/** Une couronne : la bande, et 5 pointes qui montent (la plus haute au milieu). */
+export const CROWN = "M 45.4 67 C 73 48 133 44.4 160.6 62 L 162.1 47.9 L 156.3 4.2 L 143.1 28.9 L 130 -4.4 L 116.2 20.3 L 103 -19 L 89.8 21 L 76 -3 L 62.9 31 L 49.7 7 L 43.9 53 Z";
+
 /** Accessory drawings, keyed by shop item id. `behindFace` ones go under the eyes. */
 export type Shape =
   | { kind: "path"; d: string; fill: string; stroke?: string; strokeWidth?: number }
@@ -61,7 +68,11 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
   },
 
   couronne: {
-    shapes: [{ kind: "path", d: "M 70 54 L 74 20 L 90 38 L 103 12 L 116 38 L 132 20 L 136 54 Z", fill: "#FFC23D", stroke: INK, strokeWidth: 4 }],
+    // D'un bord à l'autre de la tête, le bas arrondi comme la tête.
+    shapes: [
+      { kind: "path", d: CROWN, fill: "#FFC23D", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: HAT_BAND, fill: "#E0A21E", stroke: INK, strokeWidth: 4 },
+    ],
   },
   toque: {
     // Toque de chef : un haut gonflé en nuage avec des plis, posé derrière un

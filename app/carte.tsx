@@ -95,28 +95,78 @@ function IslandArt({ island }: { island: Island }) {
   );
 }
 
-function IslandCard({ island, onPress }: { island: Island; onPress: () => void }) {
-  const look = LOOK[island.id];
+// Une île vue de haut sur la carte (viewBox 0 0 120 96).
+const BLOB = "M10 46 C4 20 30 2 60 6 C88 2 116 16 112 44 C120 70 94 92 62 88 C30 96 2 76 10 46 Z";
+const STEP = 118;
+
+/** Les îles reliées par un chemin en pointillés, en zigzag au milieu de l'écran ; le bateau de Cervelle près de l'île en cours. */
+function IslandPath({ islands, here, onOpen }: { islands: Island[]; here: Island | null; onOpen: (i: Island) => void }) {
+  const [w, setW] = useState(0);
+  const pos = islands.map((_, i) => ({ x: w / 2 + (i % 2 === 0 ? 1 : -1) * Math.min(80, w * 0.21), y: 62 + i * STEP }));
+  const height = 62 + islands.length * STEP;
+  const d = pos.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `C ${pos[i - 1].x} ${pos[i - 1].y + STEP / 2}, ${p.x} ${p.y - STEP / 2}, ${p.x} ${p.y}`)).join(" ");
+  const hi = here ? islands.findIndex((i) => i.id === here.id) : -1;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${island.name} : ${island.explored} lieux sur ${island.spots}${island.complete ? ", île explorée" : ""}`}
-      onPress={onPress}
-      style={({ pressed }) => ({ borderRadius: radius.lg, backgroundColor: "rgba(255,255,255,0.08)", borderWidth: 2, borderColor: island.complete ? GOLD : "rgba(255,255,255,0.18)", padding: space.sm, opacity: pressed ? 0.9 : 1 })}
-    >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: space.xs }}>
-        <Emoji e={look.emoji} size={25} />
-        <T style={{ flex: 1, fontFamily: font.title, fontSize: size.lg, color: "#FFFFFF" }} numberOfLines={1}>
-          {island.name}
-        </T>
-        <View style={{ backgroundColor: island.complete ? GOLD : "rgba(255,255,255,0.16)", borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 }}>
-          <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: island.complete ? INK : "#FFFFFF" }}>{island.complete ? "Explorée !" : `${island.explored}/${island.spots}`}</T>
-        </View>
-      </View>
-      <View style={{ height: 156, marginTop: space.xs }}>
-        <IslandArt island={island} />
-      </View>
-    </Pressable>
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height }}>
+      {w ? (
+        <>
+          <Svg width={w} height={height} style={{ position: "absolute" }}>
+            <Path d={d} stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={4} strokeDasharray="2 12" strokeLinecap="round" fill="none" />
+          </Svg>
+          {islands.map((isl, i) => {
+            const look = LOOK[isl.id];
+            const fog = isl.explored === 0;
+            const p = pos[i];
+            return (
+              <Pressable
+                key={isl.id}
+                accessibilityRole="button"
+                accessibilityLabel={`${isl.name} : ${fog ? "dans le brouillard" : `${isl.explored} lieux sur ${isl.spots}`}${isl.complete ? ", île explorée" : ""}`}
+                onPress={() => onOpen(isl)}
+                style={{ position: "absolute", left: p.x - 64, top: p.y - 52, width: 128, alignItems: "center" }}
+              >
+                <View style={{ width: 120, height: 96, alignItems: "center", justifyContent: "center" }}>
+                  <Svg width={120} height={96} viewBox="0 0 120 96" style={{ position: "absolute" }}>
+                    <Path d={BLOB} fill="#F3E2B3" />
+                    <G transform="translate(6,6) scale(0.9)">
+                      <Path d={BLOB} fill={look.green} stroke={look.dark} strokeWidth={2.5} />
+                    </G>
+                    {fog ? (
+                      <G opacity={0.94}>
+                        <Ellipse cx={60} cy={50} rx={48} ry={32} fill="#FFFFFF" />
+                      </G>
+                    ) : null}
+                  </Svg>
+                  <View style={{ opacity: fog ? 0.35 : 1 }}>
+                    <Emoji e={look.emoji} size={38} />
+                  </View>
+                  {isl.complete ? (
+                    <View style={{ position: "absolute", right: 2, top: 0 }}>
+                      <Emoji e="🎁" size={28} />
+                    </View>
+                  ) : null}
+                </View>
+                <T numberOfLines={2} style={{ fontFamily: font.textBold, fontSize: 13, color: "#FFFFFF", textAlign: "center", textShadowColor: "rgba(0,0,0,0.35)", textShadowRadius: 2 }}>
+                  {isl.name}
+                </T>
+                <View style={{ marginTop: 2, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: isl.complete ? GOLD : "#FFFFFF" }}>
+                  <T style={{ fontFamily: font.textBold, fontSize: 12, color: isl.complete ? INK : fog ? "#5E5794" : look.dark }}>{isl.complete ? "Explorée !" : fog ? "Dans le brouillard" : `${isl.explored}/${isl.spots}`}</T>
+                </View>
+              </Pressable>
+            );
+          })}
+          {hi >= 0 ? (
+            // Le bateau de Cervelle, à côté de l'île en cours (côté mer).
+            <View pointerEvents="none" style={{ position: "absolute", left: pos[hi].x + (hi % 2 === 0 ? -150 : 66), top: pos[hi].y - 30, alignItems: "center" }}>
+              <Mascot size={54} accessories={["chapeau_pirate"]} />
+              <Svg width={70} height={24} viewBox="0 0 70 24" style={{ marginTop: -10 }}>
+                <Path d="M2 4 H68 L56 22 H14 Z" fill="#B8733A" stroke="#7A4A20" strokeWidth={2} />
+              </Svg>
+            </View>
+          ) : null}
+        </>
+      ) : null}
+    </View>
   );
 }
 
@@ -138,8 +188,8 @@ export default function TreasureMapScreen() {
   }, [m]);
 
   const found = m ? m.islands.reduce((n, i) => n + i.explored, 0) : 0;
-  // Les îles les plus avancées d'abord, celles pas encore commencées ensuite.
-  const islands = m ? [...m.islands].sort((a, b) => Number(b.explored > 0) - Number(a.explored > 0)) : [];
+  // L'île où est Cervelle : la plus avancée pas encore explorée (sinon la première).
+  const here = m ? ([...m.islands].filter((i) => !i.complete).sort((a, b) => b.explored - a.explored)[0] ?? m.islands[0]) : null;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: SEA }} edges={["top", "left", "right"]}>
@@ -163,30 +213,52 @@ export default function TreasureMapScreen() {
       ) : null}
 
       {m ? (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: GUTTER, paddingBottom: 60, gap: space.md }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: "rgba(255,255,255,0.1)", borderRadius: radius.lg, padding: space.md }}>
-            <Mascot size={78} accessories={["chapeau_pirate", "loupe"]} />
-            <View style={{ flex: 1, gap: 4 }}>
-              <T style={{ fontFamily: font.title, fontSize: size.lg, color: "#FFFFFF" }}>
-                {found ? `${found} lieu${found > 1 ? "x" : ""} découvert${found > 1 ? "s" : ""}` : "À l'aventure !"}
-              </T>
-              <T style={{ color: SOFT, fontSize: size.sm }}>Chaque notion « Maîtrisé » chasse un nuage. Découvre 12 lieux et le coffre de l'île s'ouvre !</T>
-              {m.completeCount ? (
-                <T style={{ color: GOLD, fontFamily: font.textBold, fontSize: size.sm }}>
-                  {m.completeCount} île{m.completeCount > 1 ? "s" : ""} explorée{m.completeCount > 1 ? "s" : ""}
+        <>
+          <ScrollView contentContainerStyle={{ paddingHorizontal: GUTTER, paddingBottom: 130, gap: space.md }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: "rgba(255,255,255,0.1)", borderRadius: radius.lg, padding: space.md }}>
+              <Mascot size={64} accessories={["chapeau_pirate", "loupe"]} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <T style={{ fontFamily: font.title, fontSize: size.lg, color: "#FFFFFF" }}>
+                  {found ? `${found} lieu${found > 1 ? "x" : ""} découvert${found > 1 ? "s" : ""}` : "À l'aventure !"}
                 </T>
-              ) : null}
+                <T style={{ color: SOFT, fontSize: size.sm }}>Chaque notion « Maîtrisé » chasse un nuage. 12 lieux et le coffre de l'île s'ouvre !</T>
+              </View>
             </View>
-          </View>
-          {islands.map((i) => (
-            <IslandCard key={i.id} island={i} onPress={() => setOpen(i)} />
-          ))}
-        </ScrollView>
+            <IslandPath islands={m.islands} here={here} onOpen={setOpen} />
+          </ScrollView>
+          {/* L'île en cours, toujours visible en bas. */}
+          {here ? (
+            <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: GUTTER, paddingBottom: space.lg, paddingTop: space.xl }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={`${here.name} : ${here.explored} lieux sur ${here.spots}`} onPress={() => setOpen(here)} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: "#FFFFFF", borderRadius: radius.lg, padding: space.md, opacity: pressed ? 0.92 : 1, boxShadow: "0 6px 18px rgba(0,0,0,0.25)" })}>
+                <Emoji e={LOOK[here.id].emoji} size={36} />
+                <View style={{ flex: 1, gap: 6 }}>
+                  <View style={{ flexDirection: "row", alignItems: "baseline", gap: space.sm }}>
+                    <T style={{ flex: 1, fontFamily: font.textBold, fontSize: size.md, color: INK }} numberOfLines={1}>
+                      {here.name}
+                    </T>
+                    <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: LOOK[here.id].dark }}>
+                      {here.explored}/{here.spots} lieux
+                    </T>
+                  </View>
+                  <View style={{ height: 8, borderRadius: 4, backgroundColor: "#E3E6EF" }}>
+                    <View style={{ height: 8, borderRadius: 4, width: `${(here.explored / here.spots) * 100}%`, backgroundColor: LOOK[here.id].dark }} />
+                  </View>
+                </View>
+                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: "#BC0F54", alignItems: "center", justifyContent: "center" }}>
+                  <Ionicons name="chevron-forward" size={22} color="#FFFFFF" />
+                </View>
+              </Pressable>
+            </View>
+          ) : null}
+        </>
       ) : null}
 
       <BottomSheet open={!!open} onClose={() => setOpen(null)} title={open ? `${LOOK[open.id].emoji} ${open.name}` : ""}>
         {open ? (
           <View style={{ gap: space.sm }}>
+            <View style={{ height: 150, borderRadius: radius.lg, backgroundColor: SEA, padding: space.xs }}>
+              <IslandArt island={open} />
+            </View>
             <T v="bodyBold">Matière : {SUBJECTS[open.id]}</T>
             {open.found.length ? (
               <>

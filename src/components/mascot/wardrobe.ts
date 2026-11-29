@@ -6,6 +6,7 @@
 // layer « face »: under the eyes. Default: on top of everything.
 
 import type { Shape } from "./geometry";
+import { CROWN, HAT_BAND } from "./geometry";
 
 const INK = "#1F1A3D";
 const st = { stroke: INK, strokeWidth: 4 };
@@ -63,10 +64,11 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   bonnet_noel: {
+    // D'un bord à l'autre de la tête ; la pointe retombe à droite.
     shapes: [
-      { kind: "path", d: "M 60 62 C 66 22 120 8 150 26 C 168 38 176 56 178 70 L 160 66 C 150 50 140 46 132 46 C 140 54 144 60 146 66 Z", fill: "#E5484D", ...st },
-      { kind: "circle", cx: 180, cy: 74, r: 11, fill: "#FFFFFF", ...st },
-      { kind: "rect", x: 52, y: 56, width: 102, height: 18, rx: 9, fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 49.7 55 C 48.3 21 74.6 -1 105.2 -3.1 C 134.4 -6.6 156.3 6.2 163.6 27.8 C 165.8 35.7 165.8 43.7 163.6 49.8 L 155.5 46.3 C 154.8 38.3 152.6 31.4 149 26.6 C 150.4 32.5 151.2 38.5 150.4 44.5 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: HAT_BAND, fill: "#FFFFFF", ...st },
+      { kind: "circle", cx: 165, cy: 55.8, r: 10, fill: "#FFFFFF", ...st },
     ],
   },
   citrouille: {
@@ -87,25 +89,27 @@ export const WARDROBE: Record<string, Item> = {
   },
   couronne_diamant: {
     shapes: [
-      { kind: "path", d: "M 66 56 L 70 18 L 88 36 L 103 6 L 118 36 L 136 18 L 140 56 Z", fill: "#DDEBFF", ...st },
-      { kind: "path", d: "M 98 40 L 103 30 L 108 40 L 103 48 Z", fill: "#3D8BFD", ...st },
-      { kind: "circle", cx: 78, cy: 46, r: 5, fill: "#FF5C8A", ...st },
-      { kind: "circle", cx: 128, cy: 46, r: 5, fill: "#3DD486", ...st },
-      { kind: "path", d: "M 70 18 L 70 12 M 136 18 L 136 12 M 103 6 L 103 -2", fill: "none", stroke: "#FFFFFF", strokeWidth: 3 },
+      { kind: "path", d: CROWN, fill: "#DDEBFF", ...st },
+      { kind: "path", d: HAT_BAND, fill: "#B9D2F5", ...st },
+      { kind: "path", d: "M 98.6 7 L 103 -5 L 107.4 6.8 L 103 17 Z", fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 73, cy: 44, r: 5, fill: "#FF5C8A", ...st },
+      { kind: "circle", cx: 103, cy: 38, r: 5, fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 133, cy: 41.4, r: 5, fill: "#3DD486", ...st },
+      { kind: "path", d: "M 103 -19 L 103 -27 M 76 -3 L 76 -10 M 130 -4.4 L 130 -11.4", fill: "none", stroke: "#FFFFFF", strokeWidth: 3 },
     ],
   },
+
   couronne_or: {
     shapes: [
-      { kind: "path", d: "M 66 56 L 70 16 L 88 36 L 103 4 L 118 36 L 136 16 L 140 56 Z", fill: "#FFC23D", ...st },
-      { kind: "path", d: "M 68 46 C 92 52 114 52 138 46 L 140 56 C 114 62 92 62 66 56 Z", fill: "#E0A21E", ...st },
-      { kind: "circle", cx: 70, cy: 14, r: 6, fill: "#FFE58A", ...st },
-      { kind: "circle", cx: 103, cy: 2, r: 6, fill: "#FFE58A", ...st },
-      { kind: "circle", cx: 136, cy: 14, r: 6, fill: "#FFE58A", ...st },
-      { kind: "circle", cx: 103, cy: 51, r: 5, fill: "#E5484D", ...st },
-      { kind: "circle", cx: 83, cy: 51, r: 3.5, fill: "#3D8BFD", ...st },
-      { kind: "circle", cx: 123, cy: 51, r: 3.5, fill: "#3D8BFD", ...st },
+      { kind: "path", d: CROWN, fill: "#FFC23D", ...st },
+      { kind: "path", d: HAT_BAND, fill: "#E0A21E", ...st },
+      ...[[49.7, 7], [76, -3], [103, -19], [130, -4.4], [156.3, 4.2]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 6, fill: "#FFE58A", ...st })),
+      { kind: "circle", cx: 103, cy: 38, r: 5, fill: "#E5484D", ...st },
+      { kind: "circle", cx: 73, cy: 44, r: 3.5, fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 133, cy: 41.4, r: 3.5, fill: "#3D8BFD", ...st },
     ],
   },
+
   explorateur: {
     shapes: [
       { kind: "ellipse", cx: 103, cy: 58, rx: 70, ry: 12, fill: "#B8865A", ...st },

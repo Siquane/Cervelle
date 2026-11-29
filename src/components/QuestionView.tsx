@@ -1,5 +1,5 @@
 import { MicButton, SpeakButton } from "./VoiceButtons";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Pressable, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { Question } from "../api/types";
@@ -11,9 +11,20 @@ import { Button, T } from "./ui";
 
 export type Answer = string | string[];
 
-function Choice({ label, state, onPress, letter }: { label: string; letter?: string; state: "idle" | "picked" | "right" | "wrong"; onPress?: () => void }) {
+function Choice({ label, state, onPress, letter, tile }: { label: string; letter?: string; state: "idle" | "picked" | "right" | "wrong"; onPress?: () => void; tile?: boolean }) {
   const bg = { idle: color.card, picked: color.skySoft, right: color.greenSoft, wrong: color.redSoft }[state];
   const border = { idle: color.line, picked: color.sky, right: color.green, wrong: color.red }[state];
+  if (tile) {
+    // Une grosse tuile (réponses courtes, 2 par ligne).
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: state !== "idle" }} onPress={onPress} disabled={!onPress} style={{ flex: 1, minHeight: 96, borderRadius: 22, borderWidth: 2, borderBottomWidth: 5, borderColor: border, backgroundColor: bg, alignItems: "center", justifyContent: "center", padding: space.md }}>
+        <T read v="h3" style={{ textAlign: "center" }}>
+          {label}
+        </T>
+        {state === "right" ? <Ionicons name="checkmark-circle" size={24} color={color.green} style={{ position: "absolute", top: 8, right: 8 }} /> : state === "wrong" ? <Ionicons name="close-circle" size={24} color={color.red} style={{ position: "absolute", top: 8, right: 8 }} /> : null}
+      </Pressable>
+    );
+  }
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: state !== "idle" }} onPress={onPress} disabled={!onPress} style={{ minHeight: 60, borderRadius: radius.md, borderWidth: 2, borderBottomWidth: 4, borderColor: border, backgroundColor: bg, flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md }}>
       {letter ? (
@@ -29,7 +40,10 @@ function Choice({ label, state, onPress, letter }: { label: string; letter?: str
   );
 }
 
-export function QuestionView({ q, onAnswer, locked, verdict, mode }: { q: Question; onAnswer: (a: Answer) => void; locked: boolean; verdict: { correct: boolean } | null; mode: string }) {
+/** In a quiz: the question sits on a card (notion, number), and `back` replaces it once answered (the card turns over). */
+export type CardFrame = { index: number; total: number; back?: ReactNode };
+
+export function QuestionView({ q, onAnswer, locked, verdict, mode, frame }: { q: Question; onAnswer: (a: Answer) => void; locked: boolean; verdict: { correct: boolean } | null; mode: string; frame?: CardFrame }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [order, setOrder] = useState<string[]>([]);
@@ -83,16 +97,24 @@ export function QuestionView({ q, onAnswer, locked, verdict, mode }: { q: Questi
     case "qcm":
       return (
         <View style={{ gap: space.md }}>
-          <Prompt q={q} extra={q.choices!.map((c, i) => `${"ABCDE"[i]} : ${c}`)} />
-          {q.choices!.map((c, i) => (
-            <Choice key={i} letter={"ABCDE"[i]} label={c} state={stateOf(String(i))} onPress={locked ? undefined : () => pick(String(i))} />
-          ))}
+          <Prompt q={q} frame={frame} extra={q.choices!.map((c, i) => `${"ABCDE"[i]} : ${c}`)} />
+          {frame && q.choices!.length === 4 && q.choices!.every((c) => c.length <= 18) ? (
+            [0, 2].map((row) => (
+              <View key={row} style={{ flexDirection: "row", gap: space.md }}>
+                {[row, row + 1].map((i) => (
+                  <Choice key={i} tile label={q.choices![i]} state={stateOf(String(i))} onPress={locked ? undefined : () => pick(String(i))} />
+                ))}
+              </View>
+            ))
+          ) : (
+            q.choices!.map((c, i) => <Choice key={i} letter={"ABCDE"[i]} label={c} state={stateOf(String(i))} onPress={locked ? undefined : () => pick(String(i))} />)
+          )}
         </View>
       );
     case "vrai_faux":
       return (
         <View style={{ gap: space.md }}>
-          <Prompt q={q} extra={["Vrai ou faux ?"]} />
+          <Prompt q={q} frame={frame} extra={["Vrai ou faux ?"]} />
           <View style={{ flexDirection: "row", gap: space.md }}>
             <View style={{ flex: 1 }}>
               <Choice label="Vrai" state={stateOf("vrai")} onPress={locked ? undefined : () => pick("vrai")} />
@@ -107,7 +129,7 @@ export function QuestionView({ q, onAnswer, locked, verdict, mode }: { q: Questi
       const remaining = q.items!.filter((it) => !order.includes(it));
       return (
         <View style={{ gap: space.md }}>
-          <Prompt q={q} extra={q.items!} />
+          <Prompt q={q} frame={frame} extra={q.items!} />
           <T v="small">Touche les éléments dans le bon ordre.</T>
           <View style={{ gap: space.sm, minHeight: 40 }}>
             {order.map((it, i) => (
@@ -136,7 +158,7 @@ export function QuestionView({ q, onAnswer, locked, verdict, mode }: { q: Questi
       // courte / trous: type the answer, or say it (🎤).
       return (
         <View style={{ gap: space.md }}>
-          <Prompt q={q} />
+          <Prompt q={q} frame={frame} />
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
           <TextInput
             value={text}
@@ -160,8 +182,39 @@ export function QuestionView({ q, onAnswer, locked, verdict, mode }: { q: Questi
 }
 
 /** The question, with a 🔊 button that reads it (and the choices) aloud. */
-function Prompt({ q, extra = [] }: { q: Question; extra?: string[] }) {
+function Prompt({ q, extra = [], frame }: { q: Question; extra?: string[]; frame?: CardFrame }) {
   const said = q.type === "trous" ? q.prompt.replace(/_{3,}/g, " … ") : q.prompt;
+  if (frame) {
+    // La question sur une carte (deux cartes dessous pour faire un paquet) ; une fois répondue, elle se retourne.
+    return (
+      <View style={{ marginBottom: space.md }}>
+        <View style={{ position: "absolute", left: 22, right: 22, top: 14, bottom: -14, borderRadius: 28, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, opacity: 0.6 }} />
+        <View style={{ position: "absolute", left: 11, right: 11, top: 7, bottom: -7, borderRadius: 28, borderWidth: 2, borderColor: color.line, backgroundColor: color.card }} />
+        {frame.back ?? (
+          <View style={{ minHeight: 210, borderRadius: 28, borderWidth: 2, borderBottomWidth: 6, borderColor: color.line, backgroundColor: color.card, padding: space.lg, gap: space.md }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1, backgroundColor: color.brandSoft, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 4 }}>
+                <Ionicons name="pricetag" size={14} color={color.brand} />
+                <T v="small" numberOfLines={1} style={{ color: color.brand, fontFamily: font.textBold, flexShrink: 1 }}>
+                  {q.notionTitle}
+                </T>
+              </View>
+              <View style={{ flex: 1 }} />
+              <SpeakButton id={`q-${q.id}`} text={[said, ...extra].join(". ")} />
+            </View>
+            {q.type === "trous" ? <BlankPrompt prompt={q.prompt} big /> : <T read v="title">{q.prompt}</T>}
+            <View style={{ flex: 1 }} />
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <Ionicons name="layers" size={14} color={color.muted} />
+              <T v="small">
+                Carte {frame.index} sur {frame.total}
+              </T>
+            </View>
+          </View>
+        )}
+      </View>
+    );
+  }
   return (
     <View style={{ flexDirection: "row", alignItems: "flex-start", gap: space.sm }}>
       <View style={{ flex: 1 }}>{q.type === "trous" ? <BlankPrompt prompt={q.prompt} /> : <T read v="h3">{q.prompt}</T>}</View>
@@ -170,12 +223,12 @@ function Prompt({ q, extra = [] }: { q: Question; extra?: string[] }) {
   );
 }
 
-function BlankPrompt({ prompt }: { prompt: string }) {
+function BlankPrompt({ prompt, big }: { prompt: string; big?: boolean }) {
   const [before, after] = splitBlank(prompt);
   return (
-    <T read v="h3">
+    <T read v={big ? "title" : "h3"}>
       {before}
-      <T read v="h3" style={{ color: color.brand }}>
+      <T read v={big ? "title" : "h3"} style={{ color: color.brand }}>
         {" ____ "}
       </T>
       {after}

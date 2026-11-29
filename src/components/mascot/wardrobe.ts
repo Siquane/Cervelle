@@ -66,7 +66,8 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: "M 60 62 C 66 22 120 8 150 26 C 168 38 176 56 178 70 L 160 66 C 150 50 140 46 132 46 C 140 54 144 60 146 66 Z", fill: "#E5484D", ...st },
       { kind: "circle", cx: 180, cy: 74, r: 11, fill: "#FFFFFF", ...st },
-      { kind: "rect", x: 52, y: 56, width: 102, height: 18, rx: 9, fill: "#FFFFFF", ...st },
+      // Le bord en fourrure, arrondi comme la tête.
+      { kind: "path", d: "M 50 64 C 72 46 134 44 158 58 C 164 62 164 72 158 76 C 134 62 74 64 54 80 C 46 78 44 68 50 64 Z", fill: "#FFFFFF", ...st },
     ],
   },
   citrouille: {

@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { FitLabel } from "../../src/components/FitLabel";
-import { Alert, Pressable, ScrollView, View, type ScrollViewInstance } from "react-native";
+import { Alert, Pressable, ScrollView, View } from "react-native";
 import { router } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
@@ -8,22 +8,22 @@ import { api, errorMessage } from "../../src/api/client";
 import { learnerPath, useRefreshLearner, useShop } from "../../src/api/hooks";
 import type { ShopItem, ShopSlot } from "../../src/api/types";
 import { BottomSheet, Stat } from "../../src/components/bits";
-import { Chip } from "../../src/components/Chip";
+import { Coin } from "../../src/components/Coin";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { Scene } from "../../src/components/mascot/Scene";
-import { Button, Card, ErrorBox, Loading, Page, T, TopBar } from "../../src/components/ui";
+import { Button, ErrorBox, Loading, Page, T, TopBar } from "../../src/components/ui";
 import { shortDate } from "../../src/lib/format";
 import { useLid } from "../../src/lib/lid";
 import { color, font, radius, size, space, themed } from "../../src/theme/tokens";
 
-const RAYONS: { slot: ShopSlot; label: string }[] = [
-  { slot: "tete", label: "Tête" },
-  { slot: "visage", label: "Visage" },
-  { slot: "cou", label: "Cou" },
-  { slot: "tenue", label: "Tenue" },
-  { slot: "main", label: "Dans la main" },
-  { slot: "couleur", label: "Couleurs" },
-  { slot: "decor", label: "Décors" },
+const RAYONS: { slot: ShopSlot; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { slot: "tete", label: "Tête", icon: "happy" },
+  { slot: "visage", label: "Visage", icon: "glasses" },
+  { slot: "cou", label: "Cou", icon: "ribbon" },
+  { slot: "tenue", label: "Tenue", icon: "shirt" },
+  { slot: "main", label: "Main", icon: "hand-left" },
+  { slot: "couleur", label: "Couleurs", icon: "color-palette" },
+  { slot: "decor", label: "Décors", icon: "image" },
 ];
 
 const KIND_ORDER = { normal: 0, saison: 1, legendaire: 2, badge: 3, chemin: 4, avent: 5, tresor: 6 } as const;
@@ -53,91 +53,75 @@ function nextDate(md: string): string {
   return shortDate(`${y}-${md}`);
 }
 
-function ItemCard({ item, tried, onTry, coins, busy, onBuy, onWear, onHow }: { item: ShopItem; tried: boolean; onTry: () => void; coins: number; busy: boolean; onBuy: () => void; onWear: () => void; onHow: () => void }) {
-  const tag = item.kind === "normal" ? null : KIND_TAG[item.kind];
-  const preview = item.slot === "decor" ? null : [item.id];
-  let action: React.ReactNode;
-  if (item.owned) {
-    action = <Button small tone={item.equipped ? "teal" : "white"} icon={item.equipped ? "checkmark" : "shirt"} label={item.equipped ? "Porté" : "Mettre"} loading={busy} disabled={item.equipped && item.id === "rose"} onPress={onWear} />;
-  } else if (item.kind === "badge" || item.kind === "chemin" || item.kind === "avent" || item.kind === "tresor") {
-    // Won, not bought: the button says exactly how (a sheet with the full sentence).
-    action = <Button small tone="white" icon={item.kind === "badge" ? "lock-closed" : item.kind === "avent" ? "gift" : item.kind === "tresor" ? "map" : "star"} label="Comment l'avoir ?" onPress={onHow} />;
-  } else if (!item.onSale && item.season) {
-    action = (
-      <T v="small" style={{ minHeight: 40, textAlignVertical: "center", textAlign: "center", fontSize: 12 }}>
-        Revient le {nextDate(item.season[0])}
+/** Won, not bought (badge, chemin d'étoiles, Avent, carte au trésor). */
+const won = (item: ShopItem) => item.kind === "badge" || item.kind === "chemin" || item.kind === "avent" || item.kind === "tresor";
+
+/** A small tile of the shelf: Cervelle wearing the item, its name, and its price or state. Touch to try it on. */
+function Tile({ item, tried, onTry }: { item: ShopItem; tried: boolean; onTry: () => void }) {
+  const tag = item.kind === "normal" || item.kind === "saison" ? null : KIND_TAG[item.kind];
+  let foot: React.ReactNode;
+  if (item.equipped) {
+    foot = (
+      <T v="small" style={{ color: color.teal, fontFamily: font.textBold, fontSize: 12 }}>
+        Porté
       </T>
     );
+  } else if (item.owned) {
+    foot = <T v="small" style={{ fontSize: 12 }}>À toi</T>;
+  } else if (tag) {
+    foot = (
+      <View style={{ backgroundColor: tag.bg, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
+        <T v="small" numberOfLines={1} style={{ color: tag.fg, fontFamily: font.textBold, fontSize: 10 }}>
+          {item.kind === "legendaire" ? tag.label : item.kind === "badge" ? "Badge" : "À gagner"}
+        </T>
+      </View>
+    );
+  } else if (!item.onSale && item.season) {
+    foot = <T v="small" style={{ fontSize: 11, textAlign: "center" }}>Le {nextDate(item.season[0])}</T>;
   } else {
-    action = <Button small tone="sun" label={`${item.price}`} icon="coin" disabled={coins < item.price} loading={busy} onPress={onBuy} />;
+    foot = (
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
+        <Coin size={14} />
+        <T v="small" style={{ fontFamily: font.textBold, color: color.ink, fontSize: 13 }}>
+          {item.price}
+        </T>
+      </View>
+    );
   }
+  const locked = !item.owned && (won(item) || (!item.onSale && !!item.season));
   return (
-    <View style={{ width: "48%", alignItems: "center", gap: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: color.card, borderWidth: 2, borderColor: tried ? color.brand : item.equipped ? color.teal : color.line }}>
-      {tag ? (
-        <View style={{ position: "absolute", top: 8, left: 8, backgroundColor: tag.bg, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2, zIndex: 2 }}>
-          <T v="small" numberOfLines={1} style={{ color: tag.fg, fontFamily: font.textBold, fontSize: 11 }}>
-            {tag.label}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Essayer : ${item.name}`}
+      accessibilityState={{ selected: tried }}
+      onPress={onTry}
+      style={({ pressed }) => ({ width: "23%", flexGrow: 1, maxWidth: "25%", alignItems: "center", gap: 2, paddingVertical: space.sm, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: color.card, borderWidth: tried ? 3 : 1, borderColor: tried ? color.brand : color.line, opacity: pressed ? 0.8 : 1 })}
+    >
+      {item.equipped ? (
+        <View style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: color.tealFill, alignItems: "center", justifyContent: "center", zIndex: 2 }}>
+          <Ionicons name="checkmark" size={14} color={color.white} />
+        </View>
+      ) : locked ? (
+        <View style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: color.chip, alignItems: "center", justifyContent: "center", zIndex: 2 }}>
+          <Ionicons name="lock-closed" size={12} color={color.muted} />
+        </View>
+      ) : item.kind === "saison" ? (
+        <View style={{ position: "absolute", top: 4, left: 4, backgroundColor: color.sunSoft, borderRadius: radius.pill, paddingHorizontal: 5, zIndex: 2 }}>
+          <T v="small" style={{ color: color.sunDark, fontFamily: font.textBold, fontSize: 10 }}>
+            Saison
           </T>
         </View>
       ) : null}
-      {/* Touching the picture or the name tries the item on; the button below buys or wears it. */}
-      <Pressable accessibilityRole="button" accessibilityLabel={`Essayer : ${item.name}`} onPress={onTry} style={{ alignSelf: "stretch", alignItems: "center", gap: space.sm }}>
-        {preview ? (
-          <Mascot size={86} accessories={preview} />
-        ) : (
-          <Scene equipped={[item.id]} width="100%" height={84} radius={radius.md}>
-            <Mascot size={62} />
-          </Scene>
-        )}
-        <FitLabel text={item.name} base={size.sm} style={{ fontFamily: font.textBold, color: color.ink }} />
-      </Pressable>
-      {action}
-    </View>
-  );
-}
-
-/**
- * The shelves (Tête, Visage…) in a row that scrolls sideways. Round arrows on
- * the edges show there is more to see, and scroll when touched.
- */
-function RayonRow({ slot, onPick }: { slot: ShopSlot; onPick: (s: ShopSlot) => void }) {
-  const ref = useRef<ScrollViewInstance>(null);
-  const [x, setX] = useState(0);
-  const [view, setView] = useState(0);
-  const [content, setContent] = useState(0);
-  const more = content - view - x > 4;
-  const back = x > 4;
-  const arrow = (side: "left" | "right") => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={side === "right" ? "Voir les autres rayons" : "Revenir aux premiers rayons"}
-      hitSlop={8}
-      onPress={() => ref.current?.scrollTo({ x: side === "right" ? Math.min(x + view * 0.7, content - view) : Math.max(0, x - view * 0.7), animated: true })}
-      style={{ position: "absolute", top: 0, bottom: 0, [side]: 0, justifyContent: "center" }}
-    >
-      <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: color.brandSoft, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: color.bg }}>
-        <Ionicons name={side === "right" ? "chevron-forward" : "chevron-back"} size={22} color={color.brand} />
-      </View>
+      {item.slot === "decor" ? (
+        <Scene equipped={[item.id]} width={64} height={56} radius={10}>
+          <Mascot size={40} />
+        </Scene>
+      ) : (
+        <Mascot size={62} accessories={[item.id]} />
+      )}
+      <FitLabel text={item.name} base={12} style={{ fontFamily: font.textBold, color: color.ink }} />
+      {foot}
     </Pressable>
-  );
-  return (
-    <View onLayout={(e) => setView(e.nativeEvent.layout.width)}>
-      <ScrollView
-        ref={ref}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: space.sm, paddingRight: 44 }}
-        onContentSizeChange={(w) => setContent(w)}
-        onScroll={(e) => setX(e.nativeEvent.contentOffset.x)}
-        scrollEventThrottle={32}
-      >
-        {RAYONS.map((r) => (
-          <Chip key={r.slot} label={r.label} on={slot === r.slot} onPress={() => onPick(r.slot)} />
-        ))}
-      </ScrollView>
-      {back ? arrow("left") : null}
-      {more ? arrow("right") : null}
-    </View>
   );
 }
 
@@ -176,7 +160,21 @@ export default function Shop() {
   const tried = items.find((i) => i.id === trying) ?? null;
   const wearing = wearWith(equipped, items, tried);
   const shelf = items.filter((i) => i.slot === slot).sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.price - b.price);
-  const busyId = act.isPending ? act.variables?.item.id : null;
+  // En ce moment : un objet de saison en vente, pas encore à soi.
+  const seasonal = items.find((i) => i.kind === "saison" && i.onSale && !i.owned) ?? null;
+  const tryItem = (item: ShopItem) => {
+    setSlot(item.slot);
+    setTrying(item.id);
+  };
+
+  // Under the stage: take it off, then buy it, wear it, or learn how to win it.
+  let main: React.ReactNode = null;
+  if (tried) {
+    if (tried.owned) main = <Button emoji="👕" label={tried.equipped ? "Déjà porté" : "Garder"} disabled={tried.equipped} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.4 }} />;
+    else if (won(tried)) main = <Button icon="lock-closed" label="Comment l'avoir ?" onPress={() => setHowFor(tried)} style={{ flex: 1.4 }} />;
+    else if (!tried.onSale && tried.season) main = <Button tone="white" icon="calendar" label={`Le ${nextDate(tried.season[0])}`} disabled style={{ flex: 1.4 }} />;
+    else main = <Button tone="sun" icon="coin" label={`Acheter · ${tried.price}`} disabled={(data?.coins ?? 0) < tried.price} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} style={{ flex: 1.4 }} />;
+  }
 
   return (
     <Page header={<TopBar title="Habiller Cervelle" right={data ? <Stat icon="coin" tint={color.sunDark} value={data.coins} label="Pièces" /> : null} />}>
@@ -184,84 +182,87 @@ export default function Shop() {
       {shop.error ? <ErrorBox message={errorMessage(shop.error)} onRetry={() => shop.refetch()} /> : null}
       {data ? (
         <>
-          {/* Cabine d'essayage */}
-          <Card style={{ padding: 0, overflow: "hidden" }}>
-            <Scene equipped={wearing} width="100%" height={210} radius={0}>
+          {/* La cabine d'essayage : Cervelle en grand. */}
+          <View style={{ borderRadius: 28, overflow: "hidden", backgroundColor: color.skySoft }}>
+            <Scene equipped={wearing} width="100%" height={250} radius={28}>
               <View style={{ paddingBottom: space.sm }}>
-                <Mascot size={180} accessories={wearing} mood={tried ? "wow" : "happy"} />
+                <Mascot size={200} accessories={wearing} mood={tried ? "wow" : "happy"} />
               </View>
             </Scene>
-            <View style={{ padding: space.md, gap: space.sm }}>
-              {tried ? (
-                <>
-                  <T v="bodyBold" style={{ textAlign: "center" }}>
-                    Essai : {tried.name}
-                  </T>
-                  <View style={{ flexDirection: "row", gap: space.sm }}>
-                    <Button small tone="white" icon="close" label="Enlever" onPress={() => setTrying(null)} style={{ flex: 1 }} />
-                    {tried.owned ? (
-                      <Button small emoji="👕" label="Garder" loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.3 }} />
-                    ) : tried.kind !== "badge" && tried.kind !== "chemin" && tried.kind !== "avent" && tried.kind !== "tresor" && tried.onSale ? (
-                      <Button small tone="sun" icon="coin" label={`Acheter · ${tried.price}`} disabled={data.coins < tried.price} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} style={{ flex: 1.3 }} />
-                    ) : null}
-                  </View>
-                  {!tried.owned && tried.kind !== "badge" && tried.onSale && data.coins < tried.price ? (
-                    <T v="small" style={{ textAlign: "center" }}>
-                      Encore {tried.price - data.coins} pièces à gagner.
-                    </T>
-                  ) : null}
-                </>
-              ) : (
-                <T v="small" style={{ textAlign: "center" }}>
-                  Touche un objet pour l'essayer sur Cervelle.
+            <View style={{ position: "absolute", top: space.md, left: space.md, right: 64, flexDirection: "row" }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: color.card, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 }}>
+                <Ionicons name="sparkles" size={14} color={color.brand} />
+                <T v="small" numberOfLines={1} style={{ fontFamily: font.textBold, color: color.ink, flexShrink: 1 }}>
+                  {tried ? `Tu essaies : ${tried.name}` : "Touche un objet pour l'essayer"}
                 </T>
-              )}
+              </View>
             </View>
-          </Card>
-
-          {/* Tenues enregistrées */}
-          <View style={{ gap: space.sm }}>
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <T v="h3" style={{ flex: 1 }}>
-                Mes tenues
-              </T>
-              <Button small tone="white" icon="bookmark" label="Enregistrer" onPress={() => setSaveOpen(true)} />
-            </View>
-            <View style={{ flexDirection: "row", gap: space.sm }}>
-              {data.outfits.map((o, i) => (
-                <Pressable
-                  key={i}
-                  accessibilityRole="button"
-                  accessibilityLabel={o ? `Mettre la tenue ${i + 1}` : `Tenue ${i + 1}, vide`}
-                  disabled={!o || outfit.isPending}
-                  onPress={() => outfit.mutate({ n: i + 1, save: false })}
-                  style={({ pressed }) => ({ flex: 1, alignItems: "center", gap: 2, paddingVertical: space.sm, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, opacity: pressed ? 0.7 : 1 })}
-                >
-                  {o ? <Mascot size={58} accessories={o} /> : <Ionicons name="add-circle-outline" size={40} color={color.faint} style={{ marginVertical: 8 }} />}
-                  <T v="small" style={{ fontFamily: font.textBold, color: color.ink }}>
-                    Tenue {i + 1}
-                  </T>
+            <View style={{ position: "absolute", top: space.md, right: space.md, gap: space.sm }}>
+              <Pressable accessibilityRole="button" accessibilityLabel="Mes tenues" onPress={() => setSaveOpen(true)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: color.card, alignItems: "center", justifyContent: "center" }}>
+                <Ionicons name="bookmark" size={20} color={color.brand} />
+              </Pressable>
+              {tried ? (
+                <Pressable accessibilityRole="button" accessibilityLabel="Revenir à la tenue portée" onPress={() => setTrying(null)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: color.card, alignItems: "center", justifyContent: "center" }}>
+                  <Ionicons name="refresh" size={20} color={color.ink} />
                 </Pressable>
-              ))}
+              ) : null}
             </View>
           </View>
+          {tried ? (
+            <View style={{ gap: space.xs }}>
+              <View style={{ flexDirection: "row", gap: space.sm }}>
+                <Button tone="white" icon="close" label="Enlever" onPress={() => setTrying(null)} style={{ flex: 1 }} />
+                {main}
+              </View>
+              {!tried.owned && !won(tried) && tried.onSale && data.coins < tried.price ? (
+                <T v="small" style={{ textAlign: "center" }}>
+                  Encore {tried.price - data.coins} pièces à gagner.
+                </T>
+              ) : null}
+            </View>
+          ) : null}
 
-          {/* Rayons */}
-          <RayonRow slot={slot} onPick={setSlot} />
-          <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: space.md }}>
-            {shelf.map((item) => (
-              <ItemCard
-                key={item.id}
-                item={item}
-                tried={trying === item.id}
-                coins={data.coins}
-                busy={busyId === item.id}
-                onTry={() => setTrying(trying === item.id ? null : item.id)}
-                onBuy={() => act.mutate({ item, action: "buy" })}
-                onWear={() => act.mutate({ item, action: item.equipped ? "off" : "on" })}
-                onHow={() => setHowFor(item)}
-              />
-            ))}
+          {seasonal ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={`En ce moment : ${seasonal.name}. Touche pour l'essayer.`} onPress={() => tryItem(seasonal)} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, backgroundColor: color.brandFill, paddingHorizontal: space.md, paddingVertical: space.sm, opacity: pressed ? 0.9 : 1 })}>
+              <Mascot size={52} accessories={seasonal.slot === "decor" ? [] : [seasonal.id]} />
+              <View style={{ flex: 1 }}>
+                <T v="small" style={{ color: "rgba(255,255,255,0.85)", fontFamily: font.textBold, fontSize: 11 }}>
+                  EN CE MOMENT
+                </T>
+                <T v="bodyBold" style={{ color: color.white }}>
+                  {seasonal.name}, jusqu'au {shortDate(`${new Date().getFullYear() + (seasonal.season![1] < seasonal.season![0] && new Date().getMonth() > 5 ? 1 : 0)}-${seasonal.season![1]}`)}
+                </T>
+              </View>
+              <Ionicons name="chevron-forward" size={22} color={color.white} />
+            </Pressable>
+          ) : null}
+
+          {/* Les rayons, avec une icône chacun. */}
+          <View style={{ backgroundColor: color.card, borderRadius: 24, borderWidth: 1, borderColor: color.line, padding: space.md, gap: space.md }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm }}>
+              {RAYONS.map((r) => {
+                const on = slot === r.slot;
+                return (
+                  <Pressable key={r.slot} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={r.label} onPress={() => setSlot(r.slot)} style={{ minWidth: 62, alignItems: "center", gap: 2, paddingHorizontal: 10, paddingVertical: 8, borderRadius: radius.md, backgroundColor: on ? color.brandFill : color.bg }}>
+                    <Ionicons name={r.icon} size={22} color={on ? color.white : color.ink} />
+                    <T v="small" style={{ fontFamily: font.textBold, fontSize: 12, color: on ? color.white : color.ink }}>
+                      {r.label}
+                    </T>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <T v="bodyBold" style={{ flex: 1 }}>
+                {RAYONS.find((r) => r.slot === slot)?.label}
+              </T>
+              <T v="small">Touche pour essayer</T>
+            </View>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
+              {shelf.map((item) => (
+                <Tile key={item.id} item={item} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
+              ))}
+            </View>
           </View>
           <T v="small" style={{ textAlign: "center" }}>
             Un objet par endroit. Les objets de saison reviennent chaque année ; ceux des badges se gagnent dans « Tes badges ».
@@ -269,14 +270,32 @@ export default function Shop() {
         </>
       ) : null}
 
-      <BottomSheet open={saveOpen} onClose={() => setSaveOpen(false)} title="Enregistrer la tenue">
-        <T v="body">Cervelle porte cette tenue. Où la ranger ?</T>
+      <BottomSheet open={saveOpen} onClose={() => setSaveOpen(false)} title="Mes tenues">
+        <T v="body">Touche une tenue pour la mettre, ou range celle de Cervelle.</T>
         <View style={{ flexDirection: "row", gap: space.sm }}>
-          {[1, 2, 3].map((n) => (
-            <Button key={n} tone={data?.outfits[n - 1] ? "white" : "brand"} label={`Tenue ${n}`} loading={outfit.isPending && outfit.variables?.n === n} onPress={() => outfit.mutate({ n, save: true })} style={{ flex: 1 }} />
+          {(data?.outfits ?? []).map((o, i) => (
+            <Pressable
+              key={i}
+              accessibilityRole="button"
+              accessibilityLabel={o ? `Mettre la tenue ${i + 1}` : `Tenue ${i + 1}, vide`}
+              disabled={!o || outfit.isPending}
+              onPress={() => outfit.mutate({ n: i + 1, save: false })}
+              style={({ pressed }) => ({ flex: 1, alignItems: "center", gap: 2, paddingVertical: space.sm, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, opacity: pressed ? 0.7 : 1 })}
+            >
+              {o ? <Mascot size={58} accessories={o} /> : <Ionicons name="add-circle-outline" size={40} color={color.faint} style={{ marginVertical: 8 }} />}
+              <T v="small" style={{ fontFamily: font.textBold, color: color.ink }}>
+                Tenue {i + 1}
+              </T>
+            </Pressable>
           ))}
         </View>
-        <T v="small">Une tenue déjà enregistrée est remplacée.</T>
+        <T v="bodyBold">Ranger la tenue de Cervelle :</T>
+        <View style={{ flexDirection: "row", gap: space.sm }}>
+          {[1, 2, 3].map((n) => (
+            <Button key={n} small tone={data?.outfits[n - 1] ? "white" : "brand"} label={`Tenue ${n}`} loading={outfit.isPending && outfit.variables?.n === n && outfit.variables.save} onPress={() => outfit.mutate({ n, save: true })} style={{ flex: 1 }} />
+          ))}
+        </View>
+        <T v="small">Une tenue déjà rangée est remplacée.</T>
       </BottomSheet>
       <BottomSheet open={!!howFor} onClose={() => setHowFor(null)} title={howFor ? `Comment avoir : ${howFor.name}` : ""}>
         {howFor ? (
@@ -287,7 +306,7 @@ export default function Shop() {
             <T read v="body">
               {howFor.how ?? (howFor.kind === "badge" ? `Gagne le badge « ${howFor.badge} » dans « Tes badges ».` : "Gagne toutes les étoiles du chemin d'étoiles du mois.")}
             </T>
-            <T v="small">Tu peux déjà l'essayer : touche son image.</T>
+            <T v="small">Tu peux déjà l'essayer sur Cervelle.</T>
             <Button
               icon={howFor.kind === "badge" ? "ribbon" : howFor.kind === "avent" ? "gift" : howFor.kind === "tresor" ? "map" : "star"}
               label={howFor.kind === "badge" ? "Voir mes badges" : howFor.kind === "avent" ? "Voir le calendrier de l'Avent" : howFor.kind === "tresor" ? "Voir ma carte au trésor" : "Voir le chemin d'étoiles"}
@@ -297,6 +316,7 @@ export default function Shop() {
                 router.push({ pathname: target, params: { lid } });
               }}
             />
+            <Button tone="white" label="Fermer" onPress={() => setHowFor(null)} />
           </View>
         ) : null}
       </BottomSheet>

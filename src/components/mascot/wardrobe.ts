@@ -63,11 +63,12 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   bonnet_noel: {
+    // Il couvre tout le haut de la tête ; la pointe retombe à droite, et le bord
+    // en fourrure suit la forme de la tête.
     shapes: [
-      { kind: "path", d: "M 60 62 C 66 22 120 8 150 26 C 168 38 176 56 178 70 L 160 66 C 150 50 140 46 132 46 C 140 54 144 60 146 66 Z", fill: "#E5484D", ...st },
-      { kind: "circle", cx: 180, cy: 74, r: 11, fill: "#FFFFFF", ...st },
-      // Le bord en fourrure, arrondi comme la tête.
-      { kind: "path", d: "M 50 64 C 72 46 134 44 158 58 C 164 62 164 72 158 76 C 134 62 74 64 54 80 C 46 78 44 68 50 64 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 30 88 C 24 42 62 10 106 8 C 148 6 182 24 194 58 C 198 70 198 82 194 92 L 180 88 C 180 76 176 64 168 56 C 174 66 176 76 176 86 Z", fill: "#E5484D", ...st },
+      { kind: "circle", cx: 192, cy: 98, r: 12, fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 22 84 C 60 60 146 58 184 80 C 191 84 191 96 184 100 C 146 80 62 82 26 104 C 15 100 13 88 22 84 Z", fill: "#FFFFFF", ...st },
     ],
   },
   citrouille: {
@@ -87,6 +88,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   couronne_diamant: {
+    fit: "translate(103 56) scale(1.4 1.2) translate(-103 -56)",
     shapes: [
       { kind: "path", d: "M 66 56 L 70 18 L 88 36 L 103 6 L 118 36 L 136 18 L 140 56 Z", fill: "#DDEBFF", ...st },
       { kind: "path", d: "M 98 40 L 103 30 L 108 40 L 103 48 Z", fill: "#3D8BFD", ...st },
@@ -96,6 +98,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   couronne_or: {
+    fit: "translate(103 56) scale(1.4 1.2) translate(-103 -56)",
     shapes: [
       { kind: "path", d: "M 66 56 L 70 16 L 88 36 L 103 4 L 118 36 L 136 16 L 140 56 Z", fill: "#FFC23D", ...st },
       { kind: "path", d: "M 68 46 C 92 52 114 52 138 46 L 140 56 C 114 62 92 62 66 56 Z", fill: "#E0A21E", ...st },

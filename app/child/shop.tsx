@@ -57,7 +57,7 @@ function nextDate(md: string): string {
 const won = (item: ShopItem) => item.kind === "badge" || item.kind === "chemin" || item.kind === "avent" || item.kind === "tresor";
 
 /** A small tile of the shelf: Cervelle wearing the item, its name, and its price or state. Touch to try it on. */
-function Tile({ item, tried, onTry }: { item: ShopItem; tried: boolean; onTry: () => void }) {
+function Tile({ item, tried, onTry, tileW }: { item: ShopItem; tried: boolean; onTry: () => void; tileW: number }) {
   const tag = item.kind === "normal" || item.kind === "saison" ? null : KIND_TAG[item.kind];
   let foot: React.ReactNode;
   if (item.equipped) {
@@ -95,7 +95,7 @@ function Tile({ item, tried, onTry }: { item: ShopItem; tried: boolean; onTry: (
       accessibilityLabel={`Essayer : ${item.name}`}
       accessibilityState={{ selected: tried }}
       onPress={onTry}
-      style={({ pressed }) => ({ width: "23%", flexGrow: 1, maxWidth: "25%", alignItems: "center", gap: 2, paddingVertical: space.sm, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: color.card, borderWidth: tried ? 3 : 1, borderColor: tried ? color.brand : color.line, opacity: pressed ? 0.8 : 1 })}
+      style={({ pressed }) => ({ width: tileW || "30%", alignItems: "center", gap: 2, paddingVertical: space.sm, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: color.card, borderWidth: tried ? 3 : 1, borderColor: tried ? color.brand : color.line, opacity: pressed ? 0.8 : 1 })}
     >
       {item.equipped ? (
         <View style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: color.tealFill, alignItems: "center", justifyContent: "center", zIndex: 2 }}>
@@ -131,6 +131,9 @@ export default function Shop() {
   const refresh = useRefreshLearner(lid);
   const [slot, setSlot] = useState<ShopSlot>("tete");
   const [trying, setTrying] = useState<string | null>(null);
+  const [shelfW, setShelfW] = useState(0);
+  const cols = shelfW >= 420 ? 4 : 3;
+  const tileW = shelfW ? Math.floor((shelfW - space.sm * (cols - 1)) / cols) : 0;
   const [saveOpen, setSaveOpen] = useState(false);
   const [howFor, setHowFor] = useState<ShopItem | null>(null);
 
@@ -258,9 +261,10 @@ export default function Shop() {
               </T>
               <T v="small">Touche pour essayer</T>
             </View>
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
+            {/* Colonnes de même largeur qui remplissent toute la ligne : 4 sur un grand écran, 3 sinon. */}
+            <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
               {shelf.map((item) => (
-                <Tile key={item.id} item={item} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
+                <Tile key={item.id} item={item} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
               ))}
             </View>
           </View>

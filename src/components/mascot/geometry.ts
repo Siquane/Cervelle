@@ -42,10 +42,10 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false): Shape[] {
 
 // Bas des chapeaux et des couronnes : une bande de 14 qui suit la tête, d'un
 // bord à l'autre (x 46 → 160). Haut de la bande : TOP, bas : BOTTOM.
-export const HAT_TOP = "M 43 65 C 71.8 43 134.2 41 163 63";
-export const HAT_BAND = `${HAT_TOP} L 163 77 C 134.2 55 71.8 57 43 79 Z`;
+export const HAT_TOP = "M 43 60 C 71.8 38 134.2 36 163 58";
+export const HAT_BAND = `${HAT_TOP} L 163 72 C 134.2 50 71.8 52 43 74 Z`;
 /** Une couronne : la bande, et 5 pointes qui montent (la plus haute au milieu). */
-export const CROWN = "M 43 79 C 71.8 57 134.2 55 163 77 L 164.6 63 L 158.5 19 L 144.8 43 L 131.1 9 L 116.7 33 L 103 -7 L 89.3 33 L 74.9 9 L 61.2 43 L 47.5 19 L 41.4 65 Z";
+export const CROWN = "M 43 74 C 71.8 52 134.2 50 163 72 L 164.6 58 L 158.5 14 L 144.8 38 L 131.1 4 L 116.7 28 L 103 -12 L 89.3 28 L 74.9 4 L 61.2 38 L 47.5 14 L 41.4 60 Z";
 
 /** Accessory drawings, keyed by shop item id. `behindFace` ones go under the eyes. */
 export type Shape =

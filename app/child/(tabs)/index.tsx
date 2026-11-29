@@ -35,6 +35,7 @@ export default function ChildHome() {
   const goals = useGoals(lid);
   const advent = useAdvent(lid);
   // Le dimanche : rappel du journal de fierté tant qu'il n'est pas envoyé.
+  const [heroSize, setHeroSize] = useState({ w: 0, h: 0 });
   const sunday = new Date().getDay() === 0;
   const pride = usePride(sunday ? lid : "");
   const albumPending = useAlbumPending(lid);
@@ -162,15 +163,20 @@ export default function ChildHome() {
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["left", "right"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: 150 }}>
         {/* Cervelle en grand, dans son décor : touche pour l'habiller. */}
-        <View style={{ paddingTop: insets.top + space.md, paddingHorizontal: GUTTER, paddingBottom: space.xxl + space.lg, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, overflow: "hidden" }}>
-          <Svg style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} width="100%" height="100%" preserveAspectRatio="none">
+        <View
+          onLayout={(e) => setHeroSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+          style={{ alignSelf: "stretch", paddingTop: insets.top + space.md, paddingHorizontal: GUTTER, paddingBottom: space.xxl + space.lg, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, overflow: "hidden" }}
+        >
+          {/* Le dégradé est dessiné à la taille mesurée du bandeau : en « 100 % »,
+              certains Android le dessinaient moins large que l'écran. */}
+          <Svg style={{ position: "absolute", top: 0, left: 0 }} width={heroSize.w} height={heroSize.h}>
             <Defs>
               <LinearGradient id="hero" x1="0" y1="0" x2="0" y2="1">
                 <Stop offset="0" stopColor={color.skySoft} />
                 <Stop offset="1" stopColor={tint.soft} />
               </LinearGradient>
             </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#hero)" />
+            <Rect x="0" y="0" width={heroSize.w} height={heroSize.h} fill="url(#hero)" />
           </Svg>
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
             {asParent ? (

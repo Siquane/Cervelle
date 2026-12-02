@@ -29,6 +29,9 @@ import { keepOffline } from "../../../src/lib/keepOffline";
 import { useSession } from "../../../src/state/session";
 import { color, font, GUTTER, learnerColorOf, radius, size, space } from "../../../src/theme/tokens";
 
+/** Agrandit la zone de toucher des compteurs (environ 38 px de haut) jusqu'à 44 px ou plus. */
+const STAT_SLOP = { top: 6, bottom: 6, left: 2, right: 2 };
+
 export default function ChildHome() {
   const { lid, asParent } = useLid();
   const stars = useStars(lid);
@@ -146,11 +149,20 @@ export default function ChildHome() {
     const m = p?.match(/(\d+)\s*\/\s*(\d+)/);
     return m ? (Number(m[1]) / Math.max(1, Number(m[2]))) * 100 : 0;
   };
+  // L'interro va dans l'étape « maintenant » quand cette étape est une révision.
+  const nowMission = nowIndex >= 0 ? steps[nowIndex].id : null;
+  const focusInPath = !!focus && (nowMission === "fiche" || nowMission === "quiz" || nowMission === "questions");
+  // Les nouvelles du jour, en pastilles (la plus utile d'abord).
+  const news: NewsChip[] = [];
+  if (advent.data) news.push(adventChip(advent.data, () => go("/avent")));
+  if (teachUnseen.data) news.push({ key: "teach", e: "🎒", label: teachUnseen.data > 1 ? "Tes parents ont répondu !" : "Un parent a répondu !", bg: color.skySoft, fg: color.ink, edge: color.sky, run: () => go("/apprends") });
+  if (albumPending.data) news.push({ key: "album", e: "🃏", label: `${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""}`, bg: color.sunSoft, fg: color.ink, edge: color.sunEdge, run: () => go("/album") });
+  if (sunday && pride.data && !pride.data.pride.sent) news.push({ key: "pride", e: "🌟", label: "Ton journal de fierté", bg: color.brandSoft, fg: color.ink, edge: color.brand, run: () => go("/fierte") });
   const corners: { e: string; label: string; bg: string; run: () => void }[] = [
     { e: "🗺", label: "Carte au trésor", bg: color.skySoft, run: () => go("/carte") },
     { e: "📚", label: "Mon album", bg: color.brandSoft, run: () => go("/album") },
     { e: "🌟", label: "Chemin d'étoiles", bg: color.sunSoft, run: () => go("/etoiles") },
-    { e: "🤝", label: "Apprends-le aux parents", bg: color.tealSoft, run: () => go("/apprends") },
+    { e: "🤝", label: "Apprends aux parents", bg: color.tealSoft, run: () => go("/apprends") },
     { e: "✏", label: "Dictée", bg: color.violetSoft, run: () => go("/dictee") },
     { e: "✨", label: "Aide aux devoirs", bg: color.greenSoft, run: () => go("/devoirs") },
   ];
@@ -161,7 +173,7 @@ export default function ChildHome() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["left", "right"]}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 150 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 130 }}>
         {/* Cervelle en grand, dans son décor : touche pour l'habiller. */}
         <View
           onLayout={(e) => setHeroSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
@@ -184,10 +196,15 @@ export default function ChildHome() {
                 <Ionicons name="chevron-back" size={28} color={color.ink} />
               </Pressable>
             ) : null}
-            <Stat icon="flame" tint={learner.streak ? "#FF7A1A" : color.faint} value={learner.streak} label="Jours d'affilée" />
-            <Stat icon="coin" tint={color.sunDark} value={learner.coins} label="Pièces" />
-            <Pressable accessibilityRole="button" accessibilityLabel="Chemin d'étoiles" onPress={() => go("/etoiles")}>
-              <Stat icon="star" tint="#E0A100" value={stars.data?.stars ?? "…"} label="Étoiles" />
+            {/* Les trois compteurs s'ouvrent tous, avec une zone de toucher de 44 px ou plus. */}
+            <Pressable accessibilityRole="button" accessibilityLabel={`${learner.streak} jours d'affilée : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
+              <Stat icon="flame" tint={learner.streak ? color.flame : color.faint} value={learner.streak} label="Jours d'affilée" />
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={`${learner.coins} pièces : habiller Cervelle`} hitSlop={STAT_SLOP} onPress={() => go("/child/shop")}>
+              <Stat icon="coin" tint={color.sunDark} value={learner.coins} label="Pièces" />
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Chemin d'étoiles" hitSlop={STAT_SLOP} onPress={() => go("/etoiles")}>
+              <Stat icon="star" tint={color.star} value={stars.data?.stars ?? "…"} label="Étoiles" />
             </Pressable>
             <View style={{ flex: 1 }} />
             <Pressable accessibilityRole="button" accessibilityLabel="Menu" hitSlop={8} onPress={() => setMenu(true)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: color.card, alignItems: "center", justifyContent: "center" }}>
@@ -200,7 +217,7 @@ export default function ChildHome() {
                 <Mascot size={150} accessories={learner.equipped} mood={blink ? "sleep" : learner.streak ? "happy" : "wow"} />
               </Alive>
             </Scene>
-            <View style={{ position: "absolute", right: -8, top: -8, width: 40, height: 40, borderRadius: 20, backgroundColor: color.card, alignItems: "center", justifyContent: "center", boxShadow: "0 2px 6px rgba(31,26,61,0.15)" }}>
+            <View style={{ position: "absolute", right: -8, top: -8, width: 40, height: 40, borderRadius: 20, backgroundColor: color.card, alignItems: "center", justifyContent: "center", boxShadow: `0 2px 6px ${color.shadow}` }}>
               <Ionicons name="shirt" size={20} color={color.brand} />
             </View>
           </Pressable>
@@ -221,81 +238,51 @@ export default function ChildHome() {
         </View>
 
         <View style={{ paddingHorizontal: GUTTER, gap: space.lg, marginTop: -space.xl }}>
-          {/* L'interro qui arrive : un gros bouton pour s'y mettre. */}
+          {/* Le chemin du jour, tout en haut : une seule chose à faire « maintenant ».
+              L'interro qui arrive s'affiche dans l'étape en cours quand c'est une révision. */}
           <Cascade index={0}>
-            {focus ? (
-              <Card style={{ gap: space.md, boxShadow: "0 6px 18px rgba(31,26,61,0.10)" }}>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
-                  <RevisionIcon icon={focus.icon} seed={focus.id} size={56} />
-                  <View style={{ flex: 1 }}>
-                    <T v="small" style={{ color: color.brand, fontFamily: font.textBold }}>
-                      {focus.examDate ? `INTERRO ${whenLabel(focus.examDate).toUpperCase()}` : "À RÉVISER"}
-                    </T>
-                    <T v="h3" numberOfLines={2}>
-                      {focus.title}
-                    </T>
-                  </View>
-                  <View style={{ alignItems: "flex-end" }}>
-                    <T v="h3">{focus.progress} %</T>
-                    <T v="small">compris</T>
-                  </View>
-                </View>
-                <ProgressBar value={focus.progress} tint={tint.main} track={color.line} height={10} />
-                <Button emoji="⚡" label="C'est parti : 5 minutes" onPress={() => go("/quiz", { revisionId: focus.id, mode: "express" })} />
-              </Card>
-            ) : (
-              <Card style={{ alignItems: "center", gap: space.md, boxShadow: "0 6px 18px rgba(31,26,61,0.10)" }}>
-                <T v="body" style={{ textAlign: "center" }}>
-                  Prends ta leçon en photo : Cervelle prépare des fiches et des quiz en une minute.
-                </T>
-                <Button label="Ajouter une révision" emoji="📷" onPress={() => go("/revision/new")} />
-              </Card>
-            )}
-          </Cascade>
-
-          {offline ? (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, backgroundColor: color.skySoft, borderRadius: radius.md, padding: space.md }}>
-              <Ionicons name="cloud-offline" size={22} color={color.sky} />
-              <T v="small" style={{ flex: 1, color: color.ink }}>
-                Pas de réseau : tu revois les fiches et les cartes gardées sur ton téléphone.
-              </T>
-            </View>
-          ) : null}
-          {teachUnseen.data ? (
-            <Button tone="sky" emoji="🎒" label={teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz !" : "Un parent a répondu à ton quiz !"} onPress={() => go("/apprends")} />
-          ) : null}
-          {albumPending.data ? (
-            <Button tone="sun" emoji="🃏" label={`${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""} pour ton album ! 🎁`} onPress={() => go("/album")} />
-          ) : null}
-          {sunday && pride.data && !pride.data.pride.sent ? <Button tone="sun" emoji="🌟" label="C'est dimanche : prépare ton journal de fierté !" onPress={() => go("/fierte")} /> : null}
-          {advent.data ? <AdventCard a={advent.data} onPress={() => go("/avent")} /> : null}
-
-          <RoutineCard lid={lid} />
-
-          {/* Le chemin du jour : les missions, l'une après l'autre, jusqu'au coffre. */}
-          <Cascade index={1}>
-            <View style={{ gap: space.md }}>
+            <Card style={{ gap: space.md, boxShadow: `0 6px 18px ${color.shadow}` }}>
               <T v="h2">Ton chemin du jour</T>
+              {focus && !focusInPath ? <FocusLine r={focus} onPress={() => go("/quiz", { revisionId: focus.id, mode: "express" })} /> : null}
               <View style={{ gap: space.md }}>
                 <View style={{ position: "absolute", left: 21, top: 24, bottom: 24, borderLeftWidth: 2, borderStyle: "dashed", borderColor: color.line }} />
                 {steps.map((mi, i) => {
                   const now = i === nowIndex;
                   const act = now ? missionAction(mi.id) : null;
+                  const withFocus = now && focusInPath && focus;
                   return (
                     <View key={mi.id} style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
-                      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: mi.done ? color.green : now ? color.brandFill : color.card, borderWidth: mi.done || now ? 0 : 2, borderColor: color.line, boxShadow: now ? `0 0 0 6px ${color.brandSoft}` : undefined }}>
+                      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: mi.done ? color.greenFill : now ? color.brandFill : color.card, borderWidth: mi.done || now ? 0 : 2, borderColor: color.line, boxShadow: now ? `0 0 0 6px ${color.brandSoft}` : undefined }}>
                         <Ionicons name={mi.done ? "checkmark" : now ? "play" : "ellipse-outline"} size={mi.done ? 24 : 20} color={mi.done || now ? color.white : color.faint} />
                       </View>
                       <View style={{ flex: 1, borderRadius: radius.lg, borderWidth: now ? 2 : 1, borderColor: now ? color.brand : mi.done ? color.greenSoft : color.line, backgroundColor: mi.done ? color.greenSoft : color.card, padding: space.md, gap: 4 }}>
                         {now ? (
                           <T v="small" style={{ color: color.brand, fontFamily: font.textBold }}>
-                            MAINTENANT
+                            Maintenant
                           </T>
                         ) : null}
                         <T v="bodyBold">{mi.label}</T>
-                        {mi.done ? <T v="small">Fait, bravo !</T> : mi.progress ? <T v="small">{mi.progress}</T> : null}
-                        {now && mi.progress ? <ProgressBar value={ratio(mi.progress)} tint={tint.main} track={color.line} height={8} /> : null}
-                        {act ? <Button small tone="white" icon={act.icon} label={act.label} onPress={act.run} style={{ marginTop: space.sm }} /> : null}
+                        {mi.done ? <T v="small">Fait, bravo !</T> : withFocus ? null : mi.progress ? <T v="small">{mi.progress}</T> : null}
+                        {withFocus ? (
+                          <View style={{ gap: space.sm, marginTop: 2 }}>
+                            <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+                              <RevisionIcon icon={focus.icon} seed={focus.id} size={36} />
+                              <View style={{ flex: 1 }}>
+                                <T v="small" style={{ color: color.brand, fontFamily: font.textBold }}>
+                                  {focus.examDate ? `Interro ${whenLabel(focus.examDate)}` : "À réviser"}
+                                </T>
+                                <T v="bodyBold" numberOfLines={2}>
+                                  {focus.title}
+                                </T>
+                                <T v="small">{focus.progress} % compris</T>
+                              </View>
+                            </View>
+                            <ProgressBar value={focus.progress} tint={tint.main} track={color.line} height={8} />
+                          </View>
+                        ) : now && mi.progress ? (
+                          <ProgressBar value={ratio(mi.progress)} tint={tint.main} track={color.line} height={8} />
+                        ) : null}
+                        {act ? <Button small icon={act.icon} label={act.label} onPress={act.run} style={{ marginTop: space.sm }} /> : null}
                       </View>
                     </View>
                   );
@@ -324,8 +311,36 @@ export default function ChildHome() {
                   </View>
                 </View>
               </View>
-            </View>
+            </Card>
           </Cascade>
+
+          {/* Pas encore de révision : on propose d'en ajouter une. */}
+          {!focus ? (
+            <Card style={{ alignItems: "center", gap: space.md }}>
+              <T v="body" style={{ textAlign: "center" }}>
+                Prends ta leçon en photo : Cervelle prépare des fiches et des quiz en une minute.
+              </T>
+              <Button tone="white" label="Ajouter une révision" emoji="📷" onPress={() => go("/revision/new")} />
+            </Card>
+          ) : null}
+
+          {offline ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, backgroundColor: color.skySoft, borderRadius: radius.md, padding: space.md }}>
+              <Ionicons name="cloud-offline" size={22} color={color.sky} />
+              <T v="small" style={{ flex: 1, color: color.ink }}>
+                Pas de réseau : tu revois les fiches et les cartes gardées sur ton téléphone.
+              </T>
+            </View>
+          ) : null}
+
+          {/* Les nouvelles du jour : une seule rangée de pastilles qui défile. */}
+          {news.length ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -GUTTER }} contentContainerStyle={{ paddingHorizontal: GUTTER, gap: space.sm }}>
+              {news.map(({ key, ...n }) => (
+                <Chip key={key} {...n} />
+              ))}
+            </ScrollView>
+          ) : null}
 
           {dueReview > 0 ? (
             <Pressable accessibilityRole="button" onPress={() => go("/quiz", { mode: "a_revoir" })} style={{ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: color.sunSoft, borderRadius: radius.lg, padding: space.md }}>
@@ -342,33 +357,9 @@ export default function ChildHome() {
             </Pressable>
           ) : null}
 
-          {goals.data?.length ? (
-            <Card style={{ gap: space.sm }}>
-              <T v="h3">Mes objectifs</T>
-              {goals.data.map((g) => (
-                <GoalRow key={g.id} g={g} child />
-              ))}
-            </Card>
-          ) : null}
+          <RoutineCard lid={lid} />
 
-          {/* Mes coins : les jeux et les outils, en tuiles. */}
-          <Cascade index={2}>
-            <View style={{ gap: space.md }}>
-              <Section title="Mes coins" action="Tout voir" onAction={() => setCorners(true)} />
-              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.md }}>
-                {corners.map((c) => (
-                  <Pressable key={c.label} accessibilityRole="button" accessibilityLabel={c.label} onPress={c.run} style={({ pressed }) => ({ width: "30.5%", flexGrow: 1, minHeight: 104, borderRadius: radius.lg, backgroundColor: c.bg, alignItems: "center", justifyContent: "center", gap: 6, padding: space.sm, opacity: pressed ? 0.85 : 1 })}>
-                    <Emoji e={c.e} size={44} />
-                    <T v="bodyBold" style={{ textAlign: "center", fontSize: size.sm, lineHeight: 18 }}>
-                      {c.label}
-                    </T>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-          </Cascade>
-
-          <Cascade index={3}>
+          <Cascade index={1}>
             <Card style={{ gap: space.md }}>
               <Section title="Aujourd'hui" action="Agenda" onAction={() => router.navigate({ pathname: "/child/agenda", params: { lid } })} />
               {todayItems.length === 0 && openTodos.length === 0 ? (
@@ -404,8 +395,34 @@ export default function ChildHome() {
             </Card>
           </Cascade>
 
-          <Cascade index={4}>
-            <Card onPress={() => go("/exam/new")} style={{ flexDirection: "row", gap: space.md, alignItems: "center", backgroundColor: color.inverse, borderColor: color.inverse }}>
+          {/* Mes coins : les jeux et les outils, en tuiles. */}
+          <Cascade index={2}>
+            <View style={{ gap: space.md }}>
+              <Section title="Mes coins" action="Tout voir" onAction={() => setCorners(true)} />
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.md }}>
+                {corners.map((c) => (
+                  <Pressable key={c.label} accessibilityRole="button" accessibilityLabel={c.label} onPress={c.run} style={({ pressed }) => ({ width: "30.5%", flexGrow: 1, minHeight: 104, borderRadius: radius.lg, backgroundColor: c.bg, alignItems: "center", justifyContent: "center", gap: 6, padding: space.sm, opacity: pressed ? 0.85 : 1 })}>
+                    <Emoji e={c.e} size={44} />
+                    <T v="bodyBold" style={{ textAlign: "center", fontSize: size.sm, lineHeight: 18 }}>
+                      {c.label}
+                    </T>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          </Cascade>
+
+          {goals.data?.length ? (
+            <Card style={{ gap: space.sm }}>
+              <T v="h3">Mes objectifs</T>
+              {goals.data.map((g) => (
+                <GoalRow key={g.id} g={g} child />
+              ))}
+            </Card>
+          ) : null}
+
+          <Cascade index={3}>
+            <Card onPress={() => go("/exam/new")} style={{ flexDirection: "row", gap: space.md, alignItems: "center", backgroundColor: color.skyFill, borderColor: color.skyEdge, borderBottomWidth: 5 }}>
               <Emoji e="📖" size={44} />
               <View style={{ flex: 1, gap: 2 }}>
                 <T v="bodyBold" style={{ color: color.white, fontFamily: font.title, fontSize: size.lg }}>
@@ -421,9 +438,10 @@ export default function ChildHome() {
         </View>
       </ScrollView>
 
-      {/* Le bouton photo reste en bas, au-dessus d'un fondu. */}
-      <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 120, alignItems: "center", justifyContent: "flex-end", paddingBottom: space.sm }}>
-        <Svg pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 0 }} width="100%" height={120} preserveAspectRatio="none">
+      {/* Le bouton photo reste en bas, au-dessus d'un fondu : blanc à contour rose et
+          plus petit, pour laisser le seul bouton rose plein au chemin du jour. */}
+      <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 100, alignItems: "center", justifyContent: "flex-end", paddingBottom: space.sm }}>
+        <Svg pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 0 }} width="100%" height={100} preserveAspectRatio="none">
           <Defs>
             <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
               <Stop offset="0" stopColor={color.bg} stopOpacity="0" />
@@ -431,11 +449,11 @@ export default function ChildHome() {
               <Stop offset="1" stopColor={color.bg} stopOpacity="1" />
             </LinearGradient>
           </Defs>
-          <Rect x="0" y="0" width="100%" height="120" fill="url(#fade)" />
+          <Rect x="0" y="0" width="100%" height="100" fill="url(#fade)" />
         </Svg>
         <Pressable accessibilityRole="button" accessibilityLabel="Prends ta leçon en photo" onPress={() => go("/revision/new")} style={{ alignItems: "center", gap: 4 }}>
-          <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: color.brandFill, borderBottomWidth: 4, borderColor: color.brandEdge, alignItems: "center", justifyContent: "center", boxShadow: `0 6px 14px ${color.glow}` }}>
-            <Ionicons name="add" size={34} color={color.white} />
+          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: color.card, borderWidth: 2, borderBottomWidth: 4, borderColor: color.brand, alignItems: "center", justifyContent: "center" }}>
+            <Ionicons name="camera" size={24} color={color.brand} />
           </View>
           <T v="small" style={{ color: color.brand, fontFamily: font.textBold }}>
             Prends ta leçon en photo
@@ -445,11 +463,14 @@ export default function ChildHome() {
 
       <BottomSheet open={allCorners} onClose={() => setCorners(false)} title="Tous mes coins">
         <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ gap: space.sm }}>
+          <Button tone="white" emoji="💬" label="Poser une question à Cervelle" onPress={sheet(() => go("/assistant"))} />
           <Button tone="white" emoji="📝" label="Mes tâches" onPress={sheet(() => go("/todos"))} />
           <Button tone="white" emoji="🔁" label="Mes habitudes" onPress={sheet(() => go("/habits"))} />
           <Button tone="white" emoji="🎒" label="Mon programme de l'année" onPress={sheet(() => go("/programme"))} />
           <Button tone="white" emoji="🧮" label="Calcul mental" onPress={sheet(() => go("/calcul"))} />
           <Button tone="white" emoji="🌟" label="Mon journal de fierté" onPress={sheet(() => go("/fierte"))} />
+          <Button tone="white" emoji="📖" label="Journal de bord" onPress={sheet(() => go("/journal"))} />
+          <Button tone="white" emoji="💡" label="Quel élève es-tu ?" onPress={sheet(() => go("/profil"))} />
           {/^(3|troisi)/i.test(learner.grade.trim()) ? <Button tone="white" emoji="🏆" label="Mode Brevet" onPress={sheet(() => go("/brevet"))} /> : null}
           <Button tone="white" emoji="📝" label="Mes interros corrigées" onPress={sheet(() => go("/exam"))} />
           {revisions.length ? (
@@ -467,9 +488,6 @@ export default function ChildHome() {
 
       <BottomSheet open={menu} onClose={() => setMenu(false)} title="Menu">
         <Button tone="white" emoji="👕" label="Habiller Cervelle" onPress={() => { setMenu(false); go("/child/shop"); }} />
-        <Button tone="white" emoji="💬" label="Poser une question à Cervelle" onPress={() => { setMenu(false); go("/assistant"); }} />
-        <Button tone="white" emoji="📖" label="Journal de bord" onPress={() => { setMenu(false); go("/journal"); }} />
-        <Button tone="white" emoji="💡" label="Quel élève es-tu ?" onPress={() => { setMenu(false); go("/profil"); }} />
         <Button tone="white" icon="settings" label="Réglages" onPress={() => { setMenu(false); router.push("/reglages"); }} />
         {asParent ? null : (
           <Button tone="white" icon="log-out" label="Déconnecter ce téléphone" onPress={async () => { setMenu(false); await signOut(); router.replace("/auth"); }} />
@@ -494,38 +512,53 @@ function Ring({ value }: { value: number }) {
   );
 }
 
-/** Le calendrier de l'Avent sur l'accueil (du 20 novembre au 6 janvier). */
-function AdventCard({ a, onPress }: { a: Advent; onPress: () => void }) {
-  const todayCell = a.today ? a.cells[a.today - 1] : null;
-  const missed = a.cells.filter((c) => c.arrived && !c.opened).length;
-  const text =
-    a.phase === "bientot"
-      ? `Il commence dans ${a.daysUntil} jour${a.daysUntil > 1 ? "s" : ""} : une révision par jour ouvre une case.`
-      : todayCell && !todayCell.opened
-        ? todayCell.openable
-          ? "Ta case du jour t'attend ! Touche pour l'ouvrir."
-          : "Fais une petite révision pour ouvrir la case du jour."
-        : missed && a.keysLeft > 0
-          ? "Tu peux rattraper une case oubliée !"
-          : missed
-            ? `${missed} case${missed > 1 ? "s" : ""} à rattraper : fais deux révisions le même jour.`
-            : "Case du jour ouverte. À demain !";
-  const ready = !!todayCell?.openable || (missed > 0 && a.keysLeft > 0);
+type NewsChip = { key: string; e: string; label: string; bg: string; fg: string; edge: string; run: () => void };
+
+/** Une nouvelle du jour : une pastille de 44 px de haut, à toucher. */
+function Chip({ e, label, bg, fg, edge, run }: Omit<NewsChip, "key">) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Calendrier de l'Avent. ${text}`}
-      onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, backgroundColor: "#102A43", borderBottomWidth: 5, borderColor: ready ? "#FFC94D" : "#0A1C2E", padding: space.md, opacity: pressed ? 0.9 : 1 })}
-    >
-      <View style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: ready ? "#FFC94D" : "#B42A2F", alignItems: "center", justifyContent: "center" }}>
-        <Ionicons name="gift" size={32} color={ready ? "#1F1A3D" : "#FFFFFF"} />
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <T style={{ fontFamily: font.title, fontSize: size.lg, color: "#FFFFFF" }}>Calendrier de l'Avent</T>
-        <T style={{ fontSize: size.sm, color: "#D9E6F5" }}>{text}</T>
-      </View>
-      <Ionicons name="chevron-forward" size={24} color="#FFFFFF" />
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={run} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 44, borderRadius: radius.pill, backgroundColor: bg, borderWidth: 2, borderColor: edge, paddingLeft: space.sm, paddingRight: space.md, opacity: pressed ? 0.85 : 1 })}>
+      <Emoji e={e} size={26} />
+      <T v="bodyBold" style={{ color: fg, fontSize: size.sm }}>
+        {label}
+      </T>
     </Pressable>
   );
+}
+
+/** L'interro qui arrive, en une ligne, quand l'étape en cours n'est pas une révision. */
+function FocusLine({ r, onPress }: { r: { id: string; icon: string; title: string; examDate: string | null; progress: number }; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${r.title} : ${r.progress} % compris. Faire un quiz`} onPress={onPress} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.sm, borderRadius: radius.md, backgroundColor: color.chip, padding: space.sm, opacity: pressed ? 0.85 : 1 })}>
+      <RevisionIcon icon={r.icon} seed={r.id} size={36} />
+      <View style={{ flex: 1 }}>
+        <T v="small" style={{ color: color.brand, fontFamily: font.textBold }}>
+          {r.examDate ? `Interro ${whenLabel(r.examDate)}` : "À réviser"}
+        </T>
+        <T v="bodyBold" numberOfLines={1}>
+          {r.title}
+        </T>
+      </View>
+      <T v="small">{r.progress} % compris</T>
+      <Ionicons name="chevron-forward" size={20} color={color.faint} />
+    </Pressable>
+  );
+}
+
+/** Le calendrier de l'Avent (du 20 novembre au 6 janvier), en pastille. */
+function adventChip(a: Advent, run: () => void): NewsChip {
+  const todayCell = a.today ? a.cells[a.today - 1] : null;
+  const missed = a.cells.filter((c) => c.arrived && !c.opened).length;
+  const ready = !!todayCell?.openable || (missed > 0 && a.keysLeft > 0);
+  const label =
+    a.phase === "bientot"
+      ? `L'Avent dans ${a.daysUntil} jour${a.daysUntil > 1 ? "s" : ""}`
+      : todayCell && !todayCell.opened
+        ? todayCell.openable
+          ? "Ta case de l'Avent t'attend !"
+          : "Avent : révise pour ta case"
+        : ready
+          ? "Avent : une case à rattraper"
+          : "Avent : à demain !";
+  return { key: "advent", e: "🎁", label, bg: color.adventNight, fg: color.white, edge: ready ? color.adventGold : color.adventEdge, run };
 }

@@ -22,7 +22,8 @@ const light = {
   bg: "#F3F6FB",
   card: "#FFFFFF",
   ink: "#1F1A3D",
-  muted: "#6B6889",
+  // Darker than before so it stays 4.5:1 on every soft ground (skySoft, violetSoft…).
+  muted: "#64617F",
   faint: "#74728C",
   line: "#E3E6EF",
   /** Background of segmented controls and neutral chips. */
@@ -68,6 +69,17 @@ const light = {
   white: "#FFFFFF",
   /** Neon halo around the main buttons (dark theme only). */
   glow: "transparent",
+  /** Soft shadow under a card that stands out (light theme only). */
+  shadow: "rgba(31,26,61,0.10)",
+  /** Counter icons: the streak flame and the star (3:1 or more on the card). */
+  flame: "#D9540A",
+  star: "#B98000",
+  /** The Advent calendar's night world, the same in spirit in both themes. */
+  adventNight: "#102A43",
+  adventEdge: "#0A1C2E",
+  adventGold: "#FFC94D",
+  adventRed: "#B42A2F",
+  adventText: "#D9E6F5",
   /** Veil behind bottom sheets. */
   backdrop: "rgba(31,26,61,0.45)",
 };
@@ -120,6 +132,15 @@ const dark: Palette = {
   inverse: "#2B2560",
   white: "#FFFFFF",
   glow: "rgba(255,111,152,0.45)",
+  shadow: "transparent",
+  flame: "#FF7A1A",
+  star: "#E0A100",
+  // A lighter night than the ground, so the card still stands out.
+  adventNight: "#1D4470",
+  adventEdge: "#0E2440",
+  adventGold: "#FFC94D",
+  adventRed: "#B42A2F",
+  adventText: "#D9E6F5",
   backdrop: "rgba(2,3,10,0.7)",
 };
 

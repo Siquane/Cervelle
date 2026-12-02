@@ -74,7 +74,7 @@ function StarsPreview({ lid }: { lid: string }) {
   return (
     <Card onPress={() => router.push({ pathname: "/etoiles", params: { lid } })} style={{ gap: space.sm }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-        <Ionicons name="star" size={22} color="#E0A100" />
+        <Ionicons name="star" size={22} color={color.star} />
         <T v="h3" style={{ flex: 1 }}>
           Chemin d'étoiles
         </T>
@@ -140,7 +140,7 @@ export default function ProgressTab() {
 
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.md }}>
           <Tile icon="time" tint={tint.main} value={duration(s.totals.weekMinutes * 60)} label="cette semaine" />
-          <Tile icon="flame" tint="#FF7A1A" value={s.totals.streak} label={`jours d'affilée (record ${s.totals.bestStreak})`} />
+          <Tile icon="flame" tint={color.flame} value={s.totals.streak} label={`jours d'affilée (record ${s.totals.bestStreak})`} />
           <Tile icon="checkmark-done" tint={color.green} value={s.totals.todosDone} label="tâches finies" />
           <Tile icon="bulb" tint={color.sunDark} value={s.totals.notionsMastered} label="notions maîtrisées" />
         </View>

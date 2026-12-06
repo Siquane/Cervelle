@@ -45,10 +45,10 @@ export const LEVEL_LABEL: Record<string, string> = {
 export const MODE_LABEL: Record<string, string> = {
   fiches: "Fiches",
   qcm: "Quiz",
-  cartes: "Fiches-questions",
-  interro: "Interro",
+  cartes: "Cartes mémoire",
+  interro: "Interro blanche",
   a_revoir: "À revoir",
-  express: "Révision express",
+  express: "Réviser 5 minutes",
   boss: "Combat de boss",
   minuteur: "Minuteur",
 };

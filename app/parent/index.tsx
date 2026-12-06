@@ -30,6 +30,7 @@ export default function ParentHome() {
   const overview = useOverview(selected?.id ?? null);
   const [range, setRange] = useState<"total" | "30">("30");
   const [allSessions, setAllSessions] = useState(false);
+  const [orga, setOrga] = useState(false);
   const [menu, setMenu] = useState(false);
   const session = useSession((s) => s.session);
   const signOut = useSession((s) => s.signOut);
@@ -111,7 +112,6 @@ export default function ParentHome() {
           <SlideIn k={selected.id} direction={learnerDir} style={{ gap: space.lg }}>
           <Button label="Ajouter une révision" icon="camera" onPress={() => router.push({ pathname: "/revision/new", params: { lid: selected.id } })} style={{ minHeight: 72 }} />
           <Button tone="white" icon="stats-chart" label={`Bilan de la semaine ${de(selected.name)}`} onPress={() => router.push("/parent/bilan")} />
-          <Button tone="white" icon="flag" label={`Objectifs ${de(selected.name)}`} onPress={() => router.push("/parent/objectifs")} />
 
           {overview.isLoading ? <Loading /> : null}
           {overview.error ? <ErrorBox message={errorMessage(overview.error)} onRetry={() => overview.refetch()} /> : null}
@@ -230,17 +230,27 @@ export default function ParentHome() {
                 </>
               ) : null}
 
-              <View style={{ gap: space.md }}>
-                <Button tone="white" icon="school" label={`Programme de ${selected.grade || "l'année"}`} onPress={() => router.push({ pathname: "/programme", params: { lid: selected.id } })} />
-                <Button tone="white" icon="document-text" label="Interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid: selected.id } })} />
-                <Button tone="white" icon="calendar" label={`Agenda ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child/agenda", params: { lid: selected.id } })} />
-                <Button tone="white" icon="checkbox" label="Tâches" onPress={() => router.push({ pathname: "/todos", params: { lid: selected.id } })} />
-                <Button tone="white" icon="repeat" label="Habitudes" onPress={() => router.push({ pathname: "/habits", params: { lid: selected.id } })} />
-                <Button tone="white" icon="journal" label="Journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid: selected.id } })} />
-                <Button tone="white" icon="star" label="Journal de fierté de la semaine" onPress={() => router.push({ pathname: "/fierte", params: { lid: selected.id } })} />
-                <Button tone="white" icon="calculator" label="Calcul mental : niveau et tables" onPress={() => router.push({ pathname: "/parent/calcul", params: { lid: selected.id } })} />
-                <Button tone="white" icon="game-controller" label={`Ouvrir l'espace ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child", params: { lid: selected.id } })} />
-              </View>
+              <Button tone="white" emoji="🎮" label={`Ouvrir l'espace ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child", params: { lid: selected.id } })} />
+              {/* Le reste, replié : on l'ouvre quand on en a besoin. */}
+              <Pressable accessibilityRole="button" accessibilityState={{ expanded: orga }} onPress={() => setOrga(!orga)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 48 }}>
+                <T v="h3" style={{ flex: 1 }}>
+                  Organisation et réglages
+                </T>
+                <Ionicons name={orga ? "chevron-up" : "chevron-down"} size={24} color={color.ink} />
+              </Pressable>
+              {orga ? (
+                <View style={{ gap: space.md }}>
+                  <Button tone="white" icon="flag" label={`Objectifs ${de(selected.name)}`} onPress={() => router.push("/parent/objectifs")} />
+                  <Button tone="white" icon="document-text" label="Interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="calendar" label={`Agenda ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child/agenda", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="checkbox" label="Tâches" onPress={() => router.push({ pathname: "/todos", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="repeat" label="Habitudes" onPress={() => router.push({ pathname: "/habits", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="journal" label="Journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="star" label="Journal de fierté de la semaine" onPress={() => router.push({ pathname: "/fierte", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="calculator" label="Calcul mental : niveau et tables" onPress={() => router.push({ pathname: "/parent/calcul", params: { lid: selected.id } })} />
+                  <Button tone="white" icon="school" label={`Programme de ${selected.grade || "l'année"}`} onPress={() => router.push({ pathname: "/programme", params: { lid: selected.id } })} />
+                </View>
+              ) : null}
             </>
           ) : null}
           </SlideIn>

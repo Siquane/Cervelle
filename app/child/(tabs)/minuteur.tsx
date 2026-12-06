@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BackLink } from "../../../src/components/BackLink";
 import { router, useLocalSearchParams } from "expo-router";
 import { Alert, ScrollView, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -103,6 +104,7 @@ export default function TimerTab() {
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["top", "left", "right"]}>
       <KeyboardSafe>
       <ScrollView contentContainerStyle={{ padding: GUTTER, gap: space.lg, paddingBottom: 40 }}>
+        <BackLink />
         <View style={{ flexDirection: "row", alignItems: "center" }}>
           <T v="h2" style={{ flex: 1 }}>
             Minuteur

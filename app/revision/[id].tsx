@@ -59,6 +59,7 @@ function BossCard({ r, lid }: { r: RevisionDetail; lid: string }) {
 
 function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
   const [open, setOpen] = useState<string | null>(r.notions[0]?.id ?? null);
+  const [more, setMore] = useState(false);
   // What is left to learn, rather than a mark.
   const toReview = r.notions.flatMap((n): { mastery: string }[] => (n.children.length ? n.children : [n])).filter((n) => n.mastery !== "mastered").length;
   const toReviewLabel = toReview ? `${toReview} notion${toReview > 1 ? "s" : ""} à revoir` : "tout est compris";
@@ -82,14 +83,27 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
           </View>
           <T v="h3">{r.progress} %</T>
         </View>
-        <Step done={r.steps.sheets} label="Fiches de révision" detail={r.steps.sheets ? "Lues" : `${r.sheets.length} fiches à lire`} onPress={() => router.push({ pathname: "/revision/sheets", params: { lid, id: r.id } })} />
+        {/* Un seul gros bouton : Cervelle choisit les questions (les notions à revoir d'abord). */}
+        <Button emoji="⚡" label="Réviser · 5 minutes" onPress={() => play("express")} />
+        <Step done={r.steps.sheets} label="Lire mes fiches" detail={r.steps.sheets ? "Lues" : `${r.sheets.length} fiches à lire`} onPress={() => router.push({ pathname: "/revision/sheets", params: { lid, id: r.id } })} />
         <Step done={r.steps.quizBest !== null} label="Quiz" detail={r.steps.quizBest !== null ? `Fait · ${toReviewLabel}` : "10 questions rapides"} onPress={() => play("qcm")} />
-        <Step done={r.steps.examBest !== null} label="Interro" detail={r.steps.examBest !== null ? `Faite · ${toReviewLabel}` : "15 questions de tous types"} onPress={() => play("interro")} />
-        <Button tone="white" small emoji="🃏" label="Fiches-questions" onPress={() => play("cartes")} style={{ marginTop: space.sm }} />
-        <Button tone="white" small emoji="⚡" label="Révision express · 6 questions" onPress={() => play("express")} />
-        <Button tone="white" small emoji="🧠" label="Carte mentale" onPress={() => router.push({ pathname: "/revision/mindmap", params: { lid, revisionId: r.id } })} />
-        <Button tone="white" small emoji="🤝" label="Réviser à deux" onPress={() => router.push({ pathname: "/duo/[id]", params: { id: r.id, lid } })} />
-        <Button tone="white" small emoji="🎒" label="Apprends-le à tes parents" loading={teach.isPending} onPress={() => teach.mutate()} />
+        <Step done={false} label="Cartes mémoire" detail="Retourne la carte : tu savais ?" onPress={() => play("cartes")} />
+        <Step done={r.steps.examBest !== null} label="Interro blanche" detail={r.steps.examBest !== null ? `Faite · ${toReviewLabel}` : "15 questions, comme en classe"} onPress={() => play("interro")} />
+        {/* Les autres façons de réviser, repliées pour ne pas tout montrer d'un coup. */}
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: more }} onPress={() => setMore(!more)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 44, marginTop: space.sm }}>
+          <T v="bodyBold" style={{ flex: 1, color: color.brand }}>
+            Plus de façons de réviser
+          </T>
+          <Ionicons name={more ? "chevron-up" : "chevron-down"} size={22} color={color.brand} />
+        </Pressable>
+        {more ? (
+          <View style={{ gap: space.sm }}>
+            <Button tone="white" small emoji="🧠" label="Carte mentale" onPress={() => router.push({ pathname: "/revision/mindmap", params: { lid, revisionId: r.id } })} />
+            <Button tone="white" small emoji="🤝" label="Réviser à deux" onPress={() => router.push({ pathname: "/duo/[id]", params: { id: r.id, lid } })} />
+            <Button tone="white" small emoji="🗣" label="Apprends-le à tes parents" loading={teach.isPending} onPress={() => teach.mutate()} />
+            <Button tone="white" small emoji="💬" label="Poser une question à Cervelle" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: r.id } })} />
+          </View>
+        ) : null}
       </Card>
 
       {r.boss ? <BossCard r={r} lid={lid} /> : null}
@@ -253,7 +267,6 @@ export default function RevisionScreen() {
           <SlideIn k={tab} direction={tab === "sheets" ? 1 : -1} style={{ gap: space.lg }}>
             {tab === "progress" ? <Progression r={r} lid={lid} /> : <SheetList r={r} lid={lid} />}
           </SlideIn>
-          <Button tone="white" emoji="💬" label="Poser une question à Cervelle" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: r.id } })} />
         </>
       ) : null}
 

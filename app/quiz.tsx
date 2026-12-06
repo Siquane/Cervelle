@@ -248,7 +248,6 @@ export default function Quiz() {
         </View>
         <T v="small" style={{ textAlign: "center" }}>
           {score.correct} réponse{score.correct > 1 ? "s" : ""} juste{score.correct > 1 ? "s" : ""} sur {score.total}
-          {mode === "interro" ? ` · ${Math.round(pct / 5)}/20` : ""}
         </T>
         {finish.isPending ? <T v="small" style={{ textAlign: "center" }}>Enregistrement…</T> : null}
         {finish.error ? <ErrorBox message={errorMessage(finish.error)} onRetry={() => finish.mutate()} /> : null}

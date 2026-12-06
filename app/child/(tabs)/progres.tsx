@@ -1,4 +1,5 @@
 import { ScrollView, View } from "react-native";
+import { BackLink } from "../../../src/components/BackLink";
 import { Emoji } from "../../../src/components/Emoji";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -133,6 +134,7 @@ export default function ProgressTab() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["top", "left", "right"]}>
       <ScrollView contentContainerStyle={{ padding: GUTTER, gap: space.lg, paddingBottom: 40 }}>
+        <BackLink />
         <T v="h2">Mes progrès</T>
 
         <BadgesPreview lid={lid} />

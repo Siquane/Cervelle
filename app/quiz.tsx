@@ -21,15 +21,28 @@ import { isNetworkError, queueOffline, withOffline } from "../src/lib/offline";
 import { syncNotifications } from "../src/lib/notifications";
 import { color, font, radius, space } from "../src/theme/tokens";
 
+/**
+ * L'enfant a choisi « À revoir » sur une carte : c'est honnête, et c'est
+ * comme ça qu'on apprend. Un petit mot d'encouragement, jamais « raté ».
+ */
+export const ENCOURAGEMENTS = [
+  "Bien vu ! Dire « à revoir », c'est déjà apprendre.",
+  "Pas de souci : on la reverra bientôt, et tu la sauras.",
+  "C'est en révisant qu'on retient. Courage !",
+  "Tu es honnête, c'est top : on la retravaille ensemble.",
+  "Chaque carte revue te rapproche du but. Continue !",
+];
+const encouragement = (seed: string) => ENCOURAGEMENTS[[...seed].reduce((n, c) => n + c.charCodeAt(0), 0) % ENCOURAGEMENTS.length];
+
 function Feedback({ r, mode }: { r: AnswerResult; mode: string }) {
   const selfGraded = mode === "cartes";
   return (
     <Reaction good={r.correct}>
-    <Card style={{ gap: space.sm, backgroundColor: r.correct ? color.greenSoft : color.redSoft, borderColor: r.correct ? color.green : color.red }}>
+    <Card style={{ gap: space.sm, backgroundColor: r.correct ? color.greenSoft : selfGraded ? color.sunSoft : color.redSoft, borderColor: r.correct ? color.green : selfGraded ? color.sunEdge : color.red }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-        <Ionicons name={r.correct ? "checkmark-circle" : "close-circle"} size={28} color={r.correct ? color.green : color.red} />
-        <T v="h3" style={{ flex: 1, color: r.correct ? color.green : color.red }}>
-          {r.correct ? (selfGraded ? "Super !" : "Bonne réponse !") : selfGraded ? "On la reverra" : "Pas tout à fait"}
+        <Ionicons name={r.correct ? "checkmark-circle" : selfGraded ? "heart" : "close-circle"} size={28} color={r.correct ? color.green : selfGraded ? color.sunDark : color.red} />
+        <T v="h3" style={{ flex: 1, color: r.correct ? color.green : selfGraded ? color.sunDark : color.red }}>
+          {r.correct ? (selfGraded ? "Super !" : "Bonne réponse !") : selfGraded ? encouragement(r.expected) : "Pas tout à fait"}
         </T>
         {r.coins ? <T v="bodyBold" style={{ color: color.sunDark }}>+{r.coins} 🪙</T> : null}
       </View>
@@ -254,17 +267,20 @@ export default function Quiz() {
 
   // La carte se retourne : verte si tu la sais, violette si on la reverra.
   const flipped = result && mode !== "cartes";
+  // Une carte mémoire : c'est l'enfant qui a dit « Je savais » ou « À revoir ».
+  const selfGraded = q.type === "carte";
+  const kind = result && !result.correct && selfGraded ? encouragement(q.id) : null;
   const back = flipped ? (
     <Reaction good={result.correct}>
       <View style={{ minHeight: 210, borderRadius: 28, backgroundColor: result.correct ? color.greenFill : QUIZ_VIOLET, borderBottomWidth: 6, borderColor: result.correct ? "#015C2E" : "#3F2394", padding: space.lg, gap: space.md, transform: [{ rotate: result.correct ? "-1.5deg" : "1.5deg" }] }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
           <Ionicons name={result.correct ? "checkmark-circle" : "bulb"} size={28} color={color.white} />
           <T v="h3" style={{ flex: 1, color: color.white }}>
-            {result.correct ? "Tu la sais !" : "Presque ! On la reverra"}
+            {result.correct ? "Tu la sais !" : selfGraded ? "Pas de souci, on la reverra !" : "Presque ! On la reverra"}
           </T>
           <SpeakButton id={`r-${q.id}`} text={[result.correct ? "" : `La réponse : ${result.expected}`, result.comment, result.explanation].filter(Boolean).join(". ")} />
         </View>
-        {!result.correct && result.expected ? (
+        {!result.correct && result.expected && !selfGraded ? (
           <View style={{ borderRadius: radius.md, backgroundColor: "rgba(255,255,255,0.16)", padding: space.md }}>
             <T v="small" style={{ color: "rgba(255,255,255,0.9)" }}>
               La réponse
@@ -300,13 +316,19 @@ export default function Quiz() {
   const footer = result ? (
     <View style={{ paddingHorizontal: 20, paddingTop: space.md, paddingBottom: 20, gap: space.md, backgroundColor: result.correct ? color.greenSoft : color.sunSoft, borderTopLeftRadius: 28, borderTopRightRadius: 28 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-        <Mascot size={64} mood={result.correct ? "wow" : "sad"} />
+        <Mascot size={64} mood={result.correct ? "wow" : selfGraded ? "happy" : "sad"} />
         <View style={{ flex: 1, backgroundColor: color.card, borderRadius: 18, borderBottomLeftRadius: 6, paddingHorizontal: space.md, paddingVertical: space.sm }}>
           <T v="body">
-            <T v="bodyBold" style={{ color: result.correct ? color.green : color.sunDark }}>
-              {result.correct ? "Bravo ! " : "Presque ! "}
-            </T>
-            {mode === "cartes" ? (result.correct ? "Tu la savais." : "On la reverra bientôt.") : result.correct ? "Tu la sais." : "Lis le dos de la carte, on la reverra."}
+            {kind ? (
+              kind
+            ) : (
+              <>
+                <T v="bodyBold" style={{ color: result.correct ? color.green : color.sunDark }}>
+                  {result.correct ? "Bravo ! " : "Presque ! "}
+                </T>
+                {mode === "cartes" ? (result.correct ? "Tu la savais." : "On la reverra bientôt.") : result.correct ? "Tu la sais." : "Lis le dos de la carte, on la reverra."}
+              </>
+            )}
           </T>
         </View>
         {result.coins ? (

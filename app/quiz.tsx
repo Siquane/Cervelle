@@ -17,7 +17,7 @@ import { QuestionView, type Answer } from "../src/components/QuestionView";
 import { Button, Card, ErrorBox, Loading, Page, ProgressBar, T, TopBar } from "../src/components/ui";
 import { MODE_LABEL } from "../src/lib/format";
 import { useLid } from "../src/lib/lid";
-import { isNetworkError, queueOffline, withOffline } from "../src/lib/offline";
+import { forgetLocal, isNetworkError, queueOffline, readLocal, saveLocal, withOffline } from "../src/lib/offline";
 import { syncNotifications } from "../src/lib/notifications";
 import { color, font, radius, space } from "../src/theme/tokens";
 
@@ -56,6 +56,10 @@ function Feedback({ r, mode }: { r: AnswerResult; mode: string }) {
   );
 }
 
+/** Un quiz commencé, gardé sur le téléphone pour le reprendre (24 h au plus). */
+type SavedQuiz = { questions: Question[]; index: number; score: { correct: number; total: number; coins: number }; log: { notionId: string; notionTitle: string; correct: boolean }[]; seconds: number; savedAt: number };
+const RESUME_MS = 24 * 3600 * 1000;
+
 export default function Quiz() {
   useStopSpeakingOnLeave();
   const { mode = "qcm", revisionId, notionIds } = useLocalSearchParams<{ mode?: QuizMode; revisionId?: string; notionIds?: string }>();
@@ -71,6 +75,13 @@ export default function Quiz() {
     staleTime: Infinity,
     gcTime: 0,
   });
+  // Reprendre un quiz commencé : on demande d'abord « Continuer » ou « Recommencer ».
+  const progressKey = `quiz-progress-${lid}-${mode}-${revisionId ?? ""}-${notionIds ?? ""}`;
+  const [saved] = useState(() => {
+    const s = readLocal<SavedQuiz>(progressKey);
+    return s && Date.now() - s.savedAt < RESUME_MS && s.index > 0 && s.index < s.questions.length ? s : null;
+  });
+  const [choice, setChoice] = useState<"ask" | "resume" | "new">(saved ? "ask" : "new");
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<AnswerResult | null>(null);
   const [score, setScore] = useState({ correct: 0, total: 0, coins: 0 });
@@ -124,9 +135,18 @@ export default function Quiz() {
     },
   });
 
-  const questions = quiz.data ?? [];
+  const questions = choice === "resume" && saved ? saved.questions : (quiz.data ?? []);
   const q = questions[index];
   const done = questions.length > 0 && index >= questions.length;
+
+  // Après chaque réponse, l'avancement est gardé : en revenant, on peut continuer.
+  useEffect(() => {
+    if (choice === "ask" || !questions.length) return;
+    if (done) return forgetLocal(progressKey);
+    const answered = result ? index + 1 : index;
+    if (answered === 0 || answered >= questions.length) return;
+    saveLocal(progressKey, { questions, index: answered, score, log, seconds: Math.round((Date.now() - startedAt.current) / 1000), savedAt: Date.now() } satisfies SavedQuiz);
+  }, [choice, index, result, done, questions.length]);
 
   useEffect(() => {
     if (done && !finish.isPending && !finish.isSuccess && !finish.isError) finish.mutate();
@@ -134,6 +154,42 @@ export default function Quiz() {
 
   const title = MODE_LABEL[mode] ?? "Quiz";
 
+  if (choice === "ask" && saved) {
+    return (
+      <Page header={<TopBar title={title} />}>
+        <View style={{ alignItems: "center", gap: space.md, paddingTop: space.lg }}>
+          <Mascot size={120} mood="happy" />
+          <T v="h2" style={{ textAlign: "center" }}>
+            {"Tu avais commencé ce quiz\u00a0!"}
+          </T>
+          <T v="body" style={{ textAlign: "center" }}>
+            Tu en étais à la question {saved.index + 1} sur {saved.questions.length}. {"On continue\u00a0?"}
+          </T>
+          <ProgressBar value={(saved.index / saved.questions.length) * 100} />
+        </View>
+        <Button
+          icon="play"
+          label="Continuer où j'en étais"
+          onPress={() => {
+            setIndex(saved.index);
+            setScore(saved.score);
+            setLog(saved.log);
+            startedAt.current = Date.now() - saved.seconds * 1000;
+            setChoice("resume");
+          }}
+        />
+        <Button
+          tone="white"
+          icon="refresh"
+          label="Recommencer"
+          onPress={() => {
+            forgetLocal(progressKey);
+            setChoice("new");
+          }}
+        />
+      </Page>
+    );
+  }
   if (quiz.isLoading) return <Loading />;
   if (quiz.error) return <Page header={<TopBar title={title} />}><ErrorBox message={errorMessage(quiz.error)} onRetry={() => quiz.refetch()} /></Page>;
   if (questions.length === 0) {

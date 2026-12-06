@@ -108,3 +108,33 @@ export async function flushOutbox(post: (path: string, body: unknown) => Promise
     flushing = false;
   }
 }
+
+// Petites choses gardées partout, navigateur compris (un quiz commencé) :
+// localStorage sur le web, un fichier sur le téléphone.
+export function saveLocal(key: string, data: unknown) {
+  if (supported) return saveOffline(key, data);
+  try {
+    globalThis.localStorage?.setItem(`cervelle.${key}`, JSON.stringify(data));
+  } catch {
+    // Stockage plein ou bloqué : tant pis pour la reprise.
+  }
+}
+
+export function readLocal<T>(key: string): T | null {
+  if (supported) return readOffline<T>(key);
+  try {
+    const v = globalThis.localStorage?.getItem(`cervelle.${key}`);
+    return v ? (JSON.parse(v) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function forgetLocal(key: string) {
+  if (supported) return forgetOffline(key);
+  try {
+    globalThis.localStorage?.removeItem(`cervelle.${key}`);
+  } catch {
+    // Rien à oublier.
+  }
+}

@@ -1,6 +1,6 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEffect, useRef } from "react";
-import { Alert, AppState } from "react-native";
+import { Alert, AppState, View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
@@ -14,13 +14,16 @@ import { color, font } from "../../../src/theme/tokens";
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
+// 4 onglets et la photo au centre (audit UX, sur le modèle de Wilgo).
 const TABS: { name: string; title: string; icon: IconName; on: IconName }[] = [
   { name: "index", title: "Accueil", icon: "home-outline", on: "home" },
-  { name: "agenda", title: "Agenda", icon: "calendar-outline", on: "calendar" },
-  { name: "minuteur", title: "Minuteur", icon: "timer-outline", on: "timer" },
-  { name: "progres", title: "Progrès", icon: "stats-chart-outline", on: "stats-chart" },
-  { name: "amis", title: "Amis", icon: "people-outline", on: "people" },
+  { name: "lecons", title: "Leçons", icon: "library-outline", on: "library" },
+  { name: "photo", title: "Photo", icon: "camera", on: "camera" },
+  { name: "jouer", title: "Jouer", icon: "game-controller-outline", on: "game-controller" },
+  { name: "moi", title: "Moi", icon: "person-circle-outline", on: "person-circle" },
 ];
+// Anciens onglets, devenus des pages ouvertes depuis Jouer et Moi (mêmes adresses).
+const HIDDEN = ["agenda", "minuteur", "progres", "amis"];
 
 /** Ends the timer's phase when its time is up, whichever tab is open. */
 function useTimerWatcher(lid: string) {
@@ -100,11 +103,23 @@ export default function ChildTabs() {
           name={t.name}
           options={{
             title: t.title,
-            tabBarIcon: ({ focused, color: c }) => <Ionicons name={focused ? t.on : t.icon} size={26} color={c as string} />,
-            tabBarBadge: t.name === "amis" && news > 0 ? news : undefined,
+            tabBarIcon: ({ focused, color: c }) =>
+              t.name === "photo" ? (
+                // La photo : un rond rose en relief, au centre.
+                <View style={{ width: 56, height: 56, borderRadius: 28, marginTop: -22, backgroundColor: color.brandFill, borderBottomWidth: 4, borderColor: color.brandEdge, alignItems: "center", justifyContent: "center", boxShadow: `0 4px 12px ${color.glow}` }}>
+                  <Ionicons name="camera" size={28} color={color.white} />
+                </View>
+              ) : (
+                <Ionicons name={focused ? t.on : t.icon} size={26} color={c as string} />
+              ),
+            tabBarAccessibilityLabel: t.name === "photo" ? "Prendre une photo : leçon, exercice ou copie" : undefined,
+            tabBarBadge: t.name === "jouer" && news > 0 ? news : undefined,
             tabBarBadgeStyle: { backgroundColor: color.brandFill, color: color.white, fontFamily: font.textBlack },
           }}
         />
+      ))}
+      {HIDDEN.map((name) => (
+        <Tabs.Screen key={name} name={name} options={{ href: null }} />
       ))}
     </Tabs>
   );

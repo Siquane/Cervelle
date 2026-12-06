@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BackLink } from "../../../src/components/BackLink";
 import { Alert, Pressable, ScrollView, View } from "react-native";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -54,6 +55,7 @@ export default function AgendaTab() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["top", "left", "right"]}>
       <ScrollView contentContainerStyle={{ padding: GUTTER, gap: space.lg, paddingBottom: 40 }}>
+        <BackLink />
         <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
           <T v="h2" style={{ flex: 1 }}>
             {MONTHS[m - 1].charAt(0).toUpperCase() + MONTHS[m - 1].slice(1)} {y}

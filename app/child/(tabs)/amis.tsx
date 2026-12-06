@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { BackLink } from "../../../src/components/BackLink";
 import { Alert, Pressable, ScrollView, TextInput, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -112,6 +113,7 @@ export default function FriendsTab() {
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["top", "left", "right"]}>
       <KeyboardSafe>
       <ScrollView contentContainerStyle={{ padding: GUTTER, gap: space.lg, paddingBottom: 40 }}>
+        <BackLink />
         <T v="h2">Mes amis</T>
 
         {shownCheers.length ? (

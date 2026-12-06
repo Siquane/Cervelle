@@ -18,6 +18,7 @@ export default function NewRevision() {
   const params = useLocalSearchParams<{ subject?: string }>();
   const refresh = useRefreshLearner(lid);
   const [pages, setPages] = useState<PickedPage[]>([]);
+  const [more, setMore] = useState(false);
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState(params.subject ?? "");
   const [examDate, setExamDate] = useState<string | null>(null);
@@ -97,11 +98,16 @@ export default function NewRevision() {
         </View>
       ) : null}
 
+      {/* Titre, matière et date : Cervelle les trouve seul ; on les ouvre si on veut. */}
+      {more ? (
       <Card style={{ gap: space.lg }}>
         <Field label="Titre (facultatif)" value={title} onChangeText={setTitle} placeholder="Cervelle le trouve tout seul" maxLength={120} />
         <Field label="Matière (facultatif)" value={subject} onChangeText={setSubject} placeholder="Histoire, SVT, Anglais…" maxLength={60} />
         <DateField label="Date de l'interro (facultatif)" value={examDate} onChange={setExamDate} />
       </Card>
+      ) : (
+        <Button small tone="ghost" icon="add" label="Ajouter la date de l'interro, le titre…" onPress={() => setMore(true)} />
+      )}
 
       {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
       <Button label="Préparer mes fiches et mes quiz" emoji="✨" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />

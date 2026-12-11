@@ -6,7 +6,7 @@
 // layer « face »: under the eyes. Default: on top of everything.
 
 import type { Shape } from "./geometry";
-import { CROWN, HAT_BAND } from "./geometry";
+import { CAP_BAND, CROWN, HAT_BAND } from "./geometry";
 
 const INK = "#1F1A3D";
 const st = { stroke: INK, strokeWidth: 4 };
@@ -27,16 +27,18 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   beret: {
+    // Un béret souple, penché vers la droite, qui couvre tout le haut de la tête.
     shapes: [
-      { kind: "path", d: "M 52 62 C 50 30 156 26 158 58 C 150 70 66 72 52 62 Z", fill: "#3D3A66", ...st },
-      { kind: "path", d: "M 104 30 L 108 18", fill: "none", ...st },
+      { kind: "path", d: "M 38 74 C 24 44 62 14 112 14 C 164 14 192 40 176 66 C 168 76 156 72 150 66 C 120 56 70 60 38 74 Z", fill: "#3D3A66", ...st },
+      { kind: "path", d: "M 42 72 C 74 58 124 54 154 66", fill: "none", stroke: "#2B2560", strokeWidth: 5 },
+      { kind: "path", d: "M 110 16 L 114 4", fill: "none", ...st },
     ],
   },
   paille: {
     shapes: [
-      { kind: "ellipse", cx: 103, cy: 58, rx: 76, ry: 13, fill: "#F2CF7A", ...st },
-      { kind: "path", d: "M 66 56 C 66 22 140 22 140 56 Z", fill: "#F7DC94", ...st },
-      { kind: "path", d: "M 67 48 C 90 54 116 54 139 48 L 140 56 C 116 62 90 62 66 56 Z", fill: "#E5484D", ...st },
+      { kind: "ellipse", cx: 103, cy: 66, rx: 90, ry: 15, fill: "#F2CF7A", ...st },
+      { kind: "path", d: "M 50 64 C 50 18 156 18 156 64 Z", fill: "#F7DC94", ...st },
+      { kind: "path", d: "M 50 53 C 84 61 122 61 156 53 L 156 64 C 122 72 84 72 50 64 Z", fill: "#E5484D", ...st },
     ],
   },
   antennes: {
@@ -64,11 +66,11 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   bonnet_noel: {
-    // D'un bord à l'autre de la tête ; la pointe retombe à droite.
+    // Enfoncé sur la tête (bande blanche CAP_BAND) ; la pointe retombe à droite.
     shapes: [
-      { kind: "path", d: "M 49.7 55 C 48.3 21 74.6 -1 105.2 -3.1 C 134.4 -6.6 156.3 6.2 163.6 27.8 C 165.8 35.7 165.8 43.7 163.6 49.8 L 155.5 46.3 C 154.8 38.3 152.6 31.4 149 26.6 C 150.4 32.5 151.2 38.5 150.4 44.5 Z", fill: "#E5484D", ...st },
-      { kind: "path", d: HAT_BAND, fill: "#FFFFFF", ...st },
-      { kind: "circle", cx: 165, cy: 55.8, r: 10, fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 42 66 C 38 24 72 -4 112 -4 C 152 -4 178 22 184 64 L 172 68 C 168 50 160 38 150 32 C 156 42 160 52 164 64 C 136 42 70 44 42 66 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: CAP_BAND, fill: "#FFFFFF", ...st },
+      { kind: "circle", cx: 180, cy: 74, r: 11, fill: "#FFFFFF", ...st },
     ],
   },
   citrouille: {
@@ -112,20 +114,23 @@ export const WARDROBE: Record<string, Item> = {
 
   explorateur: {
     shapes: [
-      { kind: "ellipse", cx: 103, cy: 58, rx: 70, ry: 12, fill: "#B8865A", ...st },
-      { kind: "path", d: "M 64 56 C 62 24 144 24 142 56 Z", fill: "#D4A373", ...st },
-      { kind: "path", d: "M 64 48 C 90 54 116 54 142 48 L 142 56 C 116 62 90 62 64 56 Z", fill: "#6B4423", ...st },
+      { kind: "ellipse", cx: 103, cy: 66, rx: 88, ry: 14, fill: "#B8865A", ...st },
+      { kind: "path", d: "M 50 64 C 48 16 158 16 156 64 Z", fill: "#D4A373", ...st },
+      { kind: "path", d: "M 50 53 C 84 61 122 61 156 53 L 156 64 C 122 72 84 72 50 64 Z", fill: "#6B4423", ...st },
     ],
   },
 
   // Chemin d'étoiles (cadeaux du 50e palier)
   casque_astronaute: {
+    // Une bulle de verre autour de toute la tête (on voit Cervelle à travers),
+    // un reflet, un col en bas et une antenne.
     shapes: [
-      { kind: "path", d: "M 14 112 C 6 30 200 30 192 112", fill: "none", stroke: "#DDF3FF", strokeWidth: 10 },
-      { kind: "path", d: "M 14 112 C 6 30 200 30 192 112", fill: "none", ...st },
-      { kind: "rect", x: 8, y: 108, width: 190, height: 16, rx: 8, fill: "#E3E6EF", ...st },
-      { kind: "path", d: "M 150 44 L 168 14", fill: "none", ...st },
-      { kind: "circle", cx: 170, cy: 10, r: 7, fill: "#FF5C8A", ...st },
+      { kind: "ellipse", cx: 103.5, cy: 98, rx: 96, ry: 86, fill: "#CFEFFF", fillOpacity: 0.14, stroke: "#8FB3E0", strokeWidth: 5 },
+      { kind: "path", d: "M 30 70 C 40 46 60 28 86 20", fill: "none", stroke: "#FFFFFF", strokeWidth: 8 },
+      { kind: "path", d: "M 26 92 L 27 82", fill: "none", stroke: "#FFFFFF", strokeWidth: 8 },
+      { kind: "path", d: "M 30 152 C 64 174 142 174 176 152 L 178 166 C 142 190 64 190 28 166 Z", fill: "#E3E6EF", ...st },
+      { kind: "path", d: "M 148 18 L 160 -8", fill: "none", ...st },
+      { kind: "circle", cx: 161, cy: -11, r: 7, fill: "#FF5C8A", ...st },
     ],
   },
   couronne_feuilles: {
@@ -267,13 +272,15 @@ export const WARDROBE: Record<string, Item> = {
 
   // ── Carte au trésor ──
   chapeau_pirate: {
+    // Tricorne enfoncé sur la tête : le bas suit le haut de la tête et
+    // déborde un peu de chaque côté.
     shapes: [
-      { kind: "path", d: "M 34 62 C 40 40 60 30 76 34 C 86 14 120 14 130 34 C 146 30 166 40 172 62 C 140 52 66 52 34 62 Z", fill: "#2A2440", ...st },
-      { kind: "path", d: "M 40 60 C 70 52 136 52 166 60", fill: "none", stroke: "#FFC23D", strokeWidth: 4 },
-      { kind: "circle", cx: 103, cy: 36, r: 9, fill: "#FFFFFF", stroke: INK, strokeWidth: 2.5 },
-      { kind: "circle", cx: 100, cy: 35, r: 2, fill: INK },
-      { kind: "circle", cx: 106, cy: 35, r: 2, fill: INK },
-      { kind: "path", d: "M 93 48 L 113 40 M 93 40 L 113 48", fill: "none", stroke: "#FFFFFF", strokeWidth: 3 },
+      { kind: "path", d: "M 24 80 C 26 50 50 32 74 36 C 84 10 122 10 132 36 C 156 32 180 50 182 78 C 146 60 60 62 24 80 Z", fill: "#2A2440", ...st },
+      { kind: "path", d: "M 32 74 C 66 58 140 56 174 72", fill: "none", stroke: "#FFC23D", strokeWidth: 4 },
+      { kind: "circle", cx: 103, cy: 38, r: 10, fill: "#FFFFFF", stroke: INK, strokeWidth: 2.5 },
+      { kind: "circle", cx: 99.5, cy: 37, r: 2.2, fill: INK },
+      { kind: "circle", cx: 106.5, cy: 37, r: 2.2, fill: INK },
+      { kind: "path", d: "M 92 52 L 114 43 M 92 43 L 114 52", fill: "none", stroke: "#FFFFFF", strokeWidth: 3 },
     ],
   },
   // ── Calendrier de l'Avent (cases 4, 8, 12, 16, 20, 24) ──
@@ -286,12 +293,13 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   bonnet_lutin: {
+    // Enfoncé sur la tête (bande rouge CAP_BAND) ; la pointe part vers la droite.
     shapes: [
-      { kind: "path", d: "M 56 64 C 60 30 90 10 122 6 C 152 2 178 14 190 32 C 170 26 152 28 142 38 C 150 46 152 56 150 64 Z", fill: "#1F9E57", ...st },
-      { kind: "rect", x: 50, y: 56, width: 106, height: 18, rx: 9, fill: "#E5484D", ...st },
-      ...[66, 86, 106, 126, 146].map((x) => ({ kind: "circle" as const, cx: x, cy: 65, r: 3, fill: "#FFC23D" })),
-      { kind: "circle", cx: 192, cy: 36, r: 10, fill: "#FFC23D", ...st },
-      { kind: "path", d: "M 188 40 L 196 40", fill: "none", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 42 66 C 44 30 78 6 118 2 C 152 -2 180 10 196 30 C 176 26 160 30 152 40 C 158 48 162 56 164 64 C 136 42 70 44 42 66 Z", fill: "#1F9E57", ...st },
+      { kind: "path", d: CAP_BAND, fill: "#E5484D", ...st },
+      ...[[56, 70], [80, 63], [103, 60], [126, 61], [150, 67]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 3, fill: "#FFC23D" })),
+      { kind: "circle", cx: 197, cy: 34, r: 10, fill: "#FFC23D", ...st },
+      { kind: "path", d: "M 193 38 L 201 38", fill: "none", stroke: INK, strokeWidth: 3 },
     ],
   },
   nez_renne: {

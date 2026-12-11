@@ -76,6 +76,7 @@ function soft(s: Shape, p: Paints): El {
   if (filled && s.fill.toUpperCase() === "#FFFFFF" && !s.stroke) a.fill = "#FFFFFF";
   else if (filled) a.fill = s.fill === INK_COLOR ? p.ball("#3A3170") : p.ball(s.fill);
   else a.fill = s.fill;
+  if (s.fillOpacity != null) a.fillOpacity = s.fillOpacity;
   if (s.stroke) {
     const w = s.strokeWidth ?? 4;
     if (filled && s.stroke === INK_COLOR) {

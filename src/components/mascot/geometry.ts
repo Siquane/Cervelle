@@ -47,12 +47,19 @@ export const HAT_BAND = `${HAT_TOP} L 160.6 62 C 133 44.4 73 48 45.4 67 Z`;
 /** Une couronne : la bande, et 5 pointes qui montent (la plus haute au milieu). */
 export const CROWN = "M 45.4 67 C 73 48 133 44.4 160.6 62 L 162.1 47.9 L 156.3 4.2 L 143.1 28.9 L 130 -4.4 L 116.2 20.3 L 103 -19 L 89.8 21 L 76 -3 L 62.9 31 L 49.7 7 L 43.9 53 Z";
 
+// Bas des bonnets et des chapeaux souples : une bande de 16 posée plus bas que
+// HAT_BAND, qui couvre les bosses du haut de la tête (y 42 → 62) au lieu d'être
+// posée dessus comme un couvercle.
+export const CAP_TOP = "M 40 66 C 70 42 136 40 166 64";
+export const CAP_BAND = `${CAP_TOP} L 168 80 C 138 56 68 58 38 82 Z`;
+
 /** Accessory drawings, keyed by shop item id. `behindFace` ones go under the eyes. */
+type Paint = { fill: string; stroke?: string; strokeWidth?: number; /** Fill seen through (glass). */ fillOpacity?: number };
 export type Shape =
-  | { kind: "path"; d: string; fill: string; stroke?: string; strokeWidth?: number }
-  | { kind: "circle"; cx: number; cy: number; r: number; fill: string; stroke?: string; strokeWidth?: number }
-  | { kind: "ellipse"; cx: number; cy: number; rx: number; ry: number; fill: string; stroke?: string; strokeWidth?: number }
-  | { kind: "rect"; x: number; y: number; width: number; height: number; rx: number; fill: string; stroke?: string; strokeWidth?: number };
+  | ({ kind: "path"; d: string } & Paint)
+  | ({ kind: "circle"; cx: number; cy: number; r: number } & Paint)
+  | ({ kind: "ellipse"; cx: number; cy: number; rx: number; ry: number } & Paint)
+  | ({ kind: "rect"; x: number; y: number; width: number; height: number; rx: number } & Paint);
 
 const INK = "#1F1A3D";
 
@@ -75,24 +82,25 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     ],
   },
   toque: {
-    // Toque de chef : un haut gonflé en nuage avec des plis, posé derrière un
-    // bandeau arrondi.
+    // Toque de chef : un haut gonflé en nuage avec des plis, sur un bandeau qui
+    // suit le haut de la tête d'un bord à l'autre.
     shapes: [
-      { kind: "path", d: "M 78 56 L 78 46 C 66 42 56 32 62 20 C 64 8 76 2 86 8 C 90 -6 116 -6 120 6 C 132 0 148 10 144 22 C 150 34 140 42 128 46 L 128 56 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 84 24 C 82 32 83 40 86 47 M 103 18 L 103 49 M 122 24 C 124 32 123 40 120 47", fill: "none", stroke: INK, strokeWidth: 3 },
-      { kind: "path", d: "M 74 44 C 92 52 114 52 132 44 L 132 62 C 114 72 92 72 74 62 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 60 60 C 40 52 38 26 58 18 C 60 0 82 -8 96 2 C 102 -12 128 -12 134 2 C 150 -6 172 10 164 28 C 178 38 170 56 148 58 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 80 22 C 78 32 79 42 82 52 M 103 14 L 103 50 M 126 22 C 128 32 127 42 124 52", fill: "none", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: CAP_BAND, fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
     ],
   },
   sorcier: {
     shapes: [
       // Bord du chapeau d'abord (l'arrière passe derrière le cône), puis le cône,
-      // puis la moitié avant du bord par-dessus le pied du cône.
-      { kind: "ellipse", cx: 103, cy: 56, rx: 54, ry: 9, fill: "#6D3FD9", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 66 56 L 116 -18 L 140 56 Z", fill: "#8B5CF6", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 49 56 A 54 9 0 0 0 157 56 Z", fill: "#6D3FD9" },
-      { kind: "path", d: "M 49 56 A 54 9 0 0 0 157 56", fill: "none", stroke: INK, strokeWidth: 4 },
-      { kind: "circle", cx: 112, cy: 22, r: 4, fill: "#FFC23D" },
-      { kind: "circle", cx: 98, cy: 40, r: 3, fill: "#FFC23D" },
+      // puis la moitié avant du bord par-dessus le pied du cône. Le bord est posé
+      // bas (y 64) et large, pour que le chapeau entoure la tête.
+      { kind: "ellipse", cx: 103, cy: 64, rx: 70, ry: 11, fill: "#6D3FD9", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 46 64 L 118 -20 L 160 64 Z", fill: "#8B5CF6", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 33 64 A 70 11 0 0 0 173 64 Z", fill: "#6D3FD9" },
+      { kind: "path", d: "M 33 64 A 70 11 0 0 0 173 64", fill: "none", stroke: INK, strokeWidth: 4 },
+      { kind: "circle", cx: 114, cy: 20, r: 4, fill: "#FFC23D" },
+      { kind: "circle", cx: 98, cy: 42, r: 3.5, fill: "#FFC23D" },
     ],
   },
   casque: {

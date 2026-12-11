@@ -82,12 +82,12 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     ],
   },
   toque: {
-    // Toque de chef : un haut gonflé en nuage avec des plis, sur un bandeau qui
-    // suit le haut de la tête d'un bord à l'autre.
+    // Toque de chef : un tube plissé enfoncé sur la tête (le bas suit la tête),
+    // coiffé d'un gros nuage plus large que le tube.
     shapes: [
-      { kind: "path", d: "M 60 60 C 40 52 38 26 58 18 C 60 0 82 -8 96 2 C 102 -12 128 -12 134 2 C 150 -6 172 10 164 28 C 178 38 170 56 148 58 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 80 22 C 78 32 79 42 82 52 M 103 14 L 103 50 M 126 22 C 128 32 127 42 124 52", fill: "none", stroke: INK, strokeWidth: 3 },
-      { kind: "path", d: CAP_BAND, fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 62 38 L 144 38 L 158 78 C 130 62 76 62 48 78 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 80 52 L 77 67 M 103 52 L 103 64 M 126 52 L 129 67", fill: "none", stroke: "#B9BCD6", strokeWidth: 3 },
+      { kind: "path", d: "M 64 50 C 40 50 32 24 50 12 C 48 -6 72 -16 88 -6 C 96 -20 122 -20 130 -6 C 146 -16 170 -4 166 14 C 182 24 174 50 148 50 C 130 54 82 54 64 50 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
     ],
   },
   sorcier: {

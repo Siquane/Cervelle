@@ -12,7 +12,7 @@ import { Coin } from "../../src/components/Coin";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { Scene } from "../../src/components/mascot/Scene";
 import { Button, ErrorBox, Loading, Page, T, TopBar } from "../../src/components/ui";
-import { shortDate } from "../../src/lib/format";
+import { shortDate, untilLabel } from "../../src/lib/format";
 import { useLid } from "../../src/lib/lid";
 import { color, font, radius, size, space, themed } from "../../src/theme/tokens";
 
@@ -66,6 +66,14 @@ function Tile({ item, tried, onTry, tileW }: { item: ShopItem; tried: boolean; o
         Porté
       </T>
     );
+  } else if (item.gift) {
+    foot = (
+      <View style={{ backgroundColor: color.brandSoft, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
+        <T v="small" numberOfLines={1} style={{ color: color.brand, fontFamily: font.textBold, fontSize: 10 }}>
+          Offert
+        </T>
+      </View>
+    );
   } else if (item.owned) {
     foot = <T v="small" style={{ fontSize: 12 }}>À toi</T>;
   } else if (tag) {
@@ -100,6 +108,13 @@ function Tile({ item, tried, onTry, tileW }: { item: ShopItem; tried: boolean; o
       {item.equipped ? (
         <View style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: color.tealFill, alignItems: "center", justifyContent: "center", zIndex: 2 }}>
           <Ionicons name="checkmark" size={14} color={color.white} />
+        </View>
+      ) : item.gift ? (
+        <View style={{ position: "absolute", top: 4, left: 4, flexDirection: "row", alignItems: "center", gap: 2, backgroundColor: color.brandFill, borderRadius: radius.pill, paddingHorizontal: 5, zIndex: 2 }}>
+          <Ionicons name="gift" size={10} color={color.white} />
+          <T v="small" style={{ color: color.white, fontFamily: font.textBold, fontSize: 10 }}>
+            Cadeau
+          </T>
         </View>
       ) : locked ? (
         <View style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: color.chip, alignItems: "center", justifyContent: "center", zIndex: 2 }}>
@@ -165,6 +180,8 @@ export default function Shop() {
   const shelf = items.filter((i) => i.slot === slot).sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.price - b.price);
   // En ce moment : un objet de saison en vente, pas encore à soi.
   const seasonal = items.find((i) => i.kind === "saison" && i.onSale && !i.owned) ?? null;
+  // Le cadeau du jour : à mettre gratuitement pendant 24 heures.
+  const gift = items.find((i) => i.gift) ?? null;
   const tryItem = (item: ShopItem) => {
     setSlot(item.slot);
     setTrying(item.id);
@@ -173,7 +190,8 @@ export default function Shop() {
   // Under the stage: take it off, then buy it, wear it, or learn how to win it.
   let main: React.ReactNode = null;
   if (tried) {
-    if (tried.owned) main = <Button emoji="👕" label={tried.equipped ? "Déjà porté" : "Garder"} disabled={tried.equipped} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.4 }} />;
+    if (tried.gift) main = <Button icon="gift" label={tried.equipped ? "Déjà porté" : "Le mettre"} disabled={tried.equipped} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.4 }} />;
+    else if (tried.owned) main = <Button emoji="👕" label={tried.equipped ? "Déjà porté" : "Garder"} disabled={tried.equipped} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.4 }} />;
     else if (won(tried)) main = <Button icon="lock-closed" label="Comment l'avoir ?" onPress={() => setHowFor(tried)} style={{ flex: 1.4 }} />;
     else if (!tried.onSale && tried.season) main = <Button tone="white" icon="calendar" label={`Le ${nextDate(tried.season[0])}`} disabled style={{ flex: 1.4 }} />;
     else main = <Button tone="sun" icon="coin" label={`Acheter · ${tried.price}`} disabled={(data?.coins ?? 0) < tried.price} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} style={{ flex: 1.4 }} />;
@@ -217,6 +235,14 @@ export default function Shop() {
                 <Button tone="white" icon="close" label="Enlever" onPress={() => setTrying(null)} style={{ flex: 1 }} />
                 {main}
               </View>
+              {tried.gift ? (
+                <View style={{ gap: space.xs }}>
+                  <T v="small" style={{ textAlign: "center" }}>
+                    Offert jusqu'à {untilLabel(tried.gift.until)}. Pour le garder après : {tried.price} pièces.
+                  </T>
+                  {data.coins >= tried.price ? <Button small tone="white" icon="coin" label={`Acheter pour le garder · ${tried.price}`} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} /> : null}
+                </View>
+              ) : null}
               {!tried.owned && !won(tried) && tried.onSale && data.coins < tried.price ? (
                 <T v="small" style={{ textAlign: "center" }}>
                   Encore {tried.price - data.coins} pièces à gagner.
@@ -225,7 +251,26 @@ export default function Shop() {
             </View>
           ) : null}
 
-          {seasonal ? (
+          {gift ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={`Cadeau du jour : ${gift.name}, offert jusqu'à ${untilLabel(gift.gift!.until)}. Touche pour l'essayer.`} onPress={() => tryItem(gift)} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, backgroundColor: color.brandFill, paddingHorizontal: space.md, paddingVertical: space.sm, opacity: pressed ? 0.9 : 1 })}>
+              {gift.slot === "decor" ? (
+                <Scene equipped={[gift.id]} width={64} height={52} radius={12}>
+                  <Mascot size={36} />
+                </Scene>
+              ) : (
+                <Mascot size={52} accessories={[gift.id]} />
+              )}
+              <View style={{ flex: 1 }}>
+                <T v="small" style={{ color: "rgba(255,255,255,0.85)", fontFamily: font.textBold, fontSize: 11 }}>
+                  CADEAU DU JOUR
+                </T>
+                <T v="bodyBold" style={{ color: color.white }}>
+                  {gift.name} : à toi jusqu'à {untilLabel(gift.gift!.until)}
+                </T>
+              </View>
+              <Ionicons name="chevron-forward" size={22} color={color.white} />
+            </Pressable>
+          ) : seasonal ? (
             <Pressable accessibilityRole="button" accessibilityLabel={`En ce moment : ${seasonal.name}. Touche pour l'essayer.`} onPress={() => tryItem(seasonal)} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, backgroundColor: color.brandFill, paddingHorizontal: space.md, paddingVertical: space.sm, opacity: pressed ? 0.9 : 1 })}>
               <Mascot size={52} accessories={seasonal.slot === "decor" ? [] : [seasonal.id]} />
               <View style={{ flex: 1 }}>

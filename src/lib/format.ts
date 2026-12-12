@@ -63,3 +63,16 @@ export function todayIso(): string {
 export function de(name: string): string {
   return /^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(name.trim()) ? `d'${name.trim()}` : `de ${name.trim()}`;
 }
+
+const WEEKDAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+
+/** « lundi 8 h », « ce soir 20 h 30 », « demain 8 h » : when an offer ends, in the phone's time. */
+export function untilLabel(iso: string, now: Date = new Date()): string {
+  const d = new Date(iso);
+  const hour = d.getMinutes() ? `${d.getHours()} h ${String(d.getMinutes()).padStart(2, "0")}` : `${d.getHours()} h`;
+  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const gap = Math.round((day(d) - day(now)) / 86_400_000);
+  if (gap === 0) return `${d.getHours() >= 18 ? "ce soir" : "aujourd'hui"} ${hour}`;
+  if (gap === 1) return `demain ${hour}`;
+  return `${WEEKDAYS[d.getDay()]} ${hour}`;
+}

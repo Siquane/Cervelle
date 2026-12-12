@@ -102,6 +102,17 @@ export interface Home {
   missions: Missions;
   revisions: RevisionCard[];
   dueReview: number;
+  /** « Cadeau du jour » running now and not bought yet (older servers: absent). */
+  gift?: HomeGift | null;
+}
+
+export interface HomeGift {
+  item: string;
+  name: string;
+  slot: ShopSlot;
+  price: number;
+  until: string;
+  wearing: boolean;
 }
 
 export interface SessionResult {
@@ -137,7 +148,10 @@ export interface ShopItem {
   /** badge / chemin: what to do to win it, in one sentence (null for items that are bought). */
   how?: string | null;
   onSale: boolean;
+  /** Can be worn now: bought, won, or lent for the day by a gift. */
   owned: boolean;
+  /** « Cadeau du jour » : free to wear until then (ISO), not bought. */
+  gift?: { until: string } | null;
   equipped: boolean;
 }
 

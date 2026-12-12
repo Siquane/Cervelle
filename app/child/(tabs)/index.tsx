@@ -15,7 +15,7 @@ import { Scene } from "../../../src/components/mascot/Scene";
 import { RevisionRow } from "../../../src/components/RevisionRow";
 import { Button, Card, ErrorBox, Loading, ProgressBar, T } from "../../../src/components/ui";
 import { Emoji } from "../../../src/components/Emoji";
-import { daysUntil, whenLabel } from "../../../src/lib/format";
+import { daysUntil, untilLabel, whenLabel } from "../../../src/lib/format";
 import { useLid } from "../../../src/lib/lid";
 import { flushOutbox, useOffline } from "../../../src/lib/offline";
 import { keepOffline } from "../../../src/lib/keepOffline";
@@ -71,7 +71,7 @@ export default function ChildHome() {
       </SafeAreaView>
     );
   }
-  const { learner, missions, revisions, dueReview } = home.data;
+  const { learner, missions, revisions, dueReview, gift } = home.data;
   const tint = learnerColorOf(learner.color);
   const m = learner.mascot;
   const levelPct = m.nextLevelXp ? ((m.xp - m.levelXp) / (m.nextLevelXp - m.levelXp)) * 100 : 100;
@@ -93,7 +93,16 @@ export default function ChildHome() {
   const recent = [...revisions].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
 
   // Une seule nouvelle à la fois, la plus utile d'abord.
-  const news: NewsChip | null = teachUnseen.data
+  const news: NewsChip | null = gift
+    ? {
+        e: "🎁",
+        label: gift.wearing ? `Ton cadeau : ${gift.name}, à toi jusqu'à ${untilLabel(gift.until)}` : `Cadeau du jour\u00a0: ${gift.name}\u00a0! Viens l'essayer.`,
+        bg: color.adventNight,
+        fg: color.white,
+        edge: color.adventGold,
+        run: () => go("/child/shop"),
+      }
+    : teachUnseen.data
     ? { e: "🗣", label: teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz\u00a0!" : "Un parent a répondu à ton quiz\u00a0!", bg: color.skySoft, fg: color.ink, edge: color.sky, run: () => go("/apprends") }
     : albumPending.data
       ? { e: "🃏", label: `${albumPending.data} nouvelle${albumPending.data > 1 ? "s" : ""} carte${albumPending.data > 1 ? "s" : ""} pour ton album`, bg: color.sunSoft, fg: color.ink, edge: color.sunEdge, run: () => go("/album") }

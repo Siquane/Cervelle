@@ -1,4 +1,4 @@
-import { de, duration, shortDate } from "../format";
+import { de, duration, shortDate, untilLabel } from "../format";
 
 describe("format", () => {
   it("writes durations the French way", () => {
@@ -17,5 +17,17 @@ describe("de", () => {
     expect(de("Élise")).toBe("d'Élise");
     expect(de("emma")).toBe("d'emma");
     expect(de("Hugo")).toBe("de Hugo");
+  });
+});
+
+describe("untilLabel", () => {
+  // Built from local times so the test works in any time zone.
+  const at = (y: number, mo: number, d: number, h: number, mi = 0) => new Date(y, mo - 1, d, h, mi);
+  it("says when an offer ends", () => {
+    const end = at(2026, 12, 14, 8).toISOString();
+    expect(untilLabel(end, at(2026, 12, 13, 9))).toBe("demain 8 h");
+    expect(untilLabel(end, at(2026, 12, 14, 6))).toBe("aujourd'hui 8 h");
+    expect(untilLabel(end, at(2026, 12, 12, 9))).toBe("lundi 8 h");
+    expect(untilLabel(at(2026, 12, 14, 20, 30).toISOString(), at(2026, 12, 14, 9))).toBe("ce soir 20 h 30");
   });
 });

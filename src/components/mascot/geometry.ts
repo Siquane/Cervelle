@@ -82,12 +82,12 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     ],
   },
   toque: {
-    // Toque de chef : un haut gonflé en nuage avec des plis, sur un bandeau qui
-    // suit le haut de la tête d'un bord à l'autre (CAP_BAND agrandi de 10 %).
+    // Toque de chef : un haut gonflé en nuage avec des plis, posé derrière un
+    // bandeau arrondi (dessin d'origine, agrandi de 15 %).
     shapes: [
-      { kind: "path", d: "M 55.7 59 C 33.7 50.2 31.5 21.6 53.5 12.8 C 55.7 -7 79.9 -15.8 95.3 -4.8 C 101.9 -20.2 130.5 -20.2 137.1 -4.8 C 154.7 -13.6 178.9 4 170.1 23.8 C 185.5 34.8 176.7 54.6 152.5 56.8 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 77.7 17.2 C 75.5 28.2 76.6 39.2 79.9 50.2 M 103 8.4 L 103 48 M 128.3 17.2 C 130.5 28.2 129.4 39.2 126.1 50.2", fill: "none", stroke: INK, strokeWidth: 3 },
-      { kind: "path", d: "M 33.7 65.6 C 66.7 39.2 139.3 37 172.3 63.4 L 174.5 81 C 141.5 54.6 64.5 56.8 31.5 83.2 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 74.2 54.8 L 74.2 43.3 C 60.5 38.7 49 27.2 55.9 13.4 C 58.2 -0.4 72 -7.3 83.5 -0.4 C 88 -16.5 118 -16.5 122.5 -2.7 C 136.3 -9.6 154.8 1.9 150.2 15.7 C 157.1 29.5 145.6 38.7 131.8 43.3 L 131.8 54.8 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 81.2 18 C 78.8 27.2 80 36.4 83.5 44.5 M 103 11.1 L 103 46.8 M 124.8 18 C 127.2 27.2 126 36.4 122.5 44.5", fill: "none", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 69.7 41 C 90.3 50.2 115.7 50.2 136.3 41 L 136.3 61.7 C 115.7 73.2 90.3 73.2 69.7 61.7 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
     ],
   },
   sorcier: {

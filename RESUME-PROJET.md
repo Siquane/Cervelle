@@ -27,6 +27,10 @@ conversations précédentes. Dernière mise à jour : 26 novembre 2026.
   - Routines du matin et du soir (`RoutineCard`, `Routine`/`RoutineCheck`),
     réglées par le parent dans Passerelle (Famille > Routines).
   - Décors de la boutique à 300 pièces (Espace 500, Aurore 1000).
+  - « Cadeau du jour » : un objet à mettre gratuitement pendant 24 h (liste
+    `GIFTS` dans `server/src/lib/cervelle/shop.ts` de Passerelle ; `gift` dans
+    la boutique et l'accueil). Premier : l'Aurore, 13 déc. 2026 8 h → 14 déc. 8 h.
+    Retiré ensuite de Cervelle si l'enfant ne l'a pas acheté.
   - Espace parent : 30 dernières séances, 4 visibles + accordéon (PR #66).
   - Effets de mouvement (`src/components/motion.tsx`) : onglets (`Segmented`)
     dont la pastille glisse, `SlideIn`, `Cascade`, `Pop`, `FloatUp`, `StarBurst`,

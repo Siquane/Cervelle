@@ -82,12 +82,12 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     ],
   },
   toque: {
-    // Toque de chef : un tube plissé enfoncé sur la tête (le bas suit la tête),
-    // coiffé d'un gros nuage plus large que le tube.
+    // Toque de chef : un haut gonflé en nuage avec des plis, sur un bandeau qui
+    // suit le haut de la tête d'un bord à l'autre (CAP_BAND agrandi de 10 %).
     shapes: [
-      { kind: "path", d: "M 62 38 L 144 38 L 158 78 C 130 62 76 62 48 78 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 80 52 L 77 67 M 103 52 L 103 64 M 126 52 L 129 67", fill: "none", stroke: "#B9BCD6", strokeWidth: 3 },
-      { kind: "path", d: "M 64 50 C 40 50 32 24 50 12 C 48 -6 72 -16 88 -6 C 96 -20 122 -20 130 -6 C 146 -16 170 -4 166 14 C 182 24 174 50 148 50 C 130 54 82 54 64 50 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 55.7 59 C 33.7 50.2 31.5 21.6 53.5 12.8 C 55.7 -7 79.9 -15.8 95.3 -4.8 C 101.9 -20.2 130.5 -20.2 137.1 -4.8 C 154.7 -13.6 178.9 4 170.1 23.8 C 185.5 34.8 176.7 54.6 152.5 56.8 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 77.7 17.2 C 75.5 28.2 76.6 39.2 79.9 50.2 M 103 8.4 L 103 48 M 128.3 17.2 C 130.5 28.2 129.4 39.2 126.1 50.2", fill: "none", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 33.7 65.6 C 66.7 39.2 139.3 37 172.3 63.4 L 174.5 81 C 141.5 54.6 64.5 56.8 31.5 83.2 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
     ],
   },
   sorcier: {

@@ -66,11 +66,11 @@ const INK = "#1F1A3D";
 export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[] }> = {
   casquette: {
     shapes: [
-      { kind: "path", d: "M 50 62 C 46 10 160 6 158 62 C 126 54 82 54 50 62 Z", fill: "#10B5A5", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 104 18 C 100 30 100 44 102 56", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
-      { kind: "path", d: "M 146 50 C 170 40 200 50 204 68 C 186 78 158 68 140 57 Z", fill: "#0B8A7E", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 152 56 C 170 54 188 59 196 66", fill: "none", stroke: "#08665C", strokeWidth: 3 },
-      { kind: "circle", cx: 104, cy: 12, r: 6, fill: "#FFC23D", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 44 74 C 38 6 168 2 164 72 C 130 60 78 62 44 74 Z", fill: "#10B5A5", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 104 16 C 100 30 100 46 102 62", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
+      { kind: "path", d: "M 148 58 C 170 48 198 56 204 74 C 186 84 160 76 142 66 Z", fill: "#0B8A7E", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 154 64 C 170 62 188 66 196 72", fill: "none", stroke: "#08665C", strokeWidth: 3 },
+      { kind: "circle", cx: 104, cy: 10, r: 6, fill: "#FFC23D", stroke: INK, strokeWidth: 3 },
     ],
   },
 
@@ -83,11 +83,12 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
   },
   toque: {
     // Toque de chef : un haut gonflé en nuage avec des plis, posé derrière un
-    // bandeau arrondi (dessin d'origine, agrandi de 15 %).
+    // bandeau arrondi. Dessin d'origine agrandi (1.45×), penché et décalé à
+    // droite pour cacher les deux bosses du haut de la tête.
     shapes: [
-      { kind: "path", d: "M 74.2 54.8 L 74.2 43.3 C 60.5 38.7 49 27.2 55.9 13.4 C 58.2 -0.4 72 -7.3 83.5 -0.4 C 88 -16.5 118 -16.5 122.5 -2.7 C 136.3 -9.6 154.8 1.9 150.2 15.7 C 157.1 29.5 145.6 38.7 131.8 43.3 L 131.8 54.8 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 81.2 18 C 78.8 27.2 80 36.4 83.5 44.5 M 103 11.1 L 103 46.8 M 124.8 18 C 127.2 27.2 126 36.4 122.5 44.5", fill: "none", stroke: INK, strokeWidth: 3 },
-      { kind: "path", d: "M 69.7 41 C 90.3 50.2 115.7 50.2 136.3 41 L 136.3 61.7 C 115.7 73.2 90.3 73.2 69.7 61.7 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 73 55.7 L 74.2 43.7 C 57.4 37.1 44.2 23.7 54.4 10.3 C 58.8 -3.7 76.8 -9.1 90.5 -0.4 C 98 -16.5 135.5 -12.6 139.8 2.4 C 157.8 -3 179.7 11.4 172.4 25.1 C 179.5 40.3 164.1 48.4 146.3 51.3 L 145.1 63.2 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 85.6 18.4 C 81.7 27.6 82.2 37.3 85.6 46.1 M 113.8 14.1 L 109.9 51.1 M 140.4 24.1 C 142.3 34 139.9 43.4 134.6 51.3", fill: "none", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 68.7 40.7 C 93.6 53 125.4 56.3 152.3 49.5 L 150.1 71 C 122.9 80.2 91.1 76.9 66.4 62.2 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
     ],
   },
   sorcier: {

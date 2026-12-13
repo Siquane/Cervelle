@@ -76,19 +76,17 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   citrouille: {
-    // Une vraie citrouille posée sur la tête : 5 côtes rondes (les plus
-    // sombres derrière), une tige, une vrille et une feuille. Elle cache les
-    // deux bosses du haut de la tête.
+    // Une demi-citrouille creusée, enfilée comme un casque : le dessus avec ses
+    // côtes, le bord coupé (chair claire) qui suit la tête et cache les deux
+    // bosses, une tige, une vrille et une feuille.
     shapes: [
-      { kind: "ellipse", cx: 58, cy: 50, rx: 30, ry: 26, fill: "#E8701E", ...st },
-      { kind: "ellipse", cx: 148, cy: 50, rx: 30, ry: 26, fill: "#E8701E", ...st },
-      { kind: "ellipse", cx: 79, cy: 45, rx: 30, ry: 31, fill: "#F5822A", ...st },
-      { kind: "ellipse", cx: 127, cy: 45, rx: 30, ry: 31, fill: "#F5822A", ...st },
-      { kind: "ellipse", cx: 103, cy: 43, rx: 27, ry: 34, fill: "#FF9636", ...st },
-      { kind: "path", d: "M 97 10 C 96 0 98 -8 104 -14 L 112 -10 C 106 -4 105 2 107 10 Z", fill: "#6B8E23", ...st },
-      { kind: "path", d: "M 110 -4 C 120 -10 128 -2 124 4 C 121 8 116 6 118 2", fill: "none", stroke: "#2E7D32", strokeWidth: 3 },
-      { kind: "path", d: "M 98 0 C 86 -10 72 -6 70 4 C 80 10 92 8 98 0 Z", fill: "#3DD486", ...st },
-      { kind: "path", d: "M 96 1 C 88 0 80 2 74 4", fill: "none", stroke: "#1F9E57", strokeWidth: 2 },
+      { kind: "path", d: "M 30 80 C 24 52 34 32 52 30 C 58 16 74 10 86 14 C 92 4 114 4 120 14 C 132 10 148 16 154 30 C 172 32 182 52 176 80 C 140 60 66 60 30 80 Z", fill: "#FF8A2A", ...st },
+      { kind: "path", d: "M 52 30 C 46 48 44 62 46 72 M 86 14 C 80 34 80 50 82 64 M 120 14 C 126 34 126 50 124 64 M 154 30 C 160 48 162 62 160 72", fill: "none", stroke: "#D9622B", strokeWidth: 3.5 },
+      { kind: "path", d: "M 30 80 C 66 60 140 60 176 80 L 174 88 C 140 68 66 68 32 88 Z", fill: "#FFD08A", ...st },
+      { kind: "path", d: "M 97 12 C 96 2 98 -6 104 -12 L 112 -8 C 106 -2 105 4 107 12 Z", fill: "#6B8E23", ...st },
+      { kind: "path", d: "M 110 -2 C 120 -8 128 0 124 6 C 121 10 116 8 118 4", fill: "none", stroke: "#2E7D32", strokeWidth: 3 },
+      { kind: "path", d: "M 98 2 C 86 -8 72 -4 70 6 C 80 12 92 10 98 2 Z", fill: "#3DD486", ...st },
+      { kind: "path", d: "M 96 3 C 88 2 80 4 74 6", fill: "none", stroke: "#1F9E57", strokeWidth: 2 },
     ],
   },
   lapin: {

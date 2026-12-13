@@ -29,8 +29,8 @@ export const WARDROBE: Record<string, Item> = {
   beret: {
     // Un béret souple, penché vers la droite, qui couvre tout le haut de la tête.
     shapes: [
-      { kind: "path", d: "M 36 80 C 20 46 62 14 112 14 C 164 14 192 40 176 66 C 168 78 158 76 152 72 C 120 62 70 64 36 80 Z", fill: "#3D3A66", ...st },
-      { kind: "path", d: "M 40 78 C 74 62 124 60 154 70", fill: "none", stroke: "#2B2560", strokeWidth: 5 },
+      { kind: "path", d: "M 38 74 C 24 44 62 14 112 14 C 164 14 192 40 176 66 C 168 76 156 72 150 66 C 120 56 70 60 38 74 Z", fill: "#3D3A66", ...st },
+      { kind: "path", d: "M 42 72 C 74 58 124 54 154 66", fill: "none", stroke: "#2B2560", strokeWidth: 5 },
       { kind: "path", d: "M 110 16 L 114 4", fill: "none", ...st },
     ],
   },
@@ -53,13 +53,15 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: "M 58 60 C 30 52 24 26 30 10 C 40 30 52 38 66 42 Z", fill: "#FFF4D6", ...st },
       { kind: "path", d: "M 148 60 C 176 52 182 26 176 10 C 166 30 154 38 140 42 Z", fill: "#FFF4D6", ...st },
-      { kind: "path", d: "M 46 68 C 46 12 160 12 160 68 Z", fill: "#A7ACC9", ...st },
-      { kind: "rect", x: 44, y: 60, width: 118, height: 14, rx: 7, fill: "#C98F0E", ...st },
+      { kind: "path", d: "M 56 66 C 56 18 150 18 150 66 Z", fill: "#A7ACC9", ...st },
+      { kind: "rect", x: 52, y: 58, width: 102, height: 14, rx: 6, fill: "#C98F0E", ...st },
     ],
   },
   diplome: {
+    // Penché, agrandi et décalé pour cacher les deux bosses du haut de la tête.
+    fit: "translate(105 68) rotate(8) scale(1.3 1.2) translate(-103 -64)",
     shapes: [
-      { kind: "path", d: "M 48 50 L 44 74 C 80 60 126 60 164 74 L 158 50 Z", fill: "#2B2560", ...st },
+      { kind: "path", d: "M 74 50 L 74 66 C 92 74 114 74 132 66 L 132 50 Z", fill: "#2B2560", ...st },
       { kind: "path", d: "M 103 22 L 168 44 L 103 64 L 38 44 Z", fill: "#3D3A66", ...st },
       { kind: "path", d: "M 103 44 L 150 54 L 150 82", fill: "none", stroke: "#FFC23D", strokeWidth: 4 },
       { kind: "circle", cx: 150, cy: 86, r: 6, fill: "#FFC23D", ...st },
@@ -74,11 +76,17 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   citrouille: {
+    // Une demi-citrouille creusée, enfilée comme un casque : le dessus avec ses
+    // côtes, le bord coupé (chair claire) qui suit la tête et cache les deux
+    // bosses, une tige, une vrille et une feuille.
     shapes: [
-      { kind: "ellipse", cx: 103, cy: 46, rx: 64, ry: 31, fill: "#FF8A3D", ...st },
-      { kind: "path", d: "M 82 20 C 76 38 76 56 82 74 M 124 20 C 130 38 130 56 124 74", fill: "none", stroke: "#C9571A", strokeWidth: 4 },
-      { kind: "path", d: "M 100 16 C 100 8 104 2 112 0", fill: "none", stroke: "#2E7D32", strokeWidth: 6 },
-      { kind: "path", d: "M 112 4 C 124 -2 132 6 126 12 C 120 10 116 8 112 4 Z", fill: "#3DD486", ...st },
+      { kind: "path", d: "M 30 80 C 24 52 34 32 52 30 C 58 16 74 10 86 14 C 92 4 114 4 120 14 C 132 10 148 16 154 30 C 172 32 182 52 176 80 C 140 60 66 60 30 80 Z", fill: "#FF8A2A", ...st },
+      { kind: "path", d: "M 52 30 C 46 48 44 62 46 72 M 86 14 C 80 34 80 50 82 64 M 120 14 C 126 34 126 50 124 64 M 154 30 C 160 48 162 62 160 72", fill: "none", stroke: "#D9622B", strokeWidth: 3.5 },
+      { kind: "path", d: "M 30 80 C 66 60 140 60 176 80 L 174 88 C 140 68 66 68 32 88 Z", fill: "#FFD08A", ...st },
+      { kind: "path", d: "M 97 12 C 96 2 98 -6 104 -12 L 112 -8 C 106 -2 105 4 107 12 Z", fill: "#6B8E23", ...st },
+      { kind: "path", d: "M 110 -2 C 120 -8 128 0 124 6 C 121 10 116 8 118 4", fill: "none", stroke: "#2E7D32", strokeWidth: 3 },
+      { kind: "path", d: "M 98 2 C 86 -8 72 -4 70 6 C 80 12 92 10 98 2 Z", fill: "#3DD486", ...st },
+      { kind: "path", d: "M 96 3 C 88 2 80 4 74 6", fill: "none", stroke: "#1F9E57", strokeWidth: 2 },
     ],
   },
   lapin: {

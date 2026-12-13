@@ -66,11 +66,11 @@ const INK = "#1F1A3D";
 export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[] }> = {
   casquette: {
     shapes: [
-      { kind: "path", d: "M 44 74 C 38 6 168 2 164 72 C 130 60 78 62 44 74 Z", fill: "#10B5A5", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 104 16 C 100 30 100 46 102 62", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
-      { kind: "path", d: "M 148 58 C 170 48 198 56 204 74 C 186 84 160 76 142 66 Z", fill: "#0B8A7E", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 154 64 C 170 62 188 66 196 72", fill: "none", stroke: "#08665C", strokeWidth: 3 },
-      { kind: "circle", cx: 104, cy: 10, r: 6, fill: "#FFC23D", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 50 62 C 46 10 160 6 158 62 C 126 54 82 54 50 62 Z", fill: "#10B5A5", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 104 18 C 100 30 100 44 102 56", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
+      { kind: "path", d: "M 146 50 C 170 40 200 50 204 68 C 186 78 158 68 140 57 Z", fill: "#0B8A7E", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 152 56 C 170 54 188 59 196 66", fill: "none", stroke: "#08665C", strokeWidth: 3 },
+      { kind: "circle", cx: 104, cy: 12, r: 6, fill: "#FFC23D", stroke: INK, strokeWidth: 3 },
     ],
   },
 

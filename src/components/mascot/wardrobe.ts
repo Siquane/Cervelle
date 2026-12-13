@@ -58,8 +58,8 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   diplome: {
-    // Penché, agrandi et décalé pour cacher les deux bosses du haut de la tête.
-    fit: "translate(105 68) rotate(8) scale(1.3 1.2) translate(-103 -64)",
+    // Droit, agrandi et décalé pour cacher les deux bosses du haut de la tête.
+    fit: "translate(106 70) scale(1.5 1.2) translate(-103 -64)",
     shapes: [
       { kind: "path", d: "M 74 50 L 74 66 C 92 74 114 74 132 66 L 132 50 Z", fill: "#2B2560", ...st },
       { kind: "path", d: "M 103 22 L 168 44 L 103 64 L 38 44 Z", fill: "#3D3A66", ...st },

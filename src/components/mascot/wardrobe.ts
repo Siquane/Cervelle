@@ -29,8 +29,8 @@ export const WARDROBE: Record<string, Item> = {
   beret: {
     // Un béret souple, penché vers la droite, qui couvre tout le haut de la tête.
     shapes: [
-      { kind: "path", d: "M 38 74 C 24 44 62 14 112 14 C 164 14 192 40 176 66 C 168 76 156 72 150 66 C 120 56 70 60 38 74 Z", fill: "#3D3A66", ...st },
-      { kind: "path", d: "M 42 72 C 74 58 124 54 154 66", fill: "none", stroke: "#2B2560", strokeWidth: 5 },
+      { kind: "path", d: "M 36 80 C 20 46 62 14 112 14 C 164 14 192 40 176 66 C 168 78 158 76 152 72 C 120 62 70 64 36 80 Z", fill: "#3D3A66", ...st },
+      { kind: "path", d: "M 40 78 C 74 62 124 60 154 70", fill: "none", stroke: "#2B2560", strokeWidth: 5 },
       { kind: "path", d: "M 110 16 L 114 4", fill: "none", ...st },
     ],
   },
@@ -53,13 +53,13 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: "M 58 60 C 30 52 24 26 30 10 C 40 30 52 38 66 42 Z", fill: "#FFF4D6", ...st },
       { kind: "path", d: "M 148 60 C 176 52 182 26 176 10 C 166 30 154 38 140 42 Z", fill: "#FFF4D6", ...st },
-      { kind: "path", d: "M 56 66 C 56 18 150 18 150 66 Z", fill: "#A7ACC9", ...st },
-      { kind: "rect", x: 52, y: 58, width: 102, height: 14, rx: 6, fill: "#C98F0E", ...st },
+      { kind: "path", d: "M 46 68 C 46 12 160 12 160 68 Z", fill: "#A7ACC9", ...st },
+      { kind: "rect", x: 44, y: 60, width: 118, height: 14, rx: 7, fill: "#C98F0E", ...st },
     ],
   },
   diplome: {
     shapes: [
-      { kind: "path", d: "M 74 50 L 74 66 C 92 74 114 74 132 66 L 132 50 Z", fill: "#2B2560", ...st },
+      { kind: "path", d: "M 48 50 L 44 74 C 80 60 126 60 164 74 L 158 50 Z", fill: "#2B2560", ...st },
       { kind: "path", d: "M 103 22 L 168 44 L 103 64 L 38 44 Z", fill: "#3D3A66", ...st },
       { kind: "path", d: "M 103 44 L 150 54 L 150 82", fill: "none", stroke: "#FFC23D", strokeWidth: 4 },
       { kind: "circle", cx: 150, cy: 86, r: 6, fill: "#FFC23D", ...st },
@@ -75,8 +75,8 @@ export const WARDROBE: Record<string, Item> = {
   },
   citrouille: {
     shapes: [
-      { kind: "ellipse", cx: 103, cy: 40, rx: 44, ry: 26, fill: "#FF8A3D", ...st },
-      { kind: "path", d: "M 88 18 C 84 34 84 50 88 64 M 118 18 C 122 34 122 50 118 64", fill: "none", stroke: "#C9571A", strokeWidth: 4 },
+      { kind: "ellipse", cx: 103, cy: 46, rx: 64, ry: 31, fill: "#FF8A3D", ...st },
+      { kind: "path", d: "M 82 20 C 76 38 76 56 82 74 M 124 20 C 130 38 130 56 124 74", fill: "none", stroke: "#C9571A", strokeWidth: 4 },
       { kind: "path", d: "M 100 16 C 100 8 104 2 112 0", fill: "none", stroke: "#2E7D32", strokeWidth: 6 },
       { kind: "path", d: "M 112 4 C 124 -2 132 6 126 12 C 120 10 116 8 112 4 Z", fill: "#3DD486", ...st },
     ],

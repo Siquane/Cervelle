@@ -66,11 +66,11 @@ const INK = "#1F1A3D";
 export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[] }> = {
   casquette: {
     shapes: [
-      { kind: "path", d: "M 50 62 C 46 10 160 6 158 62 C 126 54 82 54 50 62 Z", fill: "#10B5A5", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 104 18 C 100 30 100 44 102 56", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
-      { kind: "path", d: "M 146 50 C 170 40 200 50 204 68 C 186 78 158 68 140 57 Z", fill: "#0B8A7E", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 152 56 C 170 54 188 59 196 66", fill: "none", stroke: "#08665C", strokeWidth: 3 },
-      { kind: "circle", cx: 104, cy: 12, r: 6, fill: "#FFC23D", stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 44 74 C 38 6 168 2 164 72 C 130 60 78 62 44 74 Z", fill: "#10B5A5", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 104 16 C 100 30 100 46 102 62", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
+      { kind: "path", d: "M 148 58 C 170 48 198 56 204 74 C 186 84 160 76 142 66 Z", fill: "#0B8A7E", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 154 64 C 170 62 188 66 196 72", fill: "none", stroke: "#08665C", strokeWidth: 3 },
+      { kind: "circle", cx: 104, cy: 10, r: 6, fill: "#FFC23D", stroke: INK, strokeWidth: 3 },
     ],
   },
 
@@ -87,7 +87,7 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     shapes: [
       { kind: "path", d: "M 74.2 54.8 L 74.2 43.3 C 60.5 38.7 49 27.2 55.9 13.4 C 58.2 -0.4 72 -7.3 83.5 -0.4 C 88 -16.5 118 -16.5 122.5 -2.7 C 136.3 -9.6 154.8 1.9 150.2 15.7 C 157.1 29.5 145.6 38.7 131.8 43.3 L 131.8 54.8 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
       { kind: "path", d: "M 81.2 18 C 78.8 27.2 80 36.4 83.5 44.5 M 103 11.1 L 103 46.8 M 124.8 18 C 127.2 27.2 126 36.4 122.5 44.5", fill: "none", stroke: INK, strokeWidth: 3 },
-      { kind: "path", d: "M 69.7 41 C 90.3 50.2 115.7 50.2 136.3 41 L 136.3 61.7 C 115.7 73.2 90.3 73.2 69.7 61.7 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 64 42 C 92 52 120 52 154 42 L 155 64 C 120 78 92 78 63 64 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
     ],
   },
   sorcier: {

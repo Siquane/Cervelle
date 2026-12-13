@@ -82,13 +82,13 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     ],
   },
   toque: {
-    // Toque de chef : un haut gonflé en nuage avec des plis, posé derrière un
-    // bandeau arrondi. Dessin d'origine agrandi (1.45×), droit et décalé à
-    // droite pour cacher les deux bosses du haut de la tête.
+    // Toque de chef (modèle : vraie toque) : un bandeau haut et droit qui
+    // cache les deux bosses de la tête (bord droit calé sur la bosse droite),
+    // et par-dessus un gros champignon froncé, plus large que le bandeau.
     shapes: [
-      { kind: "path", d: "M 71.8 59.4 L 71.8 47.4 C 54.4 42.6 39.9 30.6 48.6 16.2 C 51.5 1.8 68.8 -5.4 83.3 1.8 C 89.2 -15 126.8 -15 132.7 -0.6 C 150.1 -7.8 173.2 4.2 167.4 18.6 C 176.1 33 161.7 42.6 144.2 47.4 L 144.2 59.4 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
-      { kind: "path", d: "M 80.5 21 C 77.5 30.6 79 40.2 83.3 48.6 M 108 13.8 L 108 51 M 135.6 21 C 138.4 30.6 137 40.2 132.7 48.6", fill: "none", stroke: INK, strokeWidth: 3 },
-      { kind: "path", d: "M 66 45 C 92 54.6 124 54.6 150.1 45 L 150.1 66.6 C 124 78.6 92 78.6 66 66.6 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 66 28 C 93 36 125 36 153 28 L 153 63 C 125 78.6 93 78.6 66 66.6 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 150 36 C 170 36 182 24 178 6 C 174 -12 144 -22 110 -22 C 76 -22 46 -12 42 6 C 38 24 50 36 70 36 A 7 5 0 0 0 83.3 36 A 7 5 0 0 0 96.7 36 A 7 5 0 0 0 110 36 A 7 5 0 0 0 123.3 36 A 7 5 0 0 0 136.7 36 A 7 5 0 0 0 150 36 Z", fill: "#FFFFFF", stroke: INK, strokeWidth: 4 },
+      { kind: "path", d: "M 136.7 38 C 143.4 26 150.0 14 152.7 2 M 123.3 38 C 126.6 26 129.9 14 131.3 2 M 110.0 38 C 110.0 26 110.0 14 110.0 2 M 96.7 38 C 93.4 26 90.1 14 88.7 2 M 83.3 38 C 76.6 26 69.9 14 67.3 2", fill: "none", stroke: "#B9BCD6", strokeWidth: 2.5 },
     ],
   },
   sorcier: {

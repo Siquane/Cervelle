@@ -58,8 +58,8 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   diplome: {
-    // Penché, agrandi et décalé pour cacher les deux bosses du haut de la tête.
-    fit: "translate(105 68) rotate(8) scale(1.3 1.2) translate(-103 -64)",
+    // Droit, agrandi et décalé pour cacher les deux bosses du haut de la tête.
+    fit: "translate(106 70) scale(1.5 1.2) translate(-103 -64)",
     shapes: [
       { kind: "path", d: "M 74 50 L 74 66 C 92 74 114 74 132 66 L 132 50 Z", fill: "#2B2560", ...st },
       { kind: "path", d: "M 103 22 L 168 44 L 103 64 L 38 44 Z", fill: "#3D3A66", ...st },
@@ -80,9 +80,9 @@ export const WARDROBE: Record<string, Item> = {
     // côtes, le bord coupé (chair claire) qui suit la tête et cache les deux
     // bosses, une tige, une vrille et une feuille.
     shapes: [
-      { kind: "path", d: "M 30 80 C 24 52 34 32 52 30 C 58 16 74 10 86 14 C 92 4 114 4 120 14 C 132 10 148 16 154 30 C 172 32 182 52 176 80 C 140 60 66 60 30 80 Z", fill: "#FF8A2A", ...st },
+      { kind: "path", d: "M 30 80 C 24 52 34 32 52 30 C 58 16 74 10 86 14 C 92 4 114 4 120 14 C 132 10 148 16 154 30 C 173 32 184 54 178.5 82 C 140 60 66 60 30 80 Z", fill: "#FF8A2A", ...st },
       { kind: "path", d: "M 52 30 C 46 48 44 62 46 72 M 86 14 C 80 34 80 50 82 64 M 120 14 C 126 34 126 50 124 64 M 154 30 C 160 48 162 62 160 72", fill: "none", stroke: "#D9622B", strokeWidth: 3.5 },
-      { kind: "path", d: "M 30 80 C 66 60 140 60 176 80 L 174 88 C 140 68 66 68 32 88 Z", fill: "#FFD08A", ...st },
+      { kind: "path", d: "M 30 80 C 66 60 140 60 178.5 82 L 178.3 88 C 140 68 66 68 32 88 Z", fill: "#FFD08A", ...st },
       { kind: "path", d: "M 97 12 C 96 2 98 -6 104 -12 L 112 -8 C 106 -2 105 4 107 12 Z", fill: "#6B8E23", ...st },
       { kind: "path", d: "M 110 -2 C 120 -8 128 0 124 6 C 121 10 116 8 118 4", fill: "none", stroke: "#2E7D32", strokeWidth: 3 },
       { kind: "path", d: "M 98 2 C 86 -8 72 -4 70 6 C 80 12 92 10 98 2 Z", fill: "#3DD486", ...st },

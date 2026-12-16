@@ -154,7 +154,7 @@ function Week({ th, week, dot = 24 }: { th: Theme; week: NonNullable<WidgetData[
               alignItems: "center",
             }}
           >
-            {d.done ? <TextWidget text="✓" style={{ fontSize: dot * 0.55, color: th.check, fontFamily: BOLD }} /> : null}
+            {d.done ? <TextWidget text="✓" style={{ fontSize: dot * 0.55, color: th.check, fontFamily: BOLD }} /> : d.frozen ? <TextWidget text="❄" style={{ fontSize: dot * 0.55, color: th.text, fontFamily: BOLD }} /> : null}
           </FlexWidget>
         </FlexWidget>
       ))}
@@ -182,12 +182,14 @@ function expressUri(d: WidgetData): string {
 function Serie({ d, size, style }: { d: WidgetData; size: Size; style: WidgetStyle }) {
   const th = theme(style, G.serie);
   const wide = size.width >= 230;
-  const label = `Cervelle. ${d.streak} jour${d.streak > 1 ? "s" : ""} d'affilée. ${d.studiedToday ? "Tu as révisé aujourd'hui." : "Pas encore révisé aujourd'hui."}`;
+  const ice = d.freezes ? ` ${d.freezes} gel${d.freezes > 1 ? "s" : ""} de série.` : "";
+  const label = `Cervelle. ${d.streak} jour${d.streak > 1 ? "s" : ""} d'affilée.${ice} ${d.studiedToday ? "Tu as révisé aujourd'hui." : "Pas encore révisé aujourd'hui."}`;
   const mascot = <SvgWidget svg={mascotSvgString(d.equipped, d.studiedToday ? "happy" : "sleep")} style={wide ? { width: 110, height: 107 } : { width: 64, height: 62 }} />;
   const count = (
     <FlexWidget style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
       <Big e="🔥" size={wide ? 36 : 26} />
       <TextWidget text={` ${d.streak}`} style={{ fontSize: wide ? 44 : 30, color: th.text, fontFamily: TITLE }} />
+      {d.freezes ? <TextWidget text={`  ❄ ${d.freezes}`} style={{ fontSize: wide ? 18 : 14, color: th.soft, fontFamily: BOLD }} /> : null}
     </FlexWidget>
   );
   const status = <Txt th={th} text={d.studiedToday ? "Bravo, c'est fait !" : d.streak > 0 ? "Garde le rythme !" : "C'est parti !"} size={13} color={th.soft} font={BOLD} />;

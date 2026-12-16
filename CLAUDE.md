@@ -35,6 +35,9 @@
   `src/lib/voice.ts`, bouton 🔊 `SpeakButton`) ; réponse à l'oral pour les
   questions courtes et à trous (`expo-speech-recognition`, `MicButton`,
   caché là où le téléphone ne sait pas faire).
+- Gels de série : calculés par le serveur (`server/src/lib/cervelle/game.ts`
+  de Passerelle : 1 gel tous les 7 jours de révision, 2 au plus, utilisé tout
+  seul) ; textes dans `src/lib/freezes.ts`, icône `snow` en `sky`.
 - Étiquettes : new = « En cours » (ciel), review = « À revoir » (soleil),
   mastered = « Maîtrisé » (vert).
 - Textes en français, tutoiement, phrases courtes lisibles par un enfant de 8 ans.

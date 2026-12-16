@@ -13,7 +13,9 @@ export interface WidgetData {
   streak: number;
   studiedToday: boolean;
   /** Lundi → dimanche (absent d'un ancien cache). */
-  week?: { day: string; done: boolean; today: boolean }[];
+  week?: { day: string; done: boolean; frozen?: boolean; today: boolean }[];
+  /** Gels de série en réserve (absent d'un ancien cache). */
+  freezes?: number;
   equipped: string[];
   missions: { done: number; total: number; chestOpened: boolean };
   stars: { total: number; end: number };

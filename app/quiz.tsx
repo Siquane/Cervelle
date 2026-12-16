@@ -16,6 +16,7 @@ import { Reaction, StarBurst } from "../src/components/motion";
 import { QuestionView, type Answer } from "../src/components/QuestionView";
 import { Button, Card, ErrorBox, Loading, Page, ProgressBar, T, TopBar } from "../src/components/ui";
 import { MODE_LABEL } from "../src/lib/format";
+import { freezeEventText } from "../src/lib/freezes";
 import { useLid } from "../src/lib/lid";
 import { forgetLocal, isNetworkError, queueOffline, readLocal, saveLocal, withOffline } from "../src/lib/offline";
 import { syncNotifications } from "../src/lib/notifications";
@@ -302,6 +303,14 @@ export default function Quiz() {
             </Card>
           ) : null}
         </View>
+        {freezeEventText(summary?.freeze) ? (
+          <Card style={{ flexDirection: "row", alignItems: "center", gap: space.sm, padding: space.md, backgroundColor: color.skySoft }}>
+            <Ionicons name="snow" size={22} color={color.sky} />
+            <T v="bodyBold" style={{ flex: 1, color: color.sky }}>
+              {freezeEventText(summary?.freeze)}
+            </T>
+          </Card>
+        ) : null}
         <T v="small" style={{ textAlign: "center" }}>
           {score.correct} réponse{score.correct > 1 ? "s" : ""} juste{score.correct > 1 ? "s" : ""} sur {score.total}
         </T>

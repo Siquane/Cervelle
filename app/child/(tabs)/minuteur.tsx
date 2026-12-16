@@ -14,6 +14,7 @@ import { Mascot } from "../../../src/components/mascot/Mascot";
 import { celebrate } from "../../../src/components/organize";
 import { Button, KeyboardSafe, Card, Loading, T } from "../../../src/components/ui";
 import { useLid } from "../../../src/lib/lid";
+import { freezeEventText } from "../../../src/lib/freezes";
 import { leftOf, mmss, useTimer } from "../../../src/state/timer";
 import { color, font, GUTTER, radius, size, space } from "../../../src/theme/tokens";
 
@@ -80,7 +81,11 @@ export default function TimerTab() {
     onSuccess: (r) => {
       refresh();
       if (!r.counted) Alert.alert("Presque !", "À partir de 5 minutes, ta séance compte pour tes jours d'affilée.");
-      else celebrate(r, "Séance terminée !");
+      else {
+        celebrate(r, "Séance terminée !");
+        const ice = freezeEventText(r.freeze);
+        if (ice) Alert.alert("Gel de série", ice);
+      }
     },
     onError: (e) => Alert.alert("Oups, ta séance n'est pas enregistrée", errorMessage(e)),
   });

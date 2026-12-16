@@ -1,3 +1,4 @@
+import type { FreezeEvent, Freezes } from "../lib/freezes";
 export type Level = "primaire" | "college" | "lycee" | "superieur" | "adulte";
 export type Mastery = "new" | "review" | "mastered";
 export type QuizMode = "qcm" | "cartes" | "interro" | "a_revoir" | "express" | "boss";
@@ -21,6 +22,8 @@ export interface Learner {
   coins: number;
   streak: number;
   bestStreak: number;
+  /** Gels de série (absent d'un serveur plus ancien). */
+  freezes?: Freezes;
   mascot: MascotLevel;
   owned: string[];
   equipped: string[];
@@ -119,6 +122,7 @@ export interface SessionResult {
   session: { id: string; coins: number; percent: number | null; score20: number | null };
   learner: Learner;
   streakIncreased: boolean;
+  freeze?: FreezeEvent;
   missions: Missions;
 }
 
@@ -293,6 +297,7 @@ export interface Reward {
 export interface FocusResult extends Reward {
   counted: boolean;
   streakIncreased: boolean;
+  freeze?: FreezeEvent;
 }
 
 export interface Stats {
@@ -419,6 +424,8 @@ export interface WeeklyReport {
   subjects: { subject: string; minutes: number }[];
   badges: { key: string; label: string }[];
   streak: number;
+  /** Jours de la semaine gardés par un gel de série. */
+  frozenDays?: number;
 }
 
 export interface Duel {

@@ -10,6 +10,7 @@ import { Medal, tierMetal, windowMetal } from "../../../src/components/Medal";
 import { Button, Card, ErrorBox, Loading, ProgressBar, T } from "../../../src/components/ui";
 import { WEEKDAYS_LETTER, weekdayOf } from "../../../src/lib/dates";
 import { duration } from "../../../src/lib/format";
+import { freezeHint } from "../../../src/lib/freezes";
 import { useLid } from "../../../src/lib/lid";
 import { PROFILES, type ProfileId } from "../../../src/lib/profile";
 import { color, font, GUTTER, learnerColorOf, radius, size, space } from "../../../src/theme/tokens";
@@ -143,6 +144,9 @@ export default function ProgressTab() {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.md }}>
           <Tile icon="time" tint={tint.main} value={duration(s.totals.weekMinutes * 60)} label="cette semaine" />
           <Tile icon="flame" tint={color.flame} value={s.totals.streak} label={`jours d'affilée (record ${s.totals.bestStreak})`} />
+          {home.data?.learner.freezes ? (
+            <Tile icon="snow" tint={color.sky} value={`${home.data.learner.freezes.count}/${home.data.learner.freezes.max}`} label={`gels de série. ${freezeHint(home.data.learner.freezes)}`} />
+          ) : null}
           <Tile icon="checkmark-done" tint={color.green} value={s.totals.todosDone} label="tâches finies" />
           <Tile icon="bulb" tint={color.sunDark} value={s.totals.notionsMastered} label="notions maîtrisées" />
         </View>

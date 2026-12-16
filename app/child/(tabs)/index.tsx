@@ -19,6 +19,7 @@ import { daysUntil, untilLabel, whenLabel } from "../../../src/lib/format";
 import { useLid } from "../../../src/lib/lid";
 import { flushOutbox, useOffline } from "../../../src/lib/offline";
 import { keepOffline } from "../../../src/lib/keepOffline";
+import { guardText } from "../../../src/lib/freezes";
 import { color, font, GUTTER, learnerColorOf, radius, size, space } from "../../../src/theme/tokens";
 
 // L'accueil, en simple (audit UX, sur le modèle de Wilgo) : Cervelle et deux
@@ -139,6 +140,11 @@ export default function ChildHome() {
             <Pressable accessibilityRole="button" accessibilityLabel={`${learner.streak} jours d'affilée : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
               <Stat icon="flame" tint={learner.streak ? color.flame : color.faint} value={learner.streak} label="Jours d'affilée" />
             </Pressable>
+            {learner.freezes ? (
+              <Pressable accessibilityRole="button" accessibilityLabel={`${learner.freezes.count} gel${learner.freezes.count > 1 ? "s" : ""} de série : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
+                <Stat icon="snow" tint={learner.freezes.count ? color.sky : color.faint} value={learner.freezes.count} label="Gels de série" />
+              </Pressable>
+            ) : null}
             <Pressable accessibilityRole="button" accessibilityLabel="Mes étoiles" hitSlop={STAT_SLOP} onPress={() => go("/etoiles")}>
               <Stat icon="star" tint={color.star} value={stars.data?.stars ?? "…"} label="Étoiles" />
             </Pressable>
@@ -164,6 +170,14 @@ export default function ChildHome() {
         </View>
 
         <View style={{ paddingHorizontal: GUTTER, gap: space.lg, marginTop: -space.xl }}>
+          {guardText(learner.freezes) ? (
+            <Card style={{ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: color.skySoft, borderColor: color.sky, borderWidth: 2 }}>
+              <Ionicons name="snow" size={28} color={color.sky} />
+              <T v="bodyBold" style={{ flex: 1, color: color.sky }}>
+                {guardText(learner.freezes)}
+              </T>
+            </Card>
+          ) : null}
           {/* 1. À réviser aujourd'hui : une seule chose, un seul gros bouton. */}
           <Cascade index={0}>
             {today ? (

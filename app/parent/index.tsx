@@ -9,6 +9,7 @@ import { useMutation } from "@tanstack/react-query";
 import { api } from "../../src/api/client";
 import { keys, useFriendRequests, useLearners, useOverview, useQueryClient } from "../../src/api/hooks";
 import { LEVEL_LABEL, de } from "../../src/lib/format";
+import { freezeParentText } from "../../src/lib/freezes";
 import { errorMessage } from "../../src/api/client";
 import { MasteryTag } from "../../src/components/bits";
 import { BottomSheet } from "../../src/components/bits";
@@ -145,6 +146,7 @@ export default function ParentHome() {
               <T v="small" style={{ textAlign: "center" }}>
                 {o.lastActiveAt ? `Dernière révision : ${longDate(o.lastActiveAt)}` : `${selected.name} n'a pas encore révisé.`}
                 {o.learner.streak > 1 ? ` · ${o.learner.streak} jours d'affilée` : ""}
+                {o.learner.freezes ? ` · ${freezeParentText(o.learner.freezes)} en réserve` : ""}
               </T>
 
               <T v="h2">Ses connaissances</T>

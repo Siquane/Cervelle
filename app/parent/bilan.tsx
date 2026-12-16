@@ -71,7 +71,7 @@ export default function Bilan() {
               label="de travail"
               note={w.minutesBefore || w.minutes ? { text: diff === 0 ? "comme la semaine d'avant" : `${diff > 0 ? "+" : "−"}${duration(Math.abs(diff) * 60)} par rapport à la semaine d'avant`, good: diff >= 0 } : null}
             />
-            <Figure value={`${w.activeDays}/7`} label="jours de travail" />
+            <Figure value={`${w.activeDays}/7`} label="jours de travail" note={w.frozenDays ? { text: `${w.frozenDays} jour${w.frozenDays > 1 ? "s" : ""} de pause gardé${w.frozenDays > 1 ? "s" : ""} par un gel de série`, good: true } : null} />
             <Figure value={w.quizAverage === null ? "—" : `${w.quizAverage} %`} label={`de réponses justes (${w.quizzes} quiz faits)`} />
             <Figure value={String(w.mastered)} label={w.mastered > 1 ? "notions maîtrisées" : "notion maîtrisée"} />
           </View>

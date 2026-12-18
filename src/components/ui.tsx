@@ -257,10 +257,22 @@ export function Segmented<K extends string>({ options, value, onChange, tint = c
   );
 }
 
+// After a few seconds, say why it is slow: the free server is often asleep and
+// the app keeps trying on its own while it wakes up (src/api/retry.ts).
 export function Loading() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(t);
+  }, []);
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 40 }}>
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 40, gap: space.md }}>
       <ActivityIndicator size="large" color={color.brand} />
+      {slow ? (
+        <T v="body" style={{ color: color.muted, textAlign: "center" }}>
+          Le serveur se réveille. Encore un petit moment…
+        </T>
+      ) : null}
     </View>
   );
 }

@@ -1,11 +1,12 @@
 import { focusManager, QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppState, Platform } from "react-native";
 import { api } from "./client";
+import { retryDelay, shouldRetry } from "./retry";
 import { withOffline } from "../lib/offline";
 import type { Dictation, MindMap, MentalProblem, MentalState, Pride, Mastery, Advent, AiUsageReport, Album, TreasureMap, Agenda, Badges, Goal, StarPath, Duel, Device, ExamReview, FriendRequest, Friends, Habit, Home, JournalEntry, Learner, Overview, Programme, RevisionCard, RevisionDetail, Shop, Stats, Todo, WeeklyReport, Homework, BrevetHome, BrevetSujet } from "./types";
 
 export const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: 1, staleTime: 15_000 } },
+  defaultOptions: { queries: { retry: shouldRetry, retryDelay, staleTime: 15_000 } },
 });
 
 // React Query only knows about the browser's focus: tell it when the phone app

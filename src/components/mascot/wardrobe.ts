@@ -10,6 +10,10 @@ import { CAP_BAND, CROWN, HAT_BAND } from "./geometry";
 
 const INK = "#1F1A3D";
 const st = { stroke: INK, strokeWidth: 4 };
+// Contour du sucre d'orge : un bâton de 11 (x 174,5 → 185,5) et une crosse
+// centrée en (190, 104), qui redescend jusqu'à y 118.
+const CANE =
+  "M 174.5 178 L 174.5 104 A 15.5 15.5 0 0 1 205.5 104 L 205.5 113 A 5.5 5.5 0 0 1 194.5 113 L 194.5 104 A 4.5 4.5 0 0 0 185.5 104 L 185.5 178 A 5.5 5.5 0 0 1 174.5 178 Z";
 
 export type Item = {
   layer?: "behind" | "face";
@@ -68,11 +72,20 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   bonnet_noel: {
-    // Enfoncé sur la tête (bande blanche CAP_BAND) ; la pointe retombe à droite.
+    // Un vrai bonnet de Père Noël : enfoncé sur la tête (il cache les deux
+    // bosses), le tissu rouge qui se plie et retombe à droite, une bordure de
+    // fourrure toute douce et un pompon duveteux au bout.
     shapes: [
-      { kind: "path", d: "M 42 66 C 38 24 72 -4 112 -4 C 152 -4 178 22 184 64 L 172 68 C 168 50 160 38 150 32 C 156 42 160 52 164 64 C 136 42 70 44 42 66 Z", fill: "#E5484D", ...st },
-      { kind: "path", d: CAP_BAND, fill: "#FFFFFF", ...st },
-      { kind: "circle", cx: 180, cy: 74, r: 11, fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 42 68 C 38 30 70 4 108 2 C 142 0 170 16 184 42 C 192 58 194 72 190 86 C 182 74 176 64 166 58 L 164 62 C 136 40 70 42 42 68 Z", fill: "#E5484D", ...st },
+      // Le pli où la pointe retombe, et un reflet sur le dessus.
+      { kind: "path", d: "M 146 26 C 162 36 172 48 178 66", fill: "none", stroke: "#B8323A", strokeWidth: 3 },
+      { kind: "path", d: "M 168 50 C 174 58 180 68 186 80", fill: "none", stroke: "#B8323A", strokeWidth: 2 },
+      { kind: "path", d: "M 66 30 C 78 18 94 12 112 11", fill: "none", stroke: "#F7868A", strokeWidth: 3 },
+      { kind: "path", d: "M 38 66 Q 40.5 59.4 47.5 59.5 Q 51.2 53.3 58.4 54.2 Q 63.1 48.4 70.4 50.2 Q 75.9 44.9 83.1 47.3 Q 89.3 42.6 96.3 45.8 Q 102.9 41.7 109.7 45.5 Q 116.6 42.1 122.9 46.6 Q 130 43.8 135.6 48.9 Q 142.8 46.9 147.6 52.6 Q 154.7 51.5 158.5 57.6 Q 165.5 57.5 168 64 Q 177 73 170 82 Q 163.1 82.5 160.4 76.1 Q 153.3 77.5 149.2 71.5 Q 142 73.6 136.9 68.1 Q 129.6 71 123.7 65.9 Q 116.5 69.5 109.9 65 Q 103.1 69.1 96.1 65.3 Q 89.6 70 82.3 66.7 Q 76.5 72 69.1 69.4 Q 64.1 75.1 56.8 73.1 Q 52.8 79.2 45.6 78 Q 42.9 84.4 36 84 Q 27 75 38 66 Z", fill: "#FFFFFF", ...st },
+      // Les boucles de la fourrure.
+      { kind: "path", d: "M 44.6 70.2 q 4 -5 8 0 M 56.7 64.8 q 4 -5 8 0 M 70.1 60.8 q 4 -5 8 0 M 84.4 58.3 q 4 -5 8 0 M 99 57.2 q 4 -5 8 0 M 113.6 57.7 q 4 -5 8 0 M 127.9 59.7 q 4 -5 8 0 M 141.3 63.2 q 4 -5 8 0 M 153.4 68.3 q 4 -5 8 0", fill: "none", stroke: "#E1E5EE", strokeWidth: 1.8 },
+      { kind: "path", d: "M 199 92 Q 199.8 96.4 196.9 98.5 Q 195.9 102.8 191.4 102.5 Q 188 105.5 184.6 102.5 Q 180.1 102.8 179.1 98.5 Q 176.2 96.4 177 92 Q 176.2 87.6 179.1 85.5 Q 180.1 81.2 184.6 81.5 Q 188 78.5 191.4 81.5 Q 195.9 81.2 196.9 85.5 Q 199.8 87.6 199 92 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 183 88 q 3 -4 6 0 M 186 95 q 3 -4 6 0", fill: "none", stroke: "#E1E5EE", strokeWidth: 1.8 },
     ],
   },
   citrouille: {
@@ -317,12 +330,22 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   echarpe_noel: {
+    // Une écharpe en tricot enroulée sous la tête, nouée sur le côté : deux pans
+    // qui pendent, rayés blanc et vert, avec des franges.
     shapes: [
-      { kind: "path", d: "M 52 150 C 84 166 122 166 154 150 L 150 164 C 120 176 86 176 56 164 Z", fill: "#E5484D", ...st },
-      { kind: "path", d: "M 72 160 L 70 171 M 92 164 L 91 175 M 114 164 L 115 175 M 134 160 L 136 171", fill: "none", stroke: "#FFFFFF", strokeWidth: 5 },
-      { kind: "rect", x: 126, y: 164, width: 20, height: 20, rx: 4, fill: "#E5484D", ...st },
-      { kind: "path", d: "M 128 171 L 144 171 M 128 178 L 144 178", fill: "none", stroke: "#1F9E57", strokeWidth: 4 },
-      { kind: "path", d: "M 130 184 L 130 187 M 136 184 L 136 187 M 142 184 L 142 187", fill: "none", stroke: INK, strokeWidth: 2.5 },
+      { kind: "path", d: "M 140 166 L 156 164 L 162 183 L 147 185 Z", fill: "#D23C42", ...st },
+      { kind: "path", d: "M 143.2 174.6 L 158.7 172.6 L 159.7 175.8 L 144.3 177.8 Z M 144.9 179.3 L 160.2 177.3 L 160.7 178.8 L 145.5 180.8 Z", fill: "#FFFFFF" },
+      { kind: "path", d: "M 148.9 184.8 l 0 3.5 M 152.6 184.2 l 0 3.5 M 156.4 183.8 l 0 3.5 M 160.1 183.2 l 0 3.5", fill: "none", stroke: "#D23C42", strokeWidth: 2.5 },
+      { kind: "path", d: "M 46 147 C 82 165 124 165 160 147 C 163 153 162 160 158 166 C 122 184 84 184 48 166 C 44 160 43 153 46 147 Z", fill: "#E5484D", ...st },
+      // Les côtes du tricot.
+      { kind: "path", d: "M 55.4 153.2 L 57.3 167.2 M 63 155.9 L 64.8 169.9 M 70.8 158.1 L 72.3 172.1 M 78.7 159.8 L 79.9 173.8 M 86.8 161 L 87.6 175 M 94.9 161.8 L 95.3 175.8 M 103 162 L 103 176 M 111.1 161.8 L 110.7 175.8 M 119.2 161 L 118.4 175 M 127.3 159.8 L 126.1 173.8 M 135.2 158.1 L 133.7 172.1 M 143 155.9 L 141.2 169.9 M 150.6 153.2 L 148.7 167.2", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
+      { kind: "path", d: "M 124 166 L 141 168 L 137 184 L 120 182 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 122.2 173.2 L 139.2 175.2 L 138.5 177.9 L 121.5 175.9 Z", fill: "#FFFFFF" },
+      { kind: "path", d: "M 121.2 177.2 L 138.2 179.2 L 137.9 180.5 L 120.9 178.5 Z", fill: "#1F9E57" },
+      { kind: "path", d: "M 122.1 182.2 l 0 3.5 M 126.4 182.8 l 0 3.5 M 130.6 183.2 l 0 3.5 M 134.9 183.8 l 0 3.5", fill: "none", stroke: "#E5484D", strokeWidth: 2.5 },
+      // Le nœud.
+      { kind: "ellipse", cx: 138, cy: 165, rx: 10, ry: 8, fill: "#E5484D", ...st },
+      { kind: "path", d: "M 132 161 C 136 165 136 168 134 171 M 142 159 C 144 163 144 167 142 171", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
     ],
   },
   cape_noel: {
@@ -336,10 +359,17 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   sucre_orge: {
+    // Un sucre d'orge en volume : un bâton blanc à crosse, des rayures rouges en
+    // biais qui suivent la courbe, un reflet et un contour fin.
     shapes: [
-      { kind: "path", d: "M 176 178 L 176 104 C 176 86 200 86 200 104 L 200 110", fill: "none", stroke: INK, strokeWidth: 15 },
-      { kind: "path", d: "M 176 178 L 176 104 C 176 86 200 86 200 104 L 200 110", fill: "none", stroke: "#FFFFFF", strokeWidth: 9 },
-      { kind: "path", d: "M 176 170 L 176 162 M 176 148 L 176 140 M 176 126 L 176 118 M 178 98 L 182 94 M 195 94 L 199 99", fill: "none", stroke: "#E5484D", strokeWidth: 9 },
+      { kind: "path", d: CANE, fill: "#FFFFFF", ...st },
+      {
+        kind: "path",
+        d: "M 174.5 174 L 185.5 167 L 185.5 161 L 174.5 168 Z M 174.5 160 L 185.5 153 L 185.5 147 L 174.5 154 Z M 174.5 146 L 185.5 139 L 185.5 133 L 174.5 140 Z M 174.5 132 L 185.5 125 L 185.5 119 L 174.5 126 Z M 174.5 118 L 185.5 111 L 185.5 105 L 174.5 112 Z M 174.7 101.6 A 15.5 15.5 0 0 1 176.7 96 L 186.3 101.4 A 4.5 4.5 0 0 0 185.6 103 Z M 183.2 90.1 A 15.5 15.5 0 0 1 188.9 88.5 L 190 99.5 A 4.5 4.5 0 0 0 188.3 99.8 Z M 197.5 90.4 A 15.5 15.5 0 0 1 202 94.2 L 193.7 101.4 A 4.5 4.5 0 0 0 192.5 100.2 Z M 194.5 110 L 205.5 104 L 205.5 110 L 194.5 116 Z",
+        fill: "#E5484D",
+      },
+      { kind: "path", d: "M 177.5 172 L 177.5 104 A 12.5 12.5 0 0 1 184 93", fill: "none", stroke: "#FFFFFF", strokeWidth: 2 },
+      { kind: "path", d: CANE, fill: "none", stroke: "#B4606C", strokeWidth: 1.8 },
     ],
   },
 

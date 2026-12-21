@@ -4,6 +4,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { color, font, GUTTER, onColor, radius, reading, size, space, themed } from "../theme/tokens";
+import { WAKE_MESSAGES } from "../lib/wakeMessages";
 import { useFontRefresh } from "../state/reading";
 import { Coin } from "./Coin";
 import { Emoji, withEmojis } from "./Emoji";
@@ -259,18 +260,19 @@ export function Segmented<K extends string>({ options, value, onChange, tint = c
 
 // After a few seconds, say why it is slow: the free server is often asleep and
 // the app keeps trying on its own while it wakes up (src/api/retry.ts).
+// After 30 seconds, a second message says that such a long wait is normal.
 export function Loading() {
-  const [slow, setSlow] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
   useEffect(() => {
-    const t = setTimeout(() => setSlow(true), 4000);
-    return () => clearTimeout(t);
+    const timers = WAKE_MESSAGES.map((m) => setTimeout(() => setMessage(m.text), m.afterMs));
+    return () => timers.forEach(clearTimeout);
   }, []);
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 40, gap: space.md }}>
       <ActivityIndicator size="large" color={color.brand} />
-      {slow ? (
+      {message ? (
         <T v="body" style={{ color: color.muted, textAlign: "center" }}>
-          Le serveur se réveille. Encore un petit moment…
+          {message}
         </T>
       ) : null}
     </View>

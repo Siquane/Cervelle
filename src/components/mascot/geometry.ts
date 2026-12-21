@@ -19,6 +19,8 @@ export const FOLDS = [
 
 /** Eye items (glasses, masks) are drawn around y 104: this lifts them to the eyes. */
 export const EYE_UP = "translate(0 -4)";
+/** Les lunettes : remontées comme les yeux et un peu agrandies (verres autour des yeux). */
+export const GLASSES_FIT = "translate(102 100) scale(1.1) translate(-102 -104)";
 
 export const EYES = [
   { cx: 82, cy: 100 },
@@ -150,7 +152,7 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; fit?: string; s
     ],
   },
   lunettes: {
-    fit: EYE_UP,
+    fit: GLASSES_FIT,
     // Monture ronde en écaille : une branche de chaque côté, un pont fin,
     // des verres à peine teintés.
     shapes: [

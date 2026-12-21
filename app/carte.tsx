@@ -4,7 +4,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import Svg, { Circle, Ellipse, G, Path } from "react-native-svg";
+import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Stop } from "react-native-svg";
 import { errorMessage } from "../src/api/client";
 import { useIslands, useRefreshLearner } from "../src/api/hooks";
 import type { Island, TreasureMap } from "../src/api/types";
@@ -95,6 +95,35 @@ function IslandArt({ island }: { island: Island }) {
   );
 }
 
+/** Brouillard sur une île : des nappes blanches qui s'effacent sur les bords
+ *  (on devine l'île dessous) et des traînées de brume qui la traversent. */
+const PUFFS: [number, number, number][] = [
+  [60, 48, 34], [32, 42, 26], [88, 42, 26], [42, 64, 24], [80, 64, 24], [60, 26, 22], [16, 56, 16], [104, 54, 16], [60, 74, 20],
+];
+function Fog({ id }: { id: string }) {
+  return (
+    <G>
+      <Defs>
+        <RadialGradient id={`fogp-${id}`} cx="0.5" cy="0.5" r="0.5">
+          <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.9} />
+          <Stop offset="0.55" stopColor="#F4F7FC" stopOpacity={0.75} />
+          <Stop offset="1" stopColor="#E6ECF6" stopOpacity={0} />
+        </RadialGradient>
+        <LinearGradient id={`fogw-${id}`} x1="0" y1="0" x2="1" y2="0">
+          <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0} />
+          <Stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0.8} />
+          <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
+        </LinearGradient>
+      </Defs>
+      {PUFFS.map(([x, y, r]) => (
+        <Circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={`url(#fogp-${id})`} />
+      ))}
+      <Path d="M 2 30 C 30 24 50 32 70 27 C 88 23 104 28 118 25 M 4 72 C 26 66 46 75 66 70 C 86 65 102 71 116 67" stroke={`url(#fogw-${id})`} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <Path d="M 20 52 C 40 47 70 55 100 49" stroke={`url(#fogw-${id})`} strokeWidth={3} fill="none" strokeLinecap="round" />
+    </G>
+  );
+}
+
 // Une île vue de haut sur la carte (viewBox 0 0 120 96).
 const BLOB = "M10 46 C4 20 30 2 60 6 C88 2 116 16 112 44 C120 70 94 92 62 88 C30 96 2 76 10 46 Z";
 const STEP = 118;
@@ -131,11 +160,7 @@ function IslandPath({ islands, here, onOpen }: { islands: Island[]; here: Island
                     <G transform="translate(6,6) scale(0.9)">
                       <Path d={BLOB} fill={look.green} stroke={look.dark} strokeWidth={2.5} />
                     </G>
-                    {fog ? (
-                      <G opacity={0.94}>
-                        <Ellipse cx={60} cy={50} rx={48} ry={32} fill="#FFFFFF" />
-                      </G>
-                    ) : null}
+                    {fog ? <Fog id={isl.id} /> : null}
                   </Svg>
                   <View style={{ opacity: fog ? 0.35 : 1 }}>
                     <Emoji e={look.emoji} size={38} />

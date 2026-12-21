@@ -6,7 +6,7 @@
 // layer « face »: under the eyes. Default: on top of everything.
 
 import type { Shape } from "./geometry";
-import { CAP_BAND, CROWN, HAT_BAND } from "./geometry";
+import { CAP_BAND, CROWN, EYE_UP, HAT_BAND } from "./geometry";
 
 const INK = "#1F1A3D";
 const st = { stroke: INK, strokeWidth: 4 };
@@ -254,6 +254,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   soleil: {
+    fit: EYE_UP,
     // Lunettes de soleil : des verres fumés en dégradé, une monture et des branches.
     shapes: [
       { kind: "path", d: "M 60 94 L 44 90 M 146 94 L 162 90", fill: "none", stroke: "#1F1A3D", strokeWidth: 3 },
@@ -266,6 +267,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   monocle: {
+    fit: EYE_UP,
     // Monocle cerclé d'or : une monture ciselée, un verre léger, une chaînette à maillons.
     shapes: [
       { kind: "circle", cx: 122, cy: 104, r: 17, fill: "#DDF3FF", fillOpacity: 0.22 },
@@ -276,6 +278,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   chauve_souris: {
+    fit: EYE_UP,
     layer: "face",
     // Masque chauve-souris : des ailes festonnées avec leurs nervures, deux petites oreilles.
     shapes: [
@@ -286,6 +289,7 @@ export const WARDROBE: Record<string, Item> = {
   },
 
   tuba: {
+    fit: EYE_UP,
     // Masque de plongée : une sangle, une jupe en silicone autour d'une vitre,
     // un tuba avec ses anneaux et un embout orange.
     shapes: [
@@ -674,6 +678,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   lunettes_piscine: {
+    fit: EYE_UP,
     // Lunettes de piscine : deux verres ovales teintés, un pont et une sangle.
     shapes: [
       { kind: "path", d: "M 44 100 C 50 98 56 98 62 100 M 142 100 C 148 98 154 98 160 100", fill: "none", stroke: "#10B5A5", strokeWidth: 5 },
@@ -740,6 +745,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   lunettes_labo: {
+    fit: EYE_UP,
     // Lunettes de protection : un masque transparent d'un seul tenant, une sangle.
     shapes: [
       { kind: "path", d: "M 46 102 L 58 100 M 148 100 L 160 102", fill: "none", stroke: "#3A3170", strokeWidth: 5 },

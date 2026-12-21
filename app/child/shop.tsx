@@ -56,8 +56,12 @@ function nextDate(md: string): string {
 /** Won, not bought (badge, chemin d'étoiles, Avent, carte au trésor). */
 const won = (item: ShopItem) => item.kind === "badge" || item.kind === "chemin" || item.kind === "avent" || item.kind === "tresor";
 
+/** For sale, but Cervelle must grow first: the level it asks is higher than the child's. A running gift opens it anyway. */
+const waitsForLevel = (item: ShopItem, level: number) => !item.owned && !item.gift && !won(item) && (item.level ?? 1) > level;
+
 /** A small tile of the shelf: Cervelle wearing the item, its name, and its price or state. Touch to try it on. */
-function Tile({ item, tried, onTry, tileW }: { item: ShopItem; tried: boolean; onTry: () => void; tileW: number }) {
+function Tile({ item, tried, onTry, tileW, level }: { item: ShopItem; tried: boolean; onTry: () => void; tileW: number; level: number }) {
+  const waits = waitsForLevel(item, level);
   const tag = item.kind === "normal" || item.kind === "saison" ? null : KIND_TAG[item.kind];
   let foot: React.ReactNode;
   if (item.equipped) {
@@ -86,6 +90,14 @@ function Tile({ item, tried, onTry, tileW }: { item: ShopItem; tried: boolean; o
     );
   } else if (!item.onSale && item.season) {
     foot = <T v="small" style={{ fontSize: 11, textAlign: "center" }}>Le {nextDate(item.season[0])}</T>;
+  } else if (waits) {
+    foot = (
+      <View style={{ backgroundColor: color.skySoft, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
+        <T v="small" numberOfLines={1} style={{ color: color.sky, fontFamily: font.textBold, fontSize: 10 }}>
+          Niveau {item.level}
+        </T>
+      </View>
+    );
   } else {
     foot = (
       <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
@@ -96,7 +108,7 @@ function Tile({ item, tried, onTry, tileW }: { item: ShopItem; tried: boolean; o
       </View>
     );
   }
-  const locked = !item.owned && (won(item) || (!item.onSale && !!item.season));
+  const locked = !item.owned && (won(item) || (!item.onSale && !!item.season) || waits);
   return (
     <Pressable
       accessibilityRole="button"
@@ -177,6 +189,7 @@ export default function Shop() {
   const equipped = items.filter((i) => i.equipped && i.id !== "rose").map((i) => i.id);
   const tried = items.find((i) => i.id === trying) ?? null;
   const wearing = wearWith(equipped, items, tried);
+  const level = data?.level ?? 1;
   const shelf = items.filter((i) => i.slot === slot).sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.price - b.price);
   // En ce moment : un objet de saison en vente, pas encore à soi.
   const seasonal = items.find((i) => i.kind === "saison" && i.onSale && !i.owned) ?? null;
@@ -194,6 +207,7 @@ export default function Shop() {
     else if (tried.owned) main = <Button emoji="👕" label={tried.equipped ? "Déjà porté" : "Garder"} disabled={tried.equipped} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "on" })} style={{ flex: 1.4 }} />;
     else if (won(tried)) main = <Button icon="lock-closed" label="Comment l'avoir ?" onPress={() => setHowFor(tried)} style={{ flex: 1.4 }} />;
     else if (!tried.onSale && tried.season) main = <Button tone="white" icon="calendar" label={`Le ${nextDate(tried.season[0])}`} disabled style={{ flex: 1.4 }} />;
+    else if (waitsForLevel(tried, level)) main = <Button tone="white" icon="lock-closed" label={`Niveau ${tried.level}`} disabled style={{ flex: 1.4 }} />;
     else main = <Button tone="sun" icon="coin" label={`Acheter · ${tried.price}`} disabled={(data?.coins ?? 0) < tried.price} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} style={{ flex: 1.4 }} />;
   }
 
@@ -243,7 +257,11 @@ export default function Shop() {
                   {data.coins >= tried.price ? <Button small tone="white" icon="coin" label={`Acheter pour le garder · ${tried.price}`} loading={act.isPending} onPress={() => act.mutate({ item: tried, action: "buy" })} /> : null}
                 </View>
               ) : null}
-              {!tried.owned && !won(tried) && tried.onSale && data.coins < tried.price ? (
+              {waitsForLevel(tried, level) ? (
+                <T read v="small" style={{ textAlign: "center" }}>
+                  Il se débloque au niveau {tried.level} de Cervelle{tried.levelName ? ` (« ${tried.levelName} »)` : ""}. Tu es au niveau {level} : continue à réviser pour y arriver !
+                </T>
+              ) : !tried.owned && !won(tried) && tried.onSale && data.coins < tried.price ? (
                 <T v="small" style={{ textAlign: "center" }}>
                   Encore {tried.price - data.coins} pièces à gagner.
                 </T>
@@ -309,12 +327,12 @@ export default function Shop() {
             {/* Colonnes de même largeur qui remplissent toute la ligne : 4 sur un grand écran, 3 sinon. */}
             <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
               {shelf.map((item) => (
-                <Tile key={item.id} item={item} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
+                <Tile key={item.id} item={item} level={level} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
               ))}
             </View>
           </View>
           <T v="small" style={{ textAlign: "center" }}>
-            Un objet par endroit. Les objets de saison reviennent chaque année ; ceux des badges se gagnent dans « Tes badges ».
+            Un objet par endroit. Les plus beaux objets s'ouvrent quand Cervelle grandit : révise pour monter de niveau. Les objets de saison reviennent chaque année ; ceux des badges se gagnent dans « Tes badges ».
           </T>
         </>
       ) : null}

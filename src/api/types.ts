@@ -185,6 +185,8 @@ export interface ShopItem {
   season: [string, string] | null;
   /** badge: the badge's name. */
   badge: string | null;
+  /** Themed series to collect (« sport »…), see Shop.series. */
+  series?: string | null;
   /** badge / chemin: what to do to win it, in one sentence (null for items that are bought). */
   how?: string | null;
   onSale: boolean;
@@ -206,6 +208,8 @@ export interface Shop {
   items: ShopItem[];
   /** 3 saved outfits (item ids), null when empty. */
   outfits: (string[] | null)[];
+  /** Themed series of items to collect. */
+  series?: { id: string; name: string }[];
 }
 
 export interface ExamAnalysis {

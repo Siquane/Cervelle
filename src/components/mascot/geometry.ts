@@ -17,9 +17,12 @@ export const FOLDS = [
   "M 152 130 C 146 137 140 135 138 141",
 ];
 
+/** Eye items (glasses, masks) are drawn around y 104: this lifts them to the eyes. */
+export const EYE_UP = "translate(0 -4)";
+
 export const EYES = [
-  { cx: 82, cy: 104 },
-  { cx: 122, cy: 104 },
+  { cx: 82, cy: 100 },
+  { cx: 122, cy: 100 },
 ];
 
 /**
@@ -63,7 +66,7 @@ export type Shape =
 
 const INK = "#1F1A3D";
 
-export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[] }> = {
+export const ACCESSORIES: Record<string, { behindFace?: boolean; fit?: string; shapes: Shape[] }> = {
   casquette: {
     // Casquette en toile : six pans cousus, un bouton sur le dessus, deux
     // petits trous d'aération, une visière surpiquée.
@@ -147,6 +150,7 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
     ],
   },
   lunettes: {
+    fit: EYE_UP,
     // Monture ronde en écaille : une branche de chaque côté, un pont fin,
     // des verres à peine teintés.
     shapes: [
@@ -162,6 +166,7 @@ export const ACCESSORIES: Record<string, { behindFace?: boolean; shapes: Shape[]
   },
   masque: {
     behindFace: true,
+    fit: EYE_UP,
     // Masque de héros en tissu : les deux pointes nouées derrière la tête
     // dépassent, un pli au-dessus du nez.
     shapes: [

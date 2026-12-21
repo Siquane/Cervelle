@@ -6,7 +6,7 @@
 // layer « face »: under the eyes. Default: on top of everything.
 
 import type { Shape } from "./geometry";
-import { CROWN, HAT_BAND } from "./geometry";
+import { CAP_BAND, CROWN, EYE_UP, HAT_BAND } from "./geometry";
 
 const INK = "#1F1A3D";
 const st = { stroke: INK, strokeWidth: 4 };
@@ -254,6 +254,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   soleil: {
+    fit: EYE_UP,
     // Lunettes de soleil : des verres fumés en dégradé, une monture et des branches.
     shapes: [
       { kind: "path", d: "M 60 94 L 44 90 M 146 94 L 162 90", fill: "none", stroke: "#1F1A3D", strokeWidth: 3 },
@@ -266,6 +267,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   monocle: {
+    fit: EYE_UP,
     // Monocle cerclé d'or : une monture ciselée, un verre léger, une chaînette à maillons.
     shapes: [
       { kind: "circle", cx: 122, cy: 104, r: 17, fill: "#DDF3FF", fillOpacity: 0.22 },
@@ -276,6 +278,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   chauve_souris: {
+    fit: EYE_UP,
     layer: "face",
     // Masque chauve-souris : des ailes festonnées avec leurs nervures, deux petites oreilles.
     shapes: [
@@ -286,6 +289,7 @@ export const WARDROBE: Record<string, Item> = {
   },
 
   tuba: {
+    fit: EYE_UP,
     // Masque de plongée : une sangle, une jupe en silicone autour d'une vitre,
     // un tuba avec ses anneaux et un embout orange.
     shapes: [
@@ -657,6 +661,454 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 182, cy: 146, r: 6, fill: "#3D8BFD" },
       { kind: "circle", cx: 182, cy: 146, r: 2.5, fill: "#1F2A6B" },
       { kind: "rect", x: 194, y: 131, width: 9, height: 4, rx: 1, fill: "#FFF1B8" },
+    ],
+  },
+
+  // ── Séries à collectionner ──
+  // Sport
+  casque_velo: {
+    // Casque de vélo profilé : des aérations, une visière, une sangle sous le côté.
+    shapes: [
+      { kind: "path", d: "M 38 76 C 34 40 66 14 106 14 C 146 14 176 38 172 74 C 140 58 72 58 38 76 Z", fill: "#3D8BFD", ...st },
+      { kind: "path", d: "M 62 50 C 66 34 80 24 94 22 L 98 30 C 86 33 76 42 72 54 Z M 112 22 C 128 24 142 32 148 46 L 138 52 C 134 42 124 34 112 31 Z M 98 31 L 104 22 L 112 22 L 112 31 C 108 30 102 30 98 31 Z", fill: "#1F2A6B" },
+      { kind: "path", d: "M 44 64 C 76 48 136 46 166 62", fill: "none", stroke: "#FFFFFF", strokeWidth: 4 },
+      { kind: "path", d: "M 150 60 C 164 58 176 62 182 70 C 172 72 160 70 152 66 Z", fill: "#1F66D1", ...st },
+      { kind: "path", d: "M 42 74 C 40 90 42 100 48 110", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
+      { kind: "path", d: "M 42 70 C 74 52 136 50 170 68", fill: "none", stroke: "#1F66D1", strokeWidth: 1.6 },
+    ],
+  },
+  lunettes_piscine: {
+    fit: EYE_UP,
+    // Lunettes de piscine : deux verres ovales teintés, un pont et une sangle.
+    shapes: [
+      { kind: "path", d: "M 44 100 C 50 98 56 98 62 100 M 142 100 C 148 98 154 98 160 100", fill: "none", stroke: "#10B5A5", strokeWidth: 5 },
+      { kind: "ellipse", cx: 82, cy: 104, rx: 18, ry: 14, fill: "#8EC5FF", fillOpacity: 0.4, stroke: "#10B5A5", strokeWidth: 5 },
+      { kind: "ellipse", cx: 122, cy: 104, rx: 18, ry: 14, fill: "#8EC5FF", fillOpacity: 0.4, stroke: "#10B5A5", strokeWidth: 5 },
+      { kind: "ellipse", cx: 82, cy: 104, rx: 18, ry: 14, fill: "none", stroke: "#0B8A7E", strokeWidth: 1.4 },
+      { kind: "ellipse", cx: 122, cy: 104, rx: 18, ry: 14, fill: "none", stroke: "#0B8A7E", strokeWidth: 1.4 },
+      { kind: "path", d: "M 100 102 C 101 99 103 99 104 102", fill: "none", stroke: "#10B5A5", strokeWidth: 4 },
+    ],
+  },
+  sifflet: {
+    // Sifflet d'arbitre au bout d'un cordon.
+    shapes: [
+      { kind: "path", d: "M 70 150 C 80 164 92 170 100 172 M 136 150 C 126 162 116 168 110 170", fill: "none", stroke: "#E5484D", strokeWidth: 3 },
+      { kind: "path", d: "M 96 168 L 118 168 C 124 168 128 172 128 177 C 128 183 123 187 117 187 C 112 187 108 184 107 180 L 96 180 Z", fill: "#C9CCE0", ...st },
+      { kind: "rect", x: 100, y: 170, width: 6, height: 4, rx: 1, fill: "#4A4778" },
+      { kind: "circle", cx: 117, cy: 177, r: 4, fill: "none", stroke: "#8A8FB0", strokeWidth: 1.5 },
+      { kind: "circle", cx: 104, cy: 168, r: 2.5, fill: "none", stroke: "#8A8FB0", strokeWidth: 1.5 },
+    ],
+  },
+  dossard: {
+    // Dossard de course épinglé sur le ventre, avec son numéro.
+    shapes: [
+      { kind: "path", d: "M 78 144 L 128 144 L 126 172 L 80 172 Z", fill: "#FFFFFF", ...st },
+      { kind: "rect", x: 80, y: 146, width: 46, height: 6, rx: 1, fill: "#3D8BFD" },
+      { kind: "path", d: "M 92 157 L 96 155 L 96 168 M 104 158 C 104 154 112 154 112 158 C 112 162 104 164 104 168 L 113 168", fill: "none", stroke: "#1F1A3D", strokeWidth: 2.5 },
+      { kind: "circle", cx: 83, cy: 148.5, r: 1.6, fill: "#8A8FB0" },
+      { kind: "circle", cx: 123, cy: 148.5, r: 1.6, fill: "#8A8FB0" },
+      { kind: "path", d: "M 82 166 C 96 168 110 168 124 166", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.4 },
+    ],
+  },
+  raquette: {
+    // Raquette de tennis : un tamis cordé, un manche gainé, une balle jaune.
+    shapes: [
+      { kind: "path", d: "M 184 124 L 196 176", fill: "none", stroke: INK, strokeWidth: 9 },
+      { kind: "path", d: "M 184 124 L 196 176", fill: "none", stroke: "#E5484D", strokeWidth: 5 },
+      { kind: "path", d: "M 190 150 L 195 172", fill: "none", stroke: "#B8323A", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 178, cy: 98, rx: 17, ry: 24, fill: "#FFFFFF", fillOpacity: 0.3, stroke: "#E5484D", strokeWidth: 5 },
+      { kind: "path", d: "M 168 82 L 168 114 M 174 76 L 174 121 M 180 75 L 180 122 M 186 79 L 186 118 M 163 88 L 193 88 M 162 96 L 194 96 M 162 104 L 194 104 M 164 112 L 192 112", fill: "none", stroke: "#C9CCE0", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 178, cy: 98, rx: 17, ry: 24, fill: "none", stroke: "#B8323A", strokeWidth: 1.4 },
+      { kind: "circle", cx: 160, cy: 150, r: 8, fill: "#D4E157", ...st },
+      { kind: "path", d: "M 153 146 C 158 150 158 156 155 158 M 167 142 C 162 146 162 152 166 156", fill: "none", stroke: "#FFFFFF", strokeWidth: 1.6 },
+    ],
+  },
+  ballon_foot: {
+    // Ballon de foot : pentagones noirs et coutures.
+    shapes: [
+      { kind: "circle", cx: 182, cy: 156, r: 20, fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 182 148 L 189.6 153.5 L 186.7 162.5 L 177.3 162.5 L 174.4 153.5 Z", fill: "#2A2150" },
+      { kind: "path", d: "M 182 148 L 182 137 M 189.6 153.5 L 200 150 M 186.7 162.5 L 193 171 M 177.3 162.5 L 171 171 M 174.4 153.5 L 164 150", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.4 },
+      { kind: "path", d: "M 176 137 L 182 136.5 L 188 137 L 186 141 L 178 141 Z M 199 146 L 201.5 152 L 201 160 L 197 157 Z M 165 146 L 162.5 152 L 163 160 L 167 157 Z M 188 174 L 194 171 L 197 167 L 192 166 Z M 176 174 L 170 171 L 167 167 L 172 166 Z", fill: "#2A2150" },
+    ],
+  },
+
+  // Sciences
+  lampe_frontale: {
+    // Lampe frontale : une sangle élastique qui cache les bosses, un boîtier et son verre.
+    shapes: [
+      { kind: "path", d: "M 38 72 C 68 46 138 44 168 68 L 168 80 C 138 56 68 58 38 84 Z", fill: "#3A3170", ...st },
+      { kind: "path", d: "M 40 78 C 70 54 136 52 166 74", fill: "none", stroke: "#4A4778", strokeWidth: 1.4 },
+      { kind: "rect", x: 90, y: 42, width: 26, height: 20, rx: 6, fill: "#FF8A3D", ...st },
+      { kind: "circle", cx: 103, cy: 52, r: 7, fill: "#FFF1B8", stroke: "#C98F0E", strokeWidth: 2 },
+      { kind: "circle", cx: 103, cy: 52, r: 3, fill: "#FFE58A" },
+    ],
+  },
+  lunettes_labo: {
+    fit: EYE_UP,
+    // Lunettes de protection : un masque transparent d'un seul tenant, une sangle.
+    shapes: [
+      { kind: "path", d: "M 46 102 L 58 100 M 148 100 L 160 102", fill: "none", stroke: "#3A3170", strokeWidth: 5 },
+      { kind: "path", d: "M 58 92 C 80 86 126 86 148 92 C 152 102 150 114 144 118 C 128 122 114 118 104 112 C 94 118 80 122 62 118 C 56 114 54 102 58 92 Z", fill: "#C9E6FF", fillOpacity: 0.35, stroke: "#5AA2FF", strokeWidth: 4 },
+      { kind: "path", d: "M 60 96 C 82 90 124 90 146 96", fill: "none", stroke: "#2C6FD0", strokeWidth: 1.4 },
+      ...[[66, 92], [140, 92]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.8, fill: "#2C6FD0" })),
+    ],
+  },
+  blouse: {
+    // Blouse blanche de savant : un col en V, des boutons et une poche avec deux stylos.
+    shapes: [
+      { kind: "path", d: "M 48 146 C 66 150 84 152 103 152 C 122 152 140 150 158 146 C 160 156 158 164 154 168 C 136 176 70 176 52 168 C 48 164 46 156 48 146 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 80 151 L 103 172 L 126 151", fill: "none", stroke: "#C9CCE0", strokeWidth: 2.5 },
+      { kind: "path", d: "M 66 150 L 84 166 M 140 150 L 122 166", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.6 },
+      { kind: "rect", x: 128, y: 160, width: 16, height: 10, rx: 2, fill: "#F3F6FB", stroke: "#C9CCE0", strokeWidth: 1.4 },
+      { kind: "path", d: "M 133 161 L 133 154 M 138 161 L 139 155", fill: "none", stroke: "#3D8BFD", strokeWidth: 2 },
+      { kind: "path", d: "M 138 161 L 139 155", fill: "none", stroke: "#E5484D", strokeWidth: 2 },
+      { kind: "circle", cx: 103, cy: 165, r: 1.8, fill: "#8A8FB0" },
+    ],
+  },
+  fiole: {
+    // Fiole de chimiste : un ballon de verre, un liquide vert qui fait des bulles, un bouchon.
+    shapes: [
+      { kind: "path", d: "M 176 104 L 176 124 C 164 130 158 142 160 154 C 162 168 174 176 184 176 C 194 176 206 168 208 154 C 210 142 204 130 192 124 L 192 104 Z", fill: "#DDF3FF", fillOpacity: 0.45, ...st },
+      { kind: "path", d: "M 161 148 C 172 144 196 152 207 148 C 208 162 198 174 184 174 C 170 174 160 162 161 148 Z", fill: "#3DD486" },
+      { kind: "path", d: "M 164 154 C 176 152 192 158 204 154", fill: "none", stroke: "#1F9E57", strokeWidth: 1.4 },
+      { kind: "circle", cx: 180, cy: 140, r: 2.5, fill: "#8FE3A8" },
+      { kind: "circle", cx: 188, cy: 132, r: 1.8, fill: "#8FE3A8" },
+      { kind: "circle", cx: 184, cy: 122, r: 1.4, fill: "#8FE3A8" },
+      { kind: "rect", x: 173, y: 96, width: 22, height: 10, rx: 3, fill: "#B8865A", ...st },
+    ],
+  },
+  microscope: {
+    // Microscope : un tube, une molette, une platine et un pied lourd.
+    shapes: [
+      { kind: "path", d: "M 186 120 C 202 124 206 144 196 160", fill: "none", stroke: INK, strokeWidth: 9 },
+      { kind: "path", d: "M 186 120 C 202 124 206 144 196 160", fill: "none", stroke: "#8A8FB0", strokeWidth: 5 },
+      { kind: "path", d: "M 170 98 L 184 92 L 196 124 L 182 130 Z", fill: "#3D8BFD", ...st },
+      { kind: "rect", x: 166, y: 90, width: 14, height: 8, rx: 2, fill: "#2A2150", ...st },
+      { kind: "path", d: "M 184 128 L 188 140", fill: "none", stroke: "#2A2150", strokeWidth: 4 },
+      { kind: "rect", x: 172, y: 142, width: 30, height: 5, rx: 2, fill: "#C9CCE0", ...st },
+      { kind: "circle", cx: 198, cy: 132, r: 4, fill: "#C9CCE0", stroke: INK, strokeWidth: 2 },
+      { kind: "path", d: "M 168 176 C 168 168 176 164 190 164 C 204 164 210 168 210 176 Z", fill: "#3D8BFD", ...st },
+    ],
+  },
+
+  // École
+  cartable: {
+    layer: "behind",
+    // Cartable sur le dos : on voit le rabat, la boucle et les bretelles.
+    shapes: [
+      { kind: "rect", x: 150, y: 96, width: 52, height: 60, rx: 10, fill: "#E5484D", ...st },
+      { kind: "path", d: "M 150 108 C 168 102 186 102 202 108 L 202 128 C 186 124 168 124 150 128 Z", fill: "#C93A40", ...st },
+      { kind: "rect", x: 186, y: 122, width: 8, height: 12, rx: 2, fill: "#FFC23D", stroke: INK, strokeWidth: 2 },
+      { kind: "path", d: "M 156 140 L 196 140", fill: "none", stroke: "#B8323A", strokeWidth: 1.6 },
+      { kind: "path", d: "M 168 96 C 168 86 186 86 186 96", fill: "none", stroke: "#B8323A", strokeWidth: 4 },
+    ],
+  },
+  equerre: {
+    // Équerre en plastique : un triangle évidé avec ses graduations.
+    shapes: [
+      { kind: "path", d: "M 164 96 L 164 176 L 210 176 Z M 172 118 L 172 168 L 192 168 Z", fill: "#3DD486", fillOpacity: 0.75, stroke: INK, strokeWidth: 3 },
+      { kind: "path", d: "M 164 104 l 4 0 M 164 112 l 6 0 M 164 120 l 4 0 M 164 128 l 6 0 M 164 136 l 4 0 M 164 144 l 6 0 M 164 152 l 4 0 M 164 160 l 6 0 M 172 176 l 0 -4 M 180 176 l 0 -6 M 188 176 l 0 -4 M 196 176 l 0 -6 M 204 176 l 0 -4", fill: "none", stroke: "#17803F", strokeWidth: 1.4 },
+    ],
+  },
+  compas: {
+    // Compas : deux branches, une pointe et une mine, une molette.
+    shapes: [
+      { kind: "path", d: "M 184 102 L 168 172 M 184 102 L 200 172", fill: "none", stroke: INK, strokeWidth: 7 },
+      { kind: "path", d: "M 184 102 L 168 172 M 184 102 L 200 172", fill: "none", stroke: "#C9CCE0", strokeWidth: 4 },
+      { kind: "path", d: "M 168 172 L 166 180 M 200 172 L 202 180", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
+      { kind: "path", d: "M 178 140 L 191 140", fill: "none", stroke: "#8A8FB0", strokeWidth: 2.5 },
+      { kind: "circle", cx: 184, cy: 102, r: 6, fill: "#3D8BFD", ...st },
+      { kind: "rect", x: 181, y: 86, width: 6, height: 12, rx: 2, fill: "#3D8BFD", ...st },
+    ],
+  },
+  calculatrice: {
+    // Calculatrice : un écran avec un nombre, des touches en rangées.
+    shapes: [
+      { kind: "rect", x: 160, y: 110, width: 44, height: 64, rx: 8, fill: "#3A3170", ...st },
+      { kind: "rect", x: 166, y: 116, width: 32, height: 14, rx: 3, fill: "#B9E8C8" },
+      { kind: "path", d: "M 184 120 L 186 119 L 186 127 M 190 120 C 190 118 195 118 195 120 C 195 123 190 125 190 127 L 195 127", fill: "none", stroke: "#1F6E2A", strokeWidth: 1.4 },
+      ...[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => ({ kind: "rect" as const, x: 166 + c * 11, y: 136 + r * 11, width: 8, height: 8, rx: 2, fill: "#C9CCE0" }))),
+      { kind: "rect", x: 166, y: 160, width: 19, height: 8, rx: 2, fill: "#C9CCE0" },
+      { kind: "rect", x: 188, y: 158, width: 8, height: 10, rx: 2, fill: "#FF8A3D" },
+    ],
+  },
+  plume: {
+    // Plume d'oie dans un encrier.
+    shapes: [
+      { kind: "path", d: "M 176 150 C 172 126 180 98 200 80 C 204 96 198 122 184 146 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 180 148 C 184 124 192 100 200 84 M 186 128 L 196 120 M 188 116 L 198 106 M 182 136 L 178 130 M 186 118 L 182 112", fill: "none", stroke: "#C9CCE0", strokeWidth: 1.4 },
+      { kind: "path", d: "M 164 156 L 164 174 C 164 178 168 180 172 180 L 198 180 C 202 180 206 178 206 174 L 206 156 C 196 152 174 152 164 156 Z", fill: "#3A3170", ...st },
+      { kind: "rect", x: 174, y: 148, width: 22, height: 8, rx: 3, fill: "#2A2150", ...st },
+      { kind: "path", d: "M 168 164 L 202 164", fill: "none", stroke: "#4A4778", strokeWidth: 1.4 },
+    ],
+  },
+
+  // Musique
+  collier_notes: {
+    // Un cordon avec des notes de musique en pendentif.
+    shapes: [
+      { kind: "path", d: "M 50 148 C 80 170 126 170 156 148", fill: "none", stroke: "#8A8FB0", strokeWidth: 2.5 },
+      { kind: "path", d: "M 86 162 L 86 176 M 120 162 L 120 176", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
+      { kind: "ellipse", cx: 82, cy: 177, rx: 5, ry: 4, fill: "#6D3FD9", ...st },
+      { kind: "ellipse", cx: 116, cy: 177, rx: 5, ry: 4, fill: "#6D3FD9", ...st },
+      { kind: "path", d: "M 86 162 C 92 162 96 166 96 170", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
+      { kind: "path", d: "M 104 166 L 104 180 M 104 166 L 120 162", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
+      { kind: "ellipse", cx: 100, cy: 181, rx: 5, ry: 4, fill: "#FF5C8A", ...st },
+    ],
+  },
+  tambour: {
+    // Tambour porté devant : une peau tendue, des cordes en zigzag, deux baguettes.
+    shapes: [
+      { kind: "path", d: "M 70 152 L 70 176 C 70 186 136 186 136 176 L 136 152 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 70 158 L 80 176 L 92 158 L 103 178 L 114 158 L 126 176 L 136 158", fill: "none", stroke: "#FFC23D", strokeWidth: 2 },
+      { kind: "path", d: "M 70 174 C 70 182 136 182 136 174", fill: "none", stroke: "#B8323A", strokeWidth: 3 },
+      { kind: "ellipse", cx: 103, cy: 152, rx: 33, ry: 8, fill: "#FFF4D6", ...st },
+      { kind: "ellipse", cx: 103, cy: 152, rx: 28, ry: 6, fill: "none", stroke: "#E3D7B8", strokeWidth: 1.4 },
+      { kind: "path", d: "M 150 120 L 116 148 M 160 132 L 122 152", fill: "none", stroke: "#B8865A", strokeWidth: 4 },
+      { kind: "circle", cx: 151, cy: 119, r: 3.5, fill: "#FFFFFF", ...st },
+      { kind: "circle", cx: 161, cy: 131, r: 3.5, fill: "#FFFFFF", ...st },
+    ],
+  },
+  flute: {
+    // Flûte à bec : un tube en bois avec ses trous et son bec.
+    shapes: [
+      { kind: "path", d: "M 170 96 L 182 92 L 202 176 L 192 178 Z", fill: "#E8B26A", ...st },
+      { kind: "path", d: "M 168 88 L 182 84 L 184 94 L 170 98 Z", fill: "#D49A4E", ...st },
+      { kind: "rect", x: 173, y: 99, width: 6, height: 3, rx: 1, fill: "#6B4423" },
+      ...[118, 130, 142, 154, 164].map((y) => ({ kind: "circle" as const, cx: 180 + (y - 100) * 0.24, cy: y, r: 2.2, fill: "#6B4423" })),
+      { kind: "path", d: "M 190 168 L 202 165", fill: "none", stroke: "#B8865A", strokeWidth: 2 },
+    ],
+  },
+  micro: {
+    // Micro de chanteur : une grille ronde, une bague et un manche.
+    shapes: [
+      { kind: "path", d: "M 184 116 L 190 176", fill: "none", stroke: INK, strokeWidth: 11 },
+      { kind: "path", d: "M 184 116 L 190 176", fill: "none", stroke: "#3A3170", strokeWidth: 7 },
+      { kind: "rect", x: 176, y: 112, width: 16, height: 8, rx: 2, fill: "#FF5C8A", ...st },
+      { kind: "circle", cx: 184, cy: 100, r: 15, fill: "#C9CCE0", ...st },
+      { kind: "path", d: "M 172 94 L 196 94 M 170 100 L 198 100 M 172 106 L 196 106 M 178 87 L 178 113 M 184 86 L 184 114 M 190 87 L 190 113", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.2 },
+    ],
+  },
+  guitare: {
+    // Guitare : une caisse en bois en huit, une rosace, des cordes et un manche.
+    fit: "translate(-4 0)",
+    shapes: [
+      { kind: "path", d: "M 194 66 L 200 70 L 186 124 L 180 122 Z", fill: "#6B4423", ...st },
+      { kind: "rect", x: 192, y: 54, width: 12, height: 16, rx: 3, fill: "#6B4423", ...st },
+      { kind: "path", d: "M 178 120 C 192 120 198 130 192 140 C 202 148 202 168 186 176 C 170 184 156 174 156 160 C 156 150 162 142 170 140 C 166 130 170 120 178 120 Z", fill: "#E8963D", ...st },
+      { kind: "circle", cx: 178, cy: 150, r: 6, fill: "#5A3A22" },
+      { kind: "circle", cx: 178, cy: 150, r: 8.5, fill: "none", stroke: "#B8652A", strokeWidth: 1.6 },
+      { kind: "path", d: "M 168 166 L 178 168 L 176 172 L 166 170 Z", fill: "#5A3A22" },
+      { kind: "path", d: "M 196 60 L 172 168 M 199 61 L 175 169", fill: "none", stroke: "#E8EAF5", strokeWidth: 0.9 },
+    ],
+  },
+
+  // Animaux
+  oreilles_chat: {
+    // Oreilles de chat en peluche sur un serre-tête : l'intérieur rose et des poils.
+    shapes: [
+      { kind: "path", d: "M 56 60 L 58 18 L 94 44 Z", fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 150 60 L 148 18 L 112 44 Z", fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 62 52 L 63 30 L 84 46 Z", fill: "#FFB3C9" },
+      { kind: "path", d: "M 144 52 L 143 30 L 122 46 Z", fill: "#FFB3C9" },
+      { kind: "path", d: "M 64 40 l 6 4 M 66 34 l 5 5 M 142 40 l -6 4 M 140 34 l -5 5", fill: "none", stroke: "#FFFFFF", strokeWidth: 1.4 },
+      { kind: "path", d: CAP_BAND, fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 40 72 C 70 50 136 48 166 70", fill: "none", stroke: "#E07A30", strokeWidth: 1.6 },
+    ],
+  },
+  oreilles_ours: {
+    // Oreilles d'ourson rondes sur un bonnet doux.
+    shapes: [
+      { kind: "circle", cx: 56, cy: 40, r: 18, fill: "#A0652E", ...st },
+      { kind: "circle", cx: 150, cy: 40, r: 18, fill: "#A0652E", ...st },
+      { kind: "circle", cx: 56, cy: 42, r: 9, fill: "#E8B98A" },
+      { kind: "circle", cx: 150, cy: 42, r: 9, fill: "#E8B98A" },
+      { kind: "path", d: "M 40 72 C 40 36 70 18 104 18 C 138 18 168 36 166 70 C 136 50 70 50 40 72 Z", fill: "#A0652E", ...st },
+      { kind: "path", d: CAP_BAND, fill: "#8B5428", ...st },
+      { kind: "path", d: "M 44 74 C 72 54 134 52 162 72 M 70 32 C 84 24 100 22 114 24", fill: "none", stroke: "#7A4A1E", strokeWidth: 1.6 },
+    ],
+  },
+  moustaches_chat: {
+    layer: "face",
+    // Truffe rose et longues moustaches de chat.
+    shapes: [
+      { kind: "path", d: "M 96 118 L 108 118 C 108 122 104 125 102 125 C 100 125 96 122 96 118 Z", fill: "#FF8FB1", ...st },
+      { kind: "path", d: "M 90 124 L 56 118 M 90 128 L 54 130 M 90 132 L 58 142 M 114 124 L 148 118 M 114 128 L 150 130 M 114 132 L 146 142", fill: "none", stroke: "#2A2150", strokeWidth: 2 },
+    ],
+  },
+  museau_chien: {
+    // Museau de chiot : une truffe brune et une petite langue.
+    shapes: [
+      { kind: "ellipse", cx: 102, cy: 128, rx: 18, ry: 12, fill: "#F5E2C8", ...st },
+      { kind: "path", d: "M 102 124 L 102 132 M 102 132 C 98 136 94 136 92 133 M 102 132 C 106 136 110 136 112 133", fill: "none", stroke: "#5A3A22", strokeWidth: 2 },
+      { kind: "ellipse", cx: 102, cy: 120, rx: 8, ry: 5.5, fill: "#3E2716", ...st },
+      { kind: "path", d: "M 98 135 C 98 142 106 142 106 135 Z", fill: "#FF5C8A", stroke: "#D63D6C", strokeWidth: 1.4 },
+      ...[[90, 126], [88, 131], [114, 126], [116, 131]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1, fill: "#B8865A" })),
+    ],
+  },
+  queue_renard: {
+    layer: "behind",
+    // Queue de renard touffue qui dépasse sur le côté, le bout blanc.
+    shapes: [
+      { kind: "path", d: "M 170 150 C 190 156 206 142 208 120 C 210 104 202 90 192 86 C 196 100 192 114 182 122 C 176 128 170 136 166 142 Z", fill: "#FF8A3D", ...st },
+      { kind: "path", d: "M 192 86 C 196 100 192 108 188 112 C 198 112 206 104 208 96 C 204 90 198 86 192 86 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 176 144 C 190 140 200 128 202 116 M 184 136 C 192 126 196 118 196 110", fill: "none", stroke: "#D9622B", strokeWidth: 1.6 },
+    ],
+  },
+
+  // Espace
+  collier_etoile: {
+    // Une chaîne fine et une étoile filante en pendentif.
+    shapes: [
+      { kind: "path", d: "M 52 150 C 80 170 126 170 154 150", fill: "none", stroke: "#C98F0E", strokeWidth: 2 },
+      { kind: "path", d: "M 90 172 C 80 170 72 168 64 172 M 92 176 C 82 176 74 178 68 182", fill: "none", stroke: "#FFC23D", strokeWidth: 2.5 },
+      { kind: "path", d: "M 103 162 L 106.5 169.5 L 114.5 170.4 L 108.5 175.8 L 110.2 183.8 L 103 179.7 L 95.8 183.8 L 97.5 175.8 L 91.5 170.4 L 99.5 169.5 Z", fill: "#FFC23D", ...st },
+    ],
+  },
+  jetpack: {
+    layer: "behind",
+    // Réacteur dorsal : deux réservoirs argentés et des flammes.
+    shapes: [
+      { kind: "path", d: "M 10 140 C 4 154 10 168 18 176 C 18 166 22 158 26 152 Z M 196 140 C 202 154 196 168 188 176 C 188 166 184 158 180 152 Z", fill: "#FF8A3D", ...st },
+      { kind: "path", d: "M 14 146 C 12 156 14 164 18 170 M 192 146 C 194 156 192 164 188 170", fill: "none", stroke: "#FFC23D", strokeWidth: 3 },
+      { kind: "rect", x: 6, y: 82, width: 26, height: 60, rx: 12, fill: "#C9CCE0", ...st },
+      { kind: "rect", x: 174, y: 82, width: 26, height: 60, rx: 12, fill: "#C9CCE0", ...st },
+      { kind: "path", d: "M 6 100 L 32 100 M 174 100 L 200 100", fill: "none", stroke: "#E5484D", strokeWidth: 4 },
+      { kind: "path", d: "M 12 140 L 26 140 L 24 148 L 14 148 Z M 180 140 L 194 140 L 192 148 L 182 148 Z", fill: "#4A4778", ...st },
+    ],
+  },
+  planete: {
+    // Une planète à anneaux, avec ses bandes de nuages.
+    shapes: [
+      { kind: "path", d: "M 154 140 C 150 132 172 124 192 118", fill: "none", stroke: "#E0A21E", strokeWidth: 5 },
+      { kind: "circle", cx: 182, cy: 136, r: 19, fill: "#FF8A6B", ...st },
+      { kind: "path", d: "M 166 128 C 174 132 190 132 198 128 M 164 140 C 174 144 192 144 200 140", fill: "none", stroke: "#D9622B", strokeWidth: 2 },
+      { kind: "path", d: "M 192 118 C 212 112 216 120 200 130 C 186 140 164 148 154 146 C 146 144 148 140 154 140", fill: "none", stroke: "#E0A21E", strokeWidth: 5 },
+      { kind: "path", d: "M 192 118 C 212 112 216 120 200 130 C 186 140 164 148 154 146", fill: "none", stroke: "#FFD866", strokeWidth: 1.6 },
+    ],
+  },
+  fusee: {
+    // Fusée : un corps blanc, un hublot, des ailerons rouges et une flamme.
+    shapes: [
+      { kind: "path", d: "M 178 168 C 176 176 180 182 184 186 C 188 182 192 176 190 168 Z", fill: "#FF8A3D", ...st },
+      { kind: "path", d: "M 170 150 L 160 166 L 172 164 Z M 198 150 L 208 166 L 196 164 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 184 84 C 196 96 200 114 198 140 L 196 166 L 172 166 L 170 140 C 168 114 172 96 184 84 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 184 84 C 190 90 194 96 196 104 L 172 104 C 174 96 178 90 184 84 Z", fill: "#E5484D", ...st },
+      { kind: "circle", cx: 184, cy: 124, r: 8, fill: "#8EC5FF", stroke: "#8A8FB0", strokeWidth: 3 },
+      { kind: "path", d: "M 184 160 L 184 166", fill: "none", stroke: "#E5484D", strokeWidth: 3 },
+      { kind: "path", d: "M 191 110 C 193 124 193 142 192 160", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.6 },
+    ],
+  },
+
+  // Histoire et géo
+  casque_romain: {
+    // Casque de légionnaire : une calotte de métal, des rivets, un panache rouge.
+    shapes: [
+      { kind: "path", d: "M 66 34 C 72 0 134 0 140 34 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 76 22 l -2 -8 M 88 14 l -1 -8 M 100 11 l 0 -8 M 112 11 l 0 -8 M 124 14 l 1 -8 M 134 22 l 2 -8", fill: "none", stroke: "#B8323A", strokeWidth: 1.6 },
+      { kind: "path", d: "M 40 82 C 36 46 64 22 103 22 C 142 22 170 46 166 80 C 136 58 70 60 40 82 Z", fill: "#C9CCE0", ...st },
+      { kind: "path", d: CAP_BAND, fill: "#E0A21E", ...st },
+      ...[[52, 72], [72, 64], [92, 60], [114, 60], [134, 63], [154, 70]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy: cy + 2, r: 2.2, fill: "#B07A00" })),
+      { kind: "path", d: "M 103 22 L 103 58", fill: "none", stroke: "#A7ACC9", strokeWidth: 4 },
+    ],
+  },
+  bicorne: {
+    // Bicorne d'empereur : un chapeau en feutre posé de travers, une cocarde.
+    shapes: [
+      { kind: "path", d: "M 22 76 C 30 40 60 14 103 10 C 146 14 176 40 184 76 C 150 58 56 58 22 76 Z", fill: "#2A2440", ...st },
+      { kind: "path", d: "M 30 70 C 64 54 142 54 176 70", fill: "none", stroke: "#C98F0E", strokeWidth: 3 },
+      { kind: "path", d: "M 60 34 C 78 22 92 18 103 18", fill: "none", stroke: "#3A3358", strokeWidth: 1.6 },
+      { kind: "circle", cx: 134, cy: 44, r: 10, fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 134, cy: 44, r: 6.5, fill: "#FFFFFF" },
+      { kind: "circle", cx: 134, cy: 44, r: 3.2, fill: "#E5484D" },
+    ],
+  },
+  parchemin: {
+    // Un parchemin roulé à moitié, avec des lignes écrites et un sceau rouge.
+    shapes: [
+      { kind: "path", d: "M 164 108 L 202 108 L 202 168 L 164 168 Z", fill: "#FFF1D0", ...st },
+      { kind: "path", d: "M 170 118 L 196 118 M 170 126 L 194 126 M 170 134 L 196 134 M 170 142 L 188 142", fill: "none", stroke: "#B8865A", strokeWidth: 1.6 },
+      { kind: "rect", x: 160, y: 100, width: 46, height: 10, rx: 5, fill: "#F2D9A6", ...st },
+      { kind: "rect", x: 160, y: 166, width: 46, height: 10, rx: 5, fill: "#F2D9A6", ...st },
+      { kind: "circle", cx: 192, cy: 156, r: 6, fill: "#E5484D", ...st },
+      { kind: "path", d: "M 189 156 L 195 156 M 192 153 L 192 159", fill: "none", stroke: "#B8323A", strokeWidth: 1.4 },
+    ],
+  },
+  longue_vue: {
+    // Longue-vue de marin en laiton, en trois tubes.
+    shapes: [
+      { kind: "path", d: "M 160 172 L 172 160", fill: "none", stroke: INK, strokeWidth: 7 },
+      { kind: "path", d: "M 168 164 L 182 150 L 192 160 L 178 174 Z", fill: "#6B4423", ...st },
+      { kind: "path", d: "M 180 152 L 194 138 L 202 146 L 188 160 Z", fill: "#E0A21E", ...st },
+      { kind: "path", d: "M 192 140 L 204 128 L 210 134 L 198 146 Z", fill: "#FFC23D", ...st },
+      { kind: "path", d: "M 182 152 L 190 160 M 194 140 L 200 146", fill: "none", stroke: "#B07A00", strokeWidth: 2 },
+    ],
+  },
+  globe: {
+    // Un globe terrestre : des continents verts sur l'océan, un méridien et un pied.
+    shapes: [
+      { kind: "path", d: "M 168 172 L 196 172 L 190 164 L 174 164 Z", fill: "#6B4423", ...st },
+      { kind: "path", d: "M 182 164 L 182 156", fill: "none", stroke: "#6B4423", strokeWidth: 4 },
+      { kind: "circle", cx: 182, cy: 130, r: 22, fill: "#5AA2FF", ...st },
+      { kind: "path", d: "M 168 118 C 174 112 182 114 184 120 C 186 126 178 130 176 136 C 172 140 166 134 166 128 Z M 188 128 C 194 124 200 130 198 138 C 196 146 188 148 186 142 C 184 136 186 132 188 128 Z M 178 146 C 182 146 184 150 180 152 Z", fill: "#3DD486" },
+      { kind: "path", d: "M 160 130 C 168 136 196 136 204 130", fill: "none", stroke: "#2C6FD0", strokeWidth: 1.2 },
+      { kind: "path", d: "M 160 128 A 22 26 0 0 1 204 128", fill: "none", stroke: "#C98F0E", strokeWidth: 3 },
+    ],
+  },
+
+  // Métiers
+  casque_pompier: {
+    // Casque de pompier : rouge, une crête, un écusson doré et une visière.
+    shapes: [
+      { kind: "path", d: "M 30 80 C 30 40 64 16 103 16 C 142 16 176 40 176 80 C 140 62 66 62 30 80 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 103 16 C 94 30 92 46 96 58 L 110 58 C 114 46 112 30 103 16 Z", fill: "#C93A40", ...st },
+      { kind: "path", d: "M 96 40 L 110 40 L 110 52 C 110 58 103 60 103 60 C 103 60 96 58 96 52 Z", fill: "#FFC23D", stroke: INK, strokeWidth: 2 },
+      { kind: "path", d: "M 24 78 C 64 58 142 58 182 78 L 184 86 C 142 66 64 66 22 86 Z", fill: "#C93A40", ...st },
+      { kind: "path", d: "M 50 46 C 60 34 72 28 86 24", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
+    ],
+  },
+  casque_chantier: {
+    // Casque de chantier jaune : des nervures, une visière et un bord.
+    shapes: [
+      { kind: "path", d: "M 38 74 C 36 38 66 18 103 18 C 140 18 170 38 168 74 C 136 58 70 58 38 74 Z", fill: "#FFC23D", ...st },
+      { kind: "path", d: "M 86 22 C 82 36 82 52 84 62 M 120 22 C 124 36 124 52 122 62", fill: "none", stroke: "#E0A21E", strokeWidth: 4 },
+      { kind: "path", d: "M 30 72 C 66 56 140 56 176 72 L 180 80 C 140 64 66 64 26 80 Z", fill: "#E0A21E", ...st },
+      { kind: "path", d: "M 94 40 L 112 40 L 112 50 L 94 50 Z", fill: "#FFFFFF", stroke: "#E0A21E", strokeWidth: 1.4 },
+    ],
+  },
+  stethoscope: {
+    // Stéthoscope de docteur autour du cou.
+    shapes: [
+      { kind: "path", d: "M 58 148 C 62 166 82 172 92 168 M 148 148 C 146 166 128 174 116 176 C 104 178 100 172 100 166", fill: "none", stroke: INK, strokeWidth: 6 },
+      { kind: "path", d: "M 58 148 C 62 166 82 172 92 168 M 148 148 C 146 166 128 174 116 176 C 104 178 100 172 100 166", fill: "none", stroke: "#3A3170", strokeWidth: 3 },
+      { kind: "circle", cx: 100, cy: 164, r: 7, fill: "#C9CCE0", ...st },
+      { kind: "circle", cx: 100, cy: 164, r: 3.5, fill: "#8A8FB0" },
+      { kind: "circle", cx: 58, cy: 147, r: 3, fill: "#8A8FB0", stroke: INK, strokeWidth: 1.5 },
+      { kind: "circle", cx: 148, cy: 147, r: 3, fill: "#8A8FB0", stroke: INK, strokeWidth: 1.5 },
+    ],
+  },
+  cle: {
+    // Clé à molette en acier.
+    shapes: [
+      { kind: "path", d: "M 176 176 L 186 120", fill: "none", stroke: INK, strokeWidth: 11 },
+      { kind: "path", d: "M 176 176 L 186 120", fill: "none", stroke: "#A7ACC9", strokeWidth: 7 },
+      { kind: "path", d: "M 178 158 L 183 130", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.6 },
+      { kind: "path", d: "M 176 122 C 172 108 178 96 190 94 L 188 106 L 196 110 L 204 102 C 208 114 200 126 188 126 Z", fill: "#A7ACC9", ...st },
+      { kind: "circle", cx: 184, cy: 116, r: 2.5, fill: "#6E7396" },
+    ],
+  },
+  palette: {
+    // Palette de peintre avec des taches de couleur et un pinceau.
+    shapes: [
+      { kind: "path", d: "M 186 106 C 206 108 214 126 208 144 C 202 162 182 170 166 164 C 152 158 152 146 162 142 C 170 140 172 134 166 130 C 158 124 164 106 186 106 Z", fill: "#E8B26A", ...st },
+      { kind: "ellipse", cx: 168, cy: 152, rx: 5, ry: 4, fill: "#F3F6FB", stroke: "#C98F4E", strokeWidth: 1.4 },
+      { kind: "circle", cx: 182, cy: 118, r: 5, fill: "#E5484D" },
+      { kind: "circle", cx: 196, cy: 122, r: 5, fill: "#FFC23D" },
+      { kind: "circle", cx: 200, cy: 138, r: 5, fill: "#3D8BFD" },
+      { kind: "circle", cx: 190, cy: 152, r: 5, fill: "#3DD486" },
+      { kind: "path", d: "M 160 176 L 192 128", fill: "none", stroke: "#B8865A", strokeWidth: 4 },
+      { kind: "path", d: "M 190 131 L 196 122 L 199 124 L 194 133 Z", fill: "#3D8BFD", stroke: INK, strokeWidth: 1.5 },
     ],
   },
 };

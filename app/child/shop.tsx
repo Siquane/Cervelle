@@ -16,7 +16,10 @@ import { shortDate, untilLabel } from "../../src/lib/format";
 import { useLid } from "../../src/lib/lid";
 import { color, font, radius, size, space, themed } from "../../src/theme/tokens";
 
-const RAYONS: { slot: ShopSlot; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+type Rayon = ShopSlot | "series";
+
+const RAYONS: { slot: Rayon; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { slot: "series", label: "Séries", icon: "albums" },
   { slot: "tete", label: "Tête", icon: "happy" },
   { slot: "visage", label: "Visage", icon: "glasses" },
   { slot: "cou", label: "Cou", icon: "ribbon" },
@@ -156,7 +159,7 @@ export default function Shop() {
   const { lid } = useLid();
   const shop = useShop(lid);
   const refresh = useRefreshLearner(lid);
-  const [slot, setSlot] = useState<ShopSlot>("tete");
+  const [slot, setSlot] = useState<Rayon>("tete");
   const [trying, setTrying] = useState<string | null>(null);
   const [shelfW, setShelfW] = useState(0);
   const cols = shelfW >= 420 ? 4 : 3;
@@ -191,12 +194,17 @@ export default function Shop() {
   const wearing = wearWith(equipped, items, tried);
   const level = data?.level ?? 1;
   const shelf = items.filter((i) => i.slot === slot).sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.price - b.price);
+  // Les séries à collectionner : chaque série avec ses objets, et combien tu en as.
+  const series = (data?.series ?? []).map((s) => {
+    const list = items.filter((i) => i.series === s.id).sort((a, b) => a.price - b.price);
+    return { ...s, items: list, got: list.filter((i) => i.owned && !i.gift).length };
+  });
   // En ce moment : un objet de saison en vente, pas encore à soi.
   const seasonal = items.find((i) => i.kind === "saison" && i.onSale && !i.owned) ?? null;
   // Le cadeau du jour : à mettre gratuitement pendant 24 heures.
   const gift = items.find((i) => i.gift) ?? null;
   const tryItem = (item: ShopItem) => {
-    setSlot(item.slot);
+    if (slot !== "series") setSlot(item.slot);
     setTrying(item.id);
   };
 
@@ -325,11 +333,43 @@ export default function Shop() {
               <T v="small">Touche pour essayer</T>
             </View>
             {/* Colonnes de même largeur qui remplissent toute la ligne : 4 sur un grand écran, 3 sinon. */}
-            <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
-              {shelf.map((item) => (
-                <Tile key={item.id} item={item} level={level} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
-              ))}
-            </View>
+            {slot === "series" ? (
+              <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ gap: space.md }}>
+                <T v="small">Rassemble tous les objets d'une série : à toi de compléter ta collection !</T>
+                {series.map((s) => {
+                  const done = s.items.length > 0 && s.got === s.items.length;
+                  return (
+                    <View key={s.id} style={{ gap: space.sm }}>
+                      <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+                        <T v="bodyBold" style={{ flex: 1 }}>
+                          {s.name}
+                        </T>
+                        <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3, backgroundColor: done ? color.greenSoft : color.bg }}>
+                          {done ? <Ionicons name="checkmark-circle" size={14} color={color.green} /> : null}
+                          <T v="small" style={{ fontFamily: font.textBold, color: done ? color.green : color.ink }}>
+                            {done ? "Série complète" : `${s.got} sur ${s.items.length}`}
+                          </T>
+                        </View>
+                      </View>
+                      <View style={{ height: 6, borderRadius: 3, backgroundColor: color.bg, overflow: "hidden" }}>
+                        <View style={{ width: `${s.items.length ? Math.round((s.got / s.items.length) * 100) : 0}%`, height: 6, borderRadius: 3, backgroundColor: done ? color.green : color.brand }} />
+                      </View>
+                      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
+                        {s.items.map((item) => (
+                          <Tile key={item.id} item={item} level={level} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
+                        ))}
+                      </View>
+                    </View>
+                  );
+                })}
+              </View>
+            ) : (
+              <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
+                {shelf.map((item) => (
+                  <Tile key={item.id} item={item} level={level} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
+                ))}
+              </View>
+            )}
           </View>
           <T v="small" style={{ textAlign: "center" }}>
             Un objet par endroit. Les plus beaux objets s'ouvrent quand Cervelle grandit : révise pour monter de niveau. Les objets de saison reviennent chaque année ; ceux des badges se gagnent dans « Tes badges ».

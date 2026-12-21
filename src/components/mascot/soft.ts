@@ -13,7 +13,7 @@ export type El = { tag: string; attrs: Record<string, string | number>; children
 export type Mood = "happy" | "wow" | "sad" | "sleep";
 
 const ITEMS: Record<string, Item> = {
-  ...Object.fromEntries(Object.entries(ACCESSORIES).map(([k, v]) => [k, { layer: v.behindFace ? ("face" as const) : undefined, shapes: v.shapes }])),
+  ...Object.fromEntries(Object.entries(ACCESSORIES).map(([k, v]) => [k, { layer: v.behindFace ? ("face" as const) : undefined, fit: v.fit, shapes: v.shapes }])),
   ...WARDROBE,
 };
 

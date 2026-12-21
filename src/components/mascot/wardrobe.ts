@@ -675,6 +675,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 150 60 C 164 58 176 62 182 70 C 172 72 160 70 152 66 Z", fill: "#1F66D1", ...st },
       { kind: "path", d: "M 42 74 C 40 90 42 100 48 110", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
       { kind: "path", d: "M 42 70 C 74 52 136 50 170 68", fill: "none", stroke: "#1F66D1", strokeWidth: 1.6 },
+      { kind: "path", d: "M 72 54 C 76 42 86 33 98 30 M 112 30 C 124 32 136 40 140 50", fill: "none", stroke: "#16205A", strokeWidth: 1.4 },
+      { kind: "path", d: "M 46 70 C 76 54 134 52 164 68", fill: "none", stroke: "#1F66D1", strokeWidth: 2.5 },
+      { kind: "rect", x: 39, y: 104, width: 10, height: 7, rx: 2, fill: "#2A2150", stroke: INK, strokeWidth: 1.5 },
+      { kind: "path", d: "M 58 40 l 6 2 M 146 42 l -6 2", fill: "none", stroke: "#1F66D1", strokeWidth: 2 },
     ],
   },
   lunettes_piscine: {
@@ -687,6 +691,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "ellipse", cx: 82, cy: 104, rx: 18, ry: 14, fill: "none", stroke: "#0B8A7E", strokeWidth: 1.4 },
       { kind: "ellipse", cx: 122, cy: 104, rx: 18, ry: 14, fill: "none", stroke: "#0B8A7E", strokeWidth: 1.4 },
       { kind: "path", d: "M 100 102 C 101 99 103 99 104 102", fill: "none", stroke: "#10B5A5", strokeWidth: 4 },
+      { kind: "path", d: "M 45 98 C 51 96 56 96 61 98 M 143 98 C 149 96 154 96 159 98", fill: "none", stroke: "#0B8A7E", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 82, cy: 104, rx: 14, ry: 10, fill: "none", stroke: "#5AA2FF", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 122, cy: 104, rx: 14, ry: 10, fill: "none", stroke: "#5AA2FF", strokeWidth: 1.2 },
+      { kind: "rect", x: 99, y: 97.5, width: 6, height: 4, rx: 1.5, fill: "#0B8A7E" },
     ],
   },
   sifflet: {
@@ -697,6 +705,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 100, y: 170, width: 6, height: 4, rx: 1, fill: "#4A4778" },
       { kind: "circle", cx: 117, cy: 177, r: 4, fill: "none", stroke: "#8A8FB0", strokeWidth: 1.5 },
       { kind: "circle", cx: 104, cy: 168, r: 2.5, fill: "none", stroke: "#8A8FB0", strokeWidth: 1.5 },
+      { kind: "path", d: "M 74 156 l 2 -3 M 80 161 l 2 -3 M 87 165 l 2 -3 M 93 168 l 2 -3 M 132 155 l -2 -3 M 126 160 l -2 -3 M 120 164 l -2 -3 M 114 167 l -2 -3", fill: "none", stroke: "#B8323A", strokeWidth: 1.2 },
+      { kind: "path", d: "M 98 172 L 98 179 M 109 170 L 118 170", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.2 },
     ],
   },
   dossard: {
@@ -708,6 +718,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 83, cy: 148.5, r: 1.6, fill: "#8A8FB0" },
       { kind: "circle", cx: 123, cy: 148.5, r: 1.6, fill: "#8A8FB0" },
       { kind: "path", d: "M 82 166 C 96 168 110 168 124 166", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.4 },
+      { kind: "path", d: "M 81 160 C 88 158 94 162 100 160 M 106 166 C 112 164 118 166 124 164", fill: "none", stroke: "#E1E5EE", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 83, cy: 168, rx: 2.6, ry: 1.4, fill: "none", stroke: "#8A8FB0", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 123, cy: 168, rx: 2.6, ry: 1.4, fill: "none", stroke: "#8A8FB0", strokeWidth: 1.2 },
+      { kind: "path", d: "M 117 157 L 121 157 L 121 161 L 117 161 Z", fill: "#FFC23D" },
     ],
   },
   raquette: {
@@ -721,6 +735,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "ellipse", cx: 178, cy: 98, rx: 17, ry: 24, fill: "none", stroke: "#B8323A", strokeWidth: 1.4 },
       { kind: "circle", cx: 160, cy: 150, r: 8, fill: "#D4E157", ...st },
       { kind: "path", d: "M 153 146 C 158 150 158 156 155 158 M 167 142 C 162 146 162 152 166 156", fill: "none", stroke: "#FFFFFF", strokeWidth: 1.6 },
+      { kind: "path", d: "M 176 121 L 184 132 L 188 120", fill: "none", stroke: "#E5484D", strokeWidth: 3 },
+      { kind: "path", d: "M 189 146 l 4 -2 M 191 153 l 4 -2 M 192.5 160 l 4 -2 M 194 167 l 4 -2", fill: "none", stroke: "#B8323A", strokeWidth: 1.4 },
+      { kind: "rect", x: 175, y: 112, width: 6, height: 4, rx: 1.5, fill: "#FFC23D" },
     ],
   },
   ballon_foot: {
@@ -730,6 +747,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 182 148 L 189.6 153.5 L 186.7 162.5 L 177.3 162.5 L 174.4 153.5 Z", fill: "#2A2150" },
       { kind: "path", d: "M 182 148 L 182 137 M 189.6 153.5 L 200 150 M 186.7 162.5 L 193 171 M 177.3 162.5 L 171 171 M 174.4 153.5 L 164 150", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.4 },
       { kind: "path", d: "M 176 137 L 182 136.5 L 188 137 L 186 141 L 178 141 Z M 199 146 L 201.5 152 L 201 160 L 197 157 Z M 165 146 L 162.5 152 L 163 160 L 167 157 Z M 188 174 L 194 171 L 197 167 L 192 166 Z M 176 174 L 170 171 L 167 167 L 172 166 Z", fill: "#2A2150" },
+      { kind: "path", d: "M 182 137 C 176 140 170 144 165 150 M 200 150 C 199 158 196 164 193 171 M 171 171 C 176 175 188 175 193 171 M 164 150 C 164 158 166 165 171 171 M 182 137 C 188 140 195 144 200 150", fill: "none", stroke: "#C9CCE0", strokeWidth: 1.2 },
+      { kind: "path", d: "M 168 168 C 176 176 192 176 198 166", fill: "none", stroke: "#C9CCE0", strokeWidth: 2 },
     ],
   },
 
@@ -742,6 +761,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 90, y: 42, width: 26, height: 20, rx: 6, fill: "#FF8A3D", ...st },
       { kind: "circle", cx: 103, cy: 52, r: 7, fill: "#FFF1B8", stroke: "#C98F0E", strokeWidth: 2 },
       { kind: "circle", cx: 103, cy: 52, r: 3, fill: "#FFE58A" },
+      { kind: "path", d: "M 52 66 l 2 8 M 64 60 l 2 8 M 140 58 l -2 8 M 152 64 l -2 8", fill: "none", stroke: "#2A2150", strokeWidth: 1.4 },
+      { kind: "rect", x: 110, y: 44, width: 4, height: 3, rx: 1, fill: "#E5484D" },
+      { kind: "circle", cx: 103, cy: 52, r: 5, fill: "none", stroke: "#E0A21E", strokeWidth: 1 },
+      { kind: "path", d: "M 92 58 L 114 58", fill: "none", stroke: "#D9622B", strokeWidth: 1.4 },
     ],
   },
   lunettes_labo: {
@@ -752,6 +775,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 58 92 C 80 86 126 86 148 92 C 152 102 150 114 144 118 C 128 122 114 118 104 112 C 94 118 80 122 62 118 C 56 114 54 102 58 92 Z", fill: "#C9E6FF", fillOpacity: 0.35, stroke: "#5AA2FF", strokeWidth: 4 },
       { kind: "path", d: "M 60 96 C 82 90 124 90 146 96", fill: "none", stroke: "#2C6FD0", strokeWidth: 1.4 },
       ...[[66, 92], [140, 92]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.8, fill: "#2C6FD0" })),
+      { kind: "path", d: "M 72 91 l 4 0 M 82 89.5 l 4 0 M 120 89.5 l 4 0 M 130 91 l 4 0", fill: "none", stroke: "#2C6FD0", strokeWidth: 2 },
+      { kind: "path", d: "M 104 112 C 104 106 102 104 101 104", fill: "none", stroke: "#2C6FD0", strokeWidth: 1.4 },
     ],
   },
   blouse: {
@@ -764,6 +789,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 133 161 L 133 154 M 138 161 L 139 155", fill: "none", stroke: "#3D8BFD", strokeWidth: 2 },
       { kind: "path", d: "M 138 161 L 139 155", fill: "none", stroke: "#E5484D", strokeWidth: 2 },
       { kind: "circle", cx: 103, cy: 165, r: 1.8, fill: "#8A8FB0" },
+      { kind: "path", d: "M 52 168 C 70 174 136 174 154 168", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.4 },
+      { kind: "circle", cx: 103, cy: 158, r: 1.8, fill: "#8A8FB0" },
+      { kind: "path", d: "M 129 162 L 143 162", fill: "none", stroke: "#C9CCE0", strokeWidth: 1 },
     ],
   },
   fiole: {
@@ -776,6 +804,11 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 188, cy: 132, r: 1.8, fill: "#8FE3A8" },
       { kind: "circle", cx: 184, cy: 122, r: 1.4, fill: "#8FE3A8" },
       { kind: "rect", x: 173, y: 96, width: 22, height: 10, rx: 3, fill: "#B8865A", ...st },
+      { kind: "path", d: "M 176 110 l 5 0 M 176 116 l 4 0 M 176 122 l 5 0", fill: "none", stroke: "#8EA0BF", strokeWidth: 1.2 },
+      { kind: "ellipse", cx: 184, cy: 148, rx: 23, ry: 3, fill: "#8FE3A8", fillOpacity: 0.7 },
+      { kind: "rect", x: 174, y: 158, width: 20, height: 9, rx: 2, fill: "#FFF8E6", stroke: "#C9CCE0", strokeWidth: 1 },
+      { kind: "path", d: "M 178 162.5 L 190 162.5", fill: "none", stroke: "#8EA0BF", strokeWidth: 1.2 },
+      { kind: "path", d: "M 175 100 L 193 100", fill: "none", stroke: "#8B5A2B", strokeWidth: 1.2 },
     ],
   },
   microscope: {
@@ -789,6 +822,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 172, y: 142, width: 30, height: 5, rx: 2, fill: "#C9CCE0", ...st },
       { kind: "circle", cx: 198, cy: 132, r: 4, fill: "#C9CCE0", stroke: INK, strokeWidth: 2 },
       { kind: "path", d: "M 168 176 C 168 168 176 164 190 164 C 204 164 210 168 210 176 Z", fill: "#3D8BFD", ...st },
+      { kind: "path", d: "M 168 93 L 178 93 M 174 102 L 186 97", fill: "none", stroke: "#4A4778", strokeWidth: 1.2 },
+      { kind: "path", d: "M 176 142 l 0 -3 l 6 0 M 198 142 l 0 -3 l -6 0", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.4 },
+      { kind: "path", d: "M 196 130 l 4 4 M 195 133 l 4 -1", fill: "none", stroke: "#8A8FB0", strokeWidth: 1 },
+      { kind: "path", d: "M 172 172 C 182 169 198 169 206 172", fill: "none", stroke: "#1F66D1", strokeWidth: 1.4 },
     ],
   },
 
@@ -802,6 +839,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 186, y: 122, width: 8, height: 12, rx: 2, fill: "#FFC23D", stroke: INK, strokeWidth: 2 },
       { kind: "path", d: "M 156 140 L 196 140", fill: "none", stroke: "#B8323A", strokeWidth: 1.6 },
       { kind: "path", d: "M 168 96 C 168 86 186 86 186 96", fill: "none", stroke: "#B8323A", strokeWidth: 4 },
+      { kind: "path", d: "M 154 112 C 168 107 186 107 198 112 M 154 150 L 198 150", fill: "none", stroke: "#B8323A", strokeWidth: 1.2 },
+      { kind: "rect", x: 160, y: 122, width: 8, height: 12, rx: 2, fill: "#FFC23D", stroke: INK, strokeWidth: 2 },
+      { kind: "path", d: "M 164 134 L 164 140 M 190 134 L 190 140", fill: "none", stroke: "#B8323A", strokeWidth: 2.5 },
     ],
   },
   equerre: {
@@ -809,6 +849,8 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: "M 164 96 L 164 176 L 210 176 Z M 172 118 L 172 168 L 192 168 Z", fill: "#3DD486", fillOpacity: 0.75, stroke: INK, strokeWidth: 3 },
       { kind: "path", d: "M 164 104 l 4 0 M 164 112 l 6 0 M 164 120 l 4 0 M 164 128 l 6 0 M 164 136 l 4 0 M 164 144 l 6 0 M 164 152 l 4 0 M 164 160 l 6 0 M 172 176 l 0 -4 M 180 176 l 0 -6 M 188 176 l 0 -4 M 196 176 l 0 -6 M 204 176 l 0 -4", fill: "none", stroke: "#17803F", strokeWidth: 1.4 },
+      { kind: "circle", cx: 168, cy: 172, r: 2, fill: "#17803F" },
+      { kind: "path", d: "M 167 100 L 167 172 L 205 172", fill: "none", stroke: "#8FE3A8", strokeWidth: 1 },
     ],
   },
   compas: {
@@ -820,6 +862,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 178 140 L 191 140", fill: "none", stroke: "#8A8FB0", strokeWidth: 2.5 },
       { kind: "circle", cx: 184, cy: 102, r: 6, fill: "#3D8BFD", ...st },
       { kind: "rect", x: 181, y: 86, width: 6, height: 12, rx: 2, fill: "#3D8BFD", ...st },
+      { kind: "circle", cx: 184, cy: 102, r: 2, fill: "#1F66D1" },
+      { kind: "path", d: "M 199 166 L 201 172", fill: "none", stroke: "#FFC23D", strokeWidth: 3 },
+      { kind: "path", d: "M 182 92 L 186 92 M 182 95 L 186 95", fill: "none", stroke: "#1F66D1", strokeWidth: 1 },
     ],
   },
   calculatrice: {
@@ -831,6 +876,8 @@ export const WARDROBE: Record<string, Item> = {
       ...[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => ({ kind: "rect" as const, x: 166 + c * 11, y: 136 + r * 11, width: 8, height: 8, rx: 2, fill: "#C9CCE0" }))),
       { kind: "rect", x: 166, y: 160, width: 19, height: 8, rx: 2, fill: "#C9CCE0" },
       { kind: "rect", x: 188, y: 158, width: 8, height: 10, rx: 2, fill: "#FF8A3D" },
+      { kind: "rect", x: 186, y: 111.5, width: 12, height: 3, rx: 1, fill: "#2A2150" },
+      { kind: "path", d: "M 168.5 140 l 3 0 M 179.5 140 l 3 0 M 181 138.5 l 0 3 M 190.5 140 l 3 0 M 192 138.5 l 0 3", fill: "none", stroke: "#4A4778", strokeWidth: 1 },
     ],
   },
   plume: {
@@ -841,6 +888,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 164 156 L 164 174 C 164 178 168 180 172 180 L 198 180 C 202 180 206 178 206 174 L 206 156 C 196 152 174 152 164 156 Z", fill: "#3A3170", ...st },
       { kind: "rect", x: 174, y: 148, width: 22, height: 8, rx: 3, fill: "#2A2150", ...st },
       { kind: "path", d: "M 168 164 L 202 164", fill: "none", stroke: "#4A4778", strokeWidth: 1.4 },
+      { kind: "rect", x: 170, y: 166, width: 30, height: 9, rx: 2, fill: "#FFF1D0", stroke: "#C98F4E", strokeWidth: 1 },
+      { kind: "path", d: "M 174 170.5 L 194 170.5", fill: "none", stroke: "#B8865A", strokeWidth: 1 },
+      { kind: "path", d: "M 190 92 l -5 4 M 194 98 l -6 4 M 196 108 l -6 3 M 182 128 l -5 2", fill: "none", stroke: "#D5D8E8", strokeWidth: 1 },
     ],
   },
 
@@ -855,6 +905,7 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 86 162 C 92 162 96 166 96 170", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
       { kind: "path", d: "M 104 166 L 104 180 M 104 166 L 120 162", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
       { kind: "ellipse", cx: 100, cy: 181, rx: 5, ry: 4, fill: "#FF5C8A", ...st },
+      ...[[62, 156], [74, 162], [132, 162], [144, 156]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 2.6, fill: "#FFC23D", stroke: INK, strokeWidth: 1 })),
     ],
   },
   tambour: {
@@ -868,6 +919,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 150 120 L 116 148 M 160 132 L 122 152", fill: "none", stroke: "#B8865A", strokeWidth: 4 },
       { kind: "circle", cx: 151, cy: 119, r: 3.5, fill: "#FFFFFF", ...st },
       { kind: "circle", cx: 161, cy: 131, r: 3.5, fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 70 160 C 70 166 136 166 136 160", fill: "none", stroke: "#B8323A", strokeWidth: 3 },
+      ...[[80, 176], [92, 158], [103, 178], [114, 158], [126, 176]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.8, fill: "#E0A21E" })),
     ],
   },
   flute: {
@@ -878,6 +931,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 173, y: 99, width: 6, height: 3, rx: 1, fill: "#6B4423" },
       ...[118, 130, 142, 154, 164].map((y) => ({ kind: "circle" as const, cx: 180 + (y - 100) * 0.24, cy: y, r: 2.2, fill: "#6B4423" })),
       { kind: "path", d: "M 190 168 L 202 165", fill: "none", stroke: "#B8865A", strokeWidth: 2 },
+      { kind: "path", d: "M 176 106 C 178 120 182 140 186 160 M 182 104 C 184 118 188 140 192 162", fill: "none", stroke: "#C98F4E", strokeWidth: 0.9 },
+      { kind: "path", d: "M 172 104 L 184 101 M 186 150 L 198 147", fill: "none", stroke: "#B8652A", strokeWidth: 2 },
     ],
   },
   micro: {
@@ -888,6 +943,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 176, y: 112, width: 16, height: 8, rx: 2, fill: "#FF5C8A", ...st },
       { kind: "circle", cx: 184, cy: 100, r: 15, fill: "#C9CCE0", ...st },
       { kind: "path", d: "M 172 94 L 196 94 M 170 100 L 198 100 M 172 106 L 196 106 M 178 87 L 178 113 M 184 86 L 184 114 M 190 87 L 190 113", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.2 },
+      { kind: "path", d: "M 170 100 C 176 104 192 104 198 100", fill: "none", stroke: "#6E7396", strokeWidth: 2.5 },
+      { kind: "rect", x: 184, y: 134, width: 5, height: 9, rx: 2, fill: "#3D8BFD", stroke: INK, strokeWidth: 1.2 },
+      { kind: "path", d: "M 188 160 l 1 8", fill: "none", stroke: "#4A4778", strokeWidth: 1.2 },
     ],
   },
   guitare: {
@@ -901,6 +959,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 178, cy: 150, r: 8.5, fill: "none", stroke: "#B8652A", strokeWidth: 1.6 },
       { kind: "path", d: "M 168 166 L 178 168 L 176 172 L 166 170 Z", fill: "#5A3A22" },
       { kind: "path", d: "M 196 60 L 172 168 M 199 61 L 175 169", fill: "none", stroke: "#E8EAF5", strokeWidth: 0.9 },
+      { kind: "path", d: "M 191.5 76 L 197 77.5 M 189.5 84 L 195 85.5 M 187.5 92 L 193 93.5 M 185.5 100 L 191 101.5 M 183.5 108 L 189 109.5", fill: "none", stroke: "#C9CCE0", strokeWidth: 1 },
+      ...[[190, 57], [190, 63], [206, 59], [206, 65]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 2, fill: "#C9CCE0", stroke: INK, strokeWidth: 1 })),
+      { kind: "path", d: "M 160 156 C 162 170 174 178 186 174", fill: "none", stroke: "#C9752A", strokeWidth: 1.6 },
     ],
   },
 
@@ -915,6 +976,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 64 40 l 6 4 M 66 34 l 5 5 M 142 40 l -6 4 M 140 34 l -5 5", fill: "none", stroke: "#FFFFFF", strokeWidth: 1.4 },
       { kind: "path", d: CAP_BAND, fill: "#FF9F5A", ...st },
       { kind: "path", d: "M 40 72 C 70 50 136 48 166 70", fill: "none", stroke: "#E07A30", strokeWidth: 1.6 },
+      { kind: "path", d: "M 58 22 l -2 -4 M 60 20 l 0 -5 M 148 22 l 2 -4 M 146 20 l 0 -5", fill: "none", stroke: "#E07A30", strokeWidth: 1.6 },
+      { kind: "path", d: "M 70 40 l 4 6 M 136 40 l -4 6", fill: "none", stroke: "#F290AE", strokeWidth: 1.4 },
     ],
   },
   oreilles_ours: {
@@ -927,6 +990,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 40 72 C 40 36 70 18 104 18 C 138 18 168 36 166 70 C 136 50 70 50 40 72 Z", fill: "#A0652E", ...st },
       { kind: "path", d: CAP_BAND, fill: "#8B5428", ...st },
       { kind: "path", d: "M 44 74 C 72 54 134 52 162 72 M 70 32 C 84 24 100 22 114 24", fill: "none", stroke: "#7A4A1E", strokeWidth: 1.6 },
+      { kind: "path", d: "M 50 38 q 3 -3 6 0 M 52 44 q 3 -3 6 0 M 144 38 q 3 -3 6 0 M 146 44 q 3 -3 6 0", fill: "none", stroke: "#D49A6A", strokeWidth: 1.2 },
+      { kind: "path", d: "M 103 20 C 101 34 101 48 103 60", fill: "none", stroke: "#8B5428", strokeWidth: 1.6 },
     ],
   },
   moustaches_chat: {
@@ -935,6 +1000,8 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: "M 96 118 L 108 118 C 108 122 104 125 102 125 C 100 125 96 122 96 118 Z", fill: "#FF8FB1", ...st },
       { kind: "path", d: "M 90 124 L 56 118 M 90 128 L 54 130 M 90 132 L 58 142 M 114 124 L 148 118 M 114 128 L 150 130 M 114 132 L 146 142", fill: "none", stroke: "#2A2150", strokeWidth: 2 },
+      ...[[92, 126], [89, 130], [112, 126], [115, 130]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1, fill: "#2A2150" })),
+      { kind: "path", d: "M 102 125 L 102 129 C 100 131 98 131 97 130 M 102 129 C 104 131 106 131 107 130", fill: "none", stroke: "#2A2150", strokeWidth: 1.4 },
     ],
   },
   museau_chien: {
@@ -945,6 +1012,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "ellipse", cx: 102, cy: 120, rx: 8, ry: 5.5, fill: "#3E2716", ...st },
       { kind: "path", d: "M 98 135 C 98 142 106 142 106 135 Z", fill: "#FF5C8A", stroke: "#D63D6C", strokeWidth: 1.4 },
       ...[[90, 126], [88, 131], [114, 126], [116, 131]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1, fill: "#B8865A" })),
+      { kind: "path", d: "M 98 118 C 100 117 103 117 105 118", fill: "none", stroke: "#6B4A33", strokeWidth: 1.2 },
+      { kind: "path", d: "M 102 136 L 102 140", fill: "none", stroke: "#D63D6C", strokeWidth: 1 },
     ],
   },
   queue_renard: {
@@ -954,6 +1023,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 170 150 C 190 156 206 142 208 120 C 210 104 202 90 192 86 C 196 100 192 114 182 122 C 176 128 170 136 166 142 Z", fill: "#FF8A3D", ...st },
       { kind: "path", d: "M 192 86 C 196 100 192 108 188 112 C 198 112 206 104 208 96 C 204 90 198 86 192 86 Z", fill: "#FFFFFF", ...st },
       { kind: "path", d: "M 176 144 C 190 140 200 128 202 116 M 184 136 C 192 126 196 118 196 110", fill: "none", stroke: "#D9622B", strokeWidth: 1.6 },
+      { kind: "path", d: "M 196 90 l 4 -4 M 202 96 l 5 -2 M 192 104 l 3 -2 M 172 148 l 2 4 M 180 146 l 2 4", fill: "none", stroke: "#D9622B", strokeWidth: 1.4 },
+      { kind: "path", d: "M 194 92 l 3 -3 M 198 100 l 4 -1", fill: "none", stroke: "#E1E5EE", strokeWidth: 1.2 },
     ],
   },
 
@@ -964,6 +1035,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 52 150 C 80 170 126 170 154 150", fill: "none", stroke: "#C98F0E", strokeWidth: 2 },
       { kind: "path", d: "M 90 172 C 80 170 72 168 64 172 M 92 176 C 82 176 74 178 68 182", fill: "none", stroke: "#FFC23D", strokeWidth: 2.5 },
       { kind: "path", d: "M 103 162 L 106.5 169.5 L 114.5 170.4 L 108.5 175.8 L 110.2 183.8 L 103 179.7 L 95.8 183.8 L 97.5 175.8 L 91.5 170.4 L 99.5 169.5 Z", fill: "#FFC23D", ...st },
+      ...[60, 70, 80, 90, 116, 126, 136, 146].map((x) => ({ kind: "circle" as const, cx: x, cy: 150 + Math.round(Math.sin(((x - 52) / 102) * Math.PI) * 14), r: 1.3, fill: "none", stroke: "#C98F0E", strokeWidth: 1 })),
+      { kind: "path", d: "M 103 166 L 103 179 M 96 172 L 110 172", fill: "none", stroke: "#E0A21E", strokeWidth: 1 },
     ],
   },
   jetpack: {
@@ -976,6 +1049,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 174, y: 82, width: 26, height: 60, rx: 12, fill: "#C9CCE0", ...st },
       { kind: "path", d: "M 6 100 L 32 100 M 174 100 L 200 100", fill: "none", stroke: "#E5484D", strokeWidth: 4 },
       { kind: "path", d: "M 12 140 L 26 140 L 24 148 L 14 148 Z M 180 140 L 194 140 L 192 148 L 182 148 Z", fill: "#4A4778", ...st },
+      ...[[10, 88], [28, 88], [178, 88], [196, 88], [10, 132], [28, 132], [178, 132], [196, 132]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.5, fill: "#8A8FB0" })),
+      { kind: "path", d: "M 12 110 L 12 128 M 180 110 L 180 128", fill: "none", stroke: "#A7ACC9", strokeWidth: 2 },
+      { kind: "circle", cx: 19, cy: 116, r: 4, fill: "#FFFFFF", stroke: INK, strokeWidth: 1.4 },
+      { kind: "path", d: "M 19 116 L 21 114", fill: "none", stroke: "#E5484D", strokeWidth: 1.2 },
     ],
   },
   planete: {
@@ -986,6 +1063,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 166 128 C 174 132 190 132 198 128 M 164 140 C 174 144 192 144 200 140", fill: "none", stroke: "#D9622B", strokeWidth: 2 },
       { kind: "path", d: "M 192 118 C 212 112 216 120 200 130 C 186 140 164 148 154 146 C 146 144 148 140 154 140", fill: "none", stroke: "#E0A21E", strokeWidth: 5 },
       { kind: "path", d: "M 192 118 C 212 112 216 120 200 130 C 186 140 164 148 154 146", fill: "none", stroke: "#FFD866", strokeWidth: 1.6 },
+      { kind: "circle", cx: 176, cy: 146, r: 2.5, fill: "#E5704E" },
+      { kind: "circle", cx: 190, cy: 126, r: 2, fill: "#E5704E" },
+      { kind: "circle", cx: 172, cy: 124, r: 1.6, fill: "#E5704E" },
     ],
   },
   fusee: {
@@ -998,6 +1078,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 184, cy: 124, r: 8, fill: "#8EC5FF", stroke: "#8A8FB0", strokeWidth: 3 },
       { kind: "path", d: "M 184 160 L 184 166", fill: "none", stroke: "#E5484D", strokeWidth: 3 },
       { kind: "path", d: "M 191 110 C 193 124 193 142 192 160", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.6 },
+      { kind: "circle", cx: 184, cy: 124, r: 10, fill: "none", stroke: "#6E7396", strokeWidth: 1.2 },
+      { kind: "path", d: "M 171 140 L 197 140 M 170.5 146 L 197.5 146", fill: "none", stroke: "#3D8BFD", strokeWidth: 2.5 },
+      ...[[176, 112], [192, 112], [176, 156], [192, 156]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.2, fill: "#A7ACC9" })),
     ],
   },
 
@@ -1011,6 +1094,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: CAP_BAND, fill: "#E0A21E", ...st },
       ...[[52, 72], [72, 64], [92, 60], [114, 60], [134, 63], [154, 70]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy: cy + 2, r: 2.2, fill: "#B07A00" })),
       { kind: "path", d: "M 103 22 L 103 58", fill: "none", stroke: "#A7ACC9", strokeWidth: 4 },
+      { kind: "path", d: "M 38 78 C 34 88 36 100 44 108 C 50 104 54 96 54 86 Z M 168 78 C 172 88 170 100 162 108 C 156 104 152 96 152 86 Z", fill: "#C9CCE0", ...st },
+      { kind: "circle", cx: 46, cy: 94, r: 2, fill: "#8A8FB0" },
+      { kind: "circle", cx: 160, cy: 94, r: 2, fill: "#8A8FB0" },
+      { kind: "path", d: "M 60 46 C 74 32 90 28 103 28 M 146 46 C 132 32 116 28 103 28", fill: "none", stroke: "#A7ACC9", strokeWidth: 1.4 },
     ],
   },
   bicorne: {
@@ -1022,6 +1109,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 134, cy: 44, r: 10, fill: "#3D8BFD", ...st },
       { kind: "circle", cx: 134, cy: 44, r: 6.5, fill: "#FFFFFF" },
       { kind: "circle", cx: 134, cy: 44, r: 3.2, fill: "#E5484D" },
+      { kind: "path", d: "M 24 74 C 30 44 60 18 103 14 C 146 18 176 44 182 74", fill: "none", stroke: "#C98F0E", strokeWidth: 2 },
+      { kind: "path", d: "M 128 44 l -3 -6 M 140 44 l 3 -6 M 134 34 l 0 -5", fill: "none", stroke: "#2C6FD0", strokeWidth: 1.2 },
+      { kind: "circle", cx: 22, cy: 77, r: 3.5, fill: "#FFC23D", stroke: INK, strokeWidth: 1.4 },
+      { kind: "circle", cx: 184, cy: 77, r: 3.5, fill: "#FFC23D", stroke: INK, strokeWidth: 1.4 },
     ],
   },
   parchemin: {
@@ -1033,6 +1124,11 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "rect", x: 160, y: 166, width: 46, height: 10, rx: 5, fill: "#F2D9A6", ...st },
       { kind: "circle", cx: 192, cy: 156, r: 6, fill: "#E5484D", ...st },
       { kind: "path", d: "M 189 156 L 195 156 M 192 153 L 192 159", fill: "none", stroke: "#B8323A", strokeWidth: 1.4 },
+      { kind: "circle", cx: 160, cy: 105, r: 3, fill: "#8B5A2B", stroke: INK, strokeWidth: 1.2 },
+      { kind: "circle", cx: 206, cy: 105, r: 3, fill: "#8B5A2B", stroke: INK, strokeWidth: 1.2 },
+      { kind: "circle", cx: 160, cy: 171, r: 3, fill: "#8B5A2B", stroke: INK, strokeWidth: 1.2 },
+      { kind: "circle", cx: 206, cy: 171, r: 3, fill: "#8B5A2B", stroke: INK, strokeWidth: 1.2 },
+      { kind: "path", d: "M 165 112 L 201 112 M 165 164 L 201 164", fill: "none", stroke: "#E3C98E", strokeWidth: 1.4 },
     ],
   },
   longue_vue: {
@@ -1043,6 +1139,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 180 152 L 194 138 L 202 146 L 188 160 Z", fill: "#E0A21E", ...st },
       { kind: "path", d: "M 192 140 L 204 128 L 210 134 L 198 146 Z", fill: "#FFC23D", ...st },
       { kind: "path", d: "M 182 152 L 190 160 M 194 140 L 200 146", fill: "none", stroke: "#B07A00", strokeWidth: 2 },
+      { kind: "path", d: "M 204 128 L 210 134", fill: "none", stroke: "#1F2A6B", strokeWidth: 3 },
+      { kind: "path", d: "M 171 167 L 181 157 M 175 171 L 185 161", fill: "none", stroke: "#5A3A22", strokeWidth: 1.2 },
+      { kind: "path", d: "M 186 150 L 196 140", fill: "none", stroke: "#C98F0E", strokeWidth: 1.2 },
     ],
   },
   globe: {
@@ -1054,6 +1153,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 168 118 C 174 112 182 114 184 120 C 186 126 178 130 176 136 C 172 140 166 134 166 128 Z M 188 128 C 194 124 200 130 198 138 C 196 146 188 148 186 142 C 184 136 186 132 188 128 Z M 178 146 C 182 146 184 150 180 152 Z", fill: "#3DD486" },
       { kind: "path", d: "M 160 130 C 168 136 196 136 204 130", fill: "none", stroke: "#2C6FD0", strokeWidth: 1.2 },
       { kind: "path", d: "M 160 128 A 22 26 0 0 1 204 128", fill: "none", stroke: "#C98F0E", strokeWidth: 3 },
+      { kind: "circle", cx: 160, cy: 128, r: 2, fill: "#E0A21E", stroke: INK, strokeWidth: 1 },
+      { kind: "circle", cx: 204, cy: 128, r: 2, fill: "#E0A21E", stroke: INK, strokeWidth: 1 },
+      { kind: "path", d: "M 182 108 C 176 118 176 142 182 152 M 182 108 C 188 118 188 142 182 152", fill: "none", stroke: "#2C6FD0", strokeWidth: 1 },
+      { kind: "path", d: "M 172 170 L 192 170", fill: "none", stroke: "#4A2E14", strokeWidth: 1.2 },
     ],
   },
 
@@ -1066,6 +1169,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 96 40 L 110 40 L 110 52 C 110 58 103 60 103 60 C 103 60 96 58 96 52 Z", fill: "#FFC23D", stroke: INK, strokeWidth: 2 },
       { kind: "path", d: "M 24 78 C 64 58 142 58 182 78 L 184 86 C 142 66 64 66 22 86 Z", fill: "#C93A40", ...st },
       { kind: "path", d: "M 50 46 C 60 34 72 28 86 24", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
+      { kind: "path", d: "M 60 72 C 64 50 74 34 90 24 M 146 72 C 142 50 132 34 116 24", fill: "none", stroke: "#C93A40", strokeWidth: 2 },
+      ...[[40, 80], [70, 72], [136, 72], [166, 80]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.8, fill: "#FFC23D" })),
+      { kind: "path", d: "M 100 46 L 103 43 L 106 46 L 103 54 Z", fill: "#E5484D" },
     ],
   },
   casque_chantier: {
@@ -1075,6 +1181,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 86 22 C 82 36 82 52 84 62 M 120 22 C 124 36 124 52 122 62", fill: "none", stroke: "#E0A21E", strokeWidth: 4 },
       { kind: "path", d: "M 30 72 C 66 56 140 56 176 72 L 180 80 C 140 64 66 64 26 80 Z", fill: "#E0A21E", ...st },
       { kind: "path", d: "M 94 40 L 112 40 L 112 50 L 94 50 Z", fill: "#FFFFFF", stroke: "#E0A21E", strokeWidth: 1.4 },
+      { kind: "path", d: "M 64 64 C 64 44 74 30 88 24 M 142 64 C 142 44 132 30 118 24", fill: "none", stroke: "#E0A21E", strokeWidth: 1.4 },
+      { kind: "path", d: "M 97 45 L 109 45", fill: "none", stroke: "#3D8BFD", strokeWidth: 2 },
+      { kind: "path", d: "M 32 76 C 66 61 140 61 174 76", fill: "none", stroke: "#C98F0E", strokeWidth: 1.4 },
     ],
   },
   stethoscope: {
@@ -1086,6 +1195,8 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 100, cy: 164, r: 3.5, fill: "#8A8FB0" },
       { kind: "circle", cx: 58, cy: 147, r: 3, fill: "#8A8FB0", stroke: INK, strokeWidth: 1.5 },
       { kind: "circle", cx: 148, cy: 147, r: 3, fill: "#8A8FB0", stroke: INK, strokeWidth: 1.5 },
+      { kind: "circle", cx: 100, cy: 164, r: 5.5, fill: "none", stroke: "#6E7396", strokeWidth: 1 },
+      { kind: "path", d: "M 92 168 C 96 170 98 170 100 166", fill: "none", stroke: "#3A3170", strokeWidth: 2 },
     ],
   },
   cle: {
@@ -1096,6 +1207,9 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 178 158 L 183 130", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.6 },
       { kind: "path", d: "M 176 122 C 172 108 178 96 190 94 L 188 106 L 196 110 L 204 102 C 208 114 200 126 188 126 Z", fill: "#A7ACC9", ...st },
       { kind: "circle", cx: 184, cy: 116, r: 2.5, fill: "#6E7396" },
+      { kind: "path", d: "M 190 96 l -1 4 M 194 98 l -2 3 M 200 104 l -3 2", fill: "none", stroke: "#6E7396", strokeWidth: 1.2 },
+      { kind: "path", d: "M 180 124 L 192 124 M 181 121 L 191 121", fill: "none", stroke: "#6E7396", strokeWidth: 1 },
+      { kind: "ellipse", cx: 176.5, cy: 172, rx: 2, ry: 3, fill: "#6E7396" },
     ],
   },
   palette: {
@@ -1109,6 +1223,10 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "circle", cx: 190, cy: 152, r: 5, fill: "#3DD486" },
       { kind: "path", d: "M 160 176 L 192 128", fill: "none", stroke: "#B8865A", strokeWidth: 4 },
       { kind: "path", d: "M 190 131 L 196 122 L 199 124 L 194 133 Z", fill: "#3D8BFD", stroke: INK, strokeWidth: 1.5 },
+      { kind: "path", d: "M 166 126 C 160 120 166 110 184 110 C 200 112 206 124 204 138", fill: "none", stroke: "#C98F4E", strokeWidth: 1.2 },
+      { kind: "circle", cx: 178, cy: 136, r: 3.5, fill: "#A98BFF" },
+      { kind: "path", d: "M 170 161 L 176 152", fill: "none", stroke: "#8B5A2B", strokeWidth: 1.2 },
+      { kind: "path", d: "M 192 128 L 194 126", fill: "none", stroke: "#C9CCE0", strokeWidth: 3 },
     ],
   },
 };

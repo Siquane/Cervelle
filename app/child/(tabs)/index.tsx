@@ -21,6 +21,7 @@ import { flushOutbox, useOffline } from "../../../src/lib/offline";
 import { keepOffline } from "../../../src/lib/keepOffline";
 import { guardText } from "../../../src/lib/freezes";
 import { HolidayNow, HolidaySoon, PostcardCard } from "../../../src/components/HolidayCards";
+import { HolidayWelcome } from "../../../src/components/HolidayWelcome";
 import { color, font, GUTTER, learnerColorOf, radius, size, space } from "../../../src/theme/tokens";
 
 // L'accueil, en simple (audit UX, sur le modèle de Wilgo) : Cervelle et deux
@@ -128,6 +129,15 @@ export default function ChildHome() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["left", "right"]}>
+      {/* Le grand écran « C'est les vacances ! », une fois par période (pas quand un parent regarde). */}
+      {!asParent ? (
+        <HolidayWelcome
+          learnerId={learner.id}
+          holiday={holiday}
+          onRevise={() => holidayMission(best ? "rejouer" : "minuteur")}
+          onPlay={() => router.navigate({ pathname: "/child/jouer", params: { lid } })}
+        />
+      ) : null}
       <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }}>
         {/* Cervelle et deux compteurs. Touche Cervelle pour l'habiller. */}
         <View

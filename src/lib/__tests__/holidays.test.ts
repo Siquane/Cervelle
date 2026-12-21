@@ -22,6 +22,16 @@ describe("mode vacances : rappels", () => {
     expect(ids.filter((id) => id.startsWith("revoir:")).every((id) => id >= "revoir:2027-01-04")).toBe(true);
   });
 
+  it("annonce les vacances le premier jour, en fin de matinée", () => {
+    const hiver = { name: "Vacances d'hiver", start: "2027-02-06", end: "2027-02-21" };
+    const plan = planReminders({ ...data, reviewNow: 0, holidays: [hiver] }, { ...DEFAULT_PREFS, daily: false }, new Date(2027, 1, 1, 10, 0));
+    expect(plan.map((r) => [r.id, r.at])).toEqual([
+      ["vacances:2027-02-06", new Date(2027, 1, 6, 10, 0)],
+      ["rentree:2027-02-21", new Date(2027, 1, 20, 17, 30)],
+    ]);
+    expect(plan[0]).toMatchObject({ title: "C'est les vacances !", body: "Viens réviser un peu ou t'amuser avec Cervelle, quand tu veux. Ta série est à l'abri." });
+  });
+
   it("pas de mot de rentrée pour un pont", () => {
     const pont = { name: "Pont de l'Ascension", start: "2027-05-06", end: "2027-05-09" };
     const ids = planReminders({ ...data, holidays: [pont] }, DEFAULT_PREFS, new Date(2027, 4, 1, 10, 0)).map((r) => r.id);

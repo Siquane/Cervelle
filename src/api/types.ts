@@ -195,10 +195,16 @@ export interface ShopItem {
   /** « Cadeau du jour » : free to wear until then (ISO), not bought. */
   gift?: { until: string } | null;
   equipped: boolean;
+  /** Level of Cervelle needed to buy it (1 = from the start), and that level's name. */
+  level?: number;
+  levelName?: string;
 }
 
 export interface Shop {
   coins: number;
+  /** Cervelle's level now (it grows with the work), and its name. */
+  level?: number;
+  levelName?: string;
   items: ShopItem[];
   /** 3 saved outfits (item ids), null when empty. */
   outfits: (string[] | null)[];

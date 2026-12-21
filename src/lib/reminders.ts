@@ -4,8 +4,9 @@
 //   - chaque jour à l'heure choisie, s'il reste des notions « À revoir » ;
 //   - les jours suivants, un petit mot de Cervelle si l'enfant n'a pas ouvert
 //     l'appli (chaque ouverture recalcule tout : le mot du jour n'existe plus).
-// Pendant les vacances, silence : seuls restent les rappels d'interro, « C'est
-// les vacances ! » le premier jour, et un mot 2 jours avant la rentrée.
+// Pendant les vacances, silence : seuls restent les rappels d'interro et un
+// mot 2 jours avant la rentrée. « C'est les vacances ! » vient du serveur
+// (notification push, une fois par période).
 // Le calcul est ici, sans dépendance à Expo, pour être testé.
 // « Tes fiches sont prêtes » vient du serveur (notification push).
 
@@ -80,8 +81,6 @@ export function examName(e: { title: string; subject: string }): string {
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Heure du « C'est les vacances ! », le premier jour des vacances. */
-export const HOLIDAY_HOUR = 10;
 /** Jours avant la rentrée où Cervelle prévient. */
 export const BACK_NOTICE_DAYS = 2;
 /** Jours de vacances : en dessous (un pont, un long week-end), pas de mot de rentrée. */
@@ -158,13 +157,6 @@ export function planReminders(data: RemindersData, prefs: ReminderPrefs, now: Da
       if (at.getDay() === 0) out.push({ id: `fierte:${key}`, at, ...PRIDE_NUDGE, url: "/fierte" });
       else out.push({ id: `coucou:${key}`, at, ...dailyNudge(at), url: "" });
     }
-  }
-
-  // « C'est les vacances ! » le premier jour, en fin de matinée.
-  for (const hol of data.holidays ?? []) {
-    const at = localMoment(hol.start, 0, HOLIDAY_HOUR, 0);
-    if (at <= now) continue;
-    out.push({ id: `vacances:${hol.start}`, at, title: "C'est les vacances !", body: "Viens réviser un peu ou t'amuser avec Cervelle, quand tu veux. Ta série est à l'abri.", url: "" });
   }
 
   // Un seul mot pendant les vacances : 2 jours avant la rentrée.

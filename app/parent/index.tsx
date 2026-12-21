@@ -243,6 +243,7 @@ export default function ParentHome() {
               {orga ? (
                 <View style={{ gap: space.md }}>
                   <Button tone="white" icon="flag" label={`Objectifs ${de(selected.name)}`} onPress={() => router.push("/parent/objectifs")} />
+                  <Button tone="white" icon="sunny" label={selected.holiday?.current ? `Mode vacances : ${selected.holiday.current.name.toLowerCase()}` : "Mode vacances"} onPress={() => router.push({ pathname: "/parent/vacances", params: { lid: selected.id } })} />
                   <Button tone="white" icon="document-text" label="Interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid: selected.id } })} />
                   <Button tone="white" icon="calendar" label={`Agenda ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child/agenda", params: { lid: selected.id } })} />
                   <Button tone="white" icon="checkbox" label="Tâches" onPress={() => router.push({ pathname: "/todos", params: { lid: selected.id } })} />

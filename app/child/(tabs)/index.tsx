@@ -20,6 +20,7 @@ import { useLid } from "../../../src/lib/lid";
 import { flushOutbox, useOffline } from "../../../src/lib/offline";
 import { keepOffline } from "../../../src/lib/keepOffline";
 import { guardText } from "../../../src/lib/freezes";
+import { HolidayNow, HolidaySoon, PostcardCard } from "../../../src/components/HolidayCards";
 import { color, font, GUTTER, learnerColorOf, radius, size, space } from "../../../src/theme/tokens";
 
 // L'accueil, en simple (audit UX, sur le modèle de Wilgo) : Cervelle et deux
@@ -72,7 +73,11 @@ export default function ChildHome() {
       </SafeAreaView>
     );
   }
-  const { learner, missions, revisions, dueReview, gift } = home.data;
+  const { learner, missions, revisions, dueReview, gift, postcard } = home.data;
+  // Mode vacances : Cervelle en tenue de vacances, petits défis facultatifs.
+  const holiday = learner.holiday?.current ?? null;
+  const soon = learner.holiday?.soon ?? null;
+  const wear = holiday?.wear ?? learner.equipped;
   const tint = learnerColorOf(learner.color);
   const m = learner.mascot;
   const levelPct = m.nextLevelXp ? ((m.xp - m.levelXp) / (m.nextLevelXp - m.levelXp)) * 100 : 100;
@@ -91,6 +96,14 @@ export default function ChildHome() {
       : weakest
         ? { kind: "lesson", r: weakest, title: weakest.title, sub: `${weakest.progress} % compris`, run: () => go("/quiz", { revisionId: weakest.id, mode: "express" }) }
         : null;
+  // Les petits défis des vacances : sur ce que l'enfant sait déjà.
+  const best = [...ready].sort((a, b) => b.progress - a.progress)[0];
+  const holidayMission = (id: string) => {
+    if (id === "rejouer" && best) go("/quiz", { revisionId: best.id, mode: "qcm" });
+    else if (id === "fiche" && best) router.push({ pathname: "/revision/sheets", params: { lid, id: best.id } });
+    else if (id === "minuteur") router.navigate({ pathname: "/child/minuteur", params: { lid } });
+    else if (id === "journal") go("/journal");
+  };
   const recent = [...revisions].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
 
   // Une seule nouvelle à la fois, la plus utile d'abord.
@@ -151,9 +164,9 @@ export default function ChildHome() {
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, marginTop: space.md }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Habiller Cervelle" onPress={() => go("/child/shop")}>
-              <Scene equipped={learner.equipped} width={124} height={104} radius={24}>
+              <Scene equipped={wear} width={124} height={104} radius={24}>
                 <Alive jump={joy}>
-                  <Mascot size={92} accessories={learner.equipped} mood={blink ? "sleep" : learner.streak ? "happy" : "wow"} />
+                  <Mascot size={92} accessories={wear} mood={blink ? "sleep" : learner.streak ? "happy" : "wow"} />
                 </Alive>
               </Scene>
             </Pressable>
@@ -178,9 +191,13 @@ export default function ChildHome() {
               </T>
             </Card>
           ) : null}
-          {/* 1. À réviser aujourd'hui : une seule chose, un seul gros bouton. */}
+          {postcard && !holiday ? <PostcardCard postcard={postcard} streak={learner.streak} onWake={today ? today.run : () => go("/revision/new")} /> : null}
+          {soon ? <HolidaySoon soon={soon} /> : null}
+          {/* 1. À réviser aujourd'hui : une seule chose, un seul gros bouton. Pendant les vacances : de petits défis. */}
           <Cascade index={0}>
-            {today ? (
+            {holiday ? (
+              <HolidayNow holiday={holiday} streak={learner.streak} missions={missions} onMission={holidayMission} onChest={() => chest.mutate()} chestLoading={chest.isPending} />
+            ) : today ? (
               <Card style={{ gap: space.md, boxShadow: `0 6px 18px ${color.shadow}` }}>
                 <T v="small" style={{ color: color.brand, fontFamily: font.textBold, letterSpacing: 0.6 }}>
                   À RÉVISER AUJOURD'HUI

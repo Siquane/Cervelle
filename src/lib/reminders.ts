@@ -4,6 +4,8 @@
 //   - chaque jour à l'heure choisie, s'il reste des notions « À revoir » ;
 //   - les jours suivants, un petit mot de Cervelle si l'enfant n'a pas ouvert
 //     l'appli (chaque ouverture recalcule tout : le mot du jour n'existe plus).
+// Pendant les vacances, silence : seuls restent les rappels d'interro et un
+// mot 2 jours avant la rentrée.
 // Le calcul est ici, sans dépendance à Expo, pour être testé.
 // « Tes fiches sont prêtes » vient du serveur (notification push).
 
@@ -13,6 +15,8 @@ export interface RemindersData {
   reviewNow: number;
   /** Moments (ISO) où des notions maîtrisées repasseront « À revoir ». */
   reviewDue: string[];
+  /** Mode vacances : vacances en cours et à venir (absent d'un serveur plus ancien). */
+  holidays?: { name: string; start: string; end: string }[];
 }
 
 export interface ReminderPrefs {
@@ -76,10 +80,28 @@ export function examName(e: { title: string; subject: string }): string {
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Jours avant la rentrée où Cervelle prévient. */
+export const BACK_NOTICE_DAYS = 2;
+/** Jours de vacances : en dessous (un pont, un long week-end), pas de mot de rentrée. */
+const BACK_NOTICE_MIN_LENGTH = 5;
+
+const WEEKDAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+
+/** Les jours de vacances (« AAAA-MM-JJ »). */
+function holidayDays(holidays: RemindersData["holidays"]): Set<string> {
+  const out = new Set<string>();
+  for (const h of holidays ?? []) {
+    const [y, mo, d] = h.start.split("-").map(Number);
+    for (let day = new Date(y, mo - 1, d); dayKey(day) <= h.end; day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)) out.add(dayKey(day));
+  }
+  return out;
+}
+
 export function planReminders(data: RemindersData, prefs: ReminderPrefs, now: Date = new Date()): PlannedReminder[] {
   const out: PlannedReminder[] = [];
   const { h, m } = parseTime(prefs.time);
   const examDays = new Set<string>();
+  const off = holidayDays(data.holidays);
 
   if (prefs.exams) {
     for (const e of data.exams) {
@@ -110,7 +132,7 @@ export function planReminders(data: RemindersData, prefs: ReminderPrefs, now: Da
     for (let i = 0; i < REVIEW_DAYS; i++) {
       const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h, m, 0, 0);
       // Pas deux rappels le même jour : celui de l'interro suffit.
-      if (at <= now || examDays.has(dayKey(at))) continue;
+      if (at <= now || examDays.has(dayKey(at)) || off.has(dayKey(at))) continue;
       const count = data.reviewNow + due.filter((t) => t <= at.getTime()).length;
       if (count === 0) continue;
       out.push({
@@ -129,11 +151,27 @@ export function planReminders(data: RemindersData, prefs: ReminderPrefs, now: Da
     for (let i = 1; i < REVIEW_DAYS; i++) {
       const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h, m, 0, 0);
       const key = dayKey(at);
-      if (taken.has(key)) continue;
+      if (taken.has(key) || off.has(key)) continue;
       // Le dimanche : le journal de fierté de la semaine.
       if (at.getDay() === 0) out.push({ id: `fierte:${key}`, at, ...PRIDE_NUDGE, url: "/fierte" });
       else out.push({ id: `coucou:${key}`, at, ...dailyNudge(at), url: "" });
     }
+  }
+
+  // Un seul mot pendant les vacances : 2 jours avant la rentrée.
+  for (const hol of data.holidays ?? []) {
+    const back = localMoment(hol.end, -1, h, m);
+    const start = localMoment(hol.start, 0, h, m);
+    if ((back.getTime() - start.getTime()) / 86_400_000 < BACK_NOTICE_MIN_LENGTH) continue;
+    const at = localMoment(hol.end, BACK_NOTICE_DAYS - 1, h, m);
+    if (at <= now) continue;
+    out.push({
+      id: `rentree:${hol.end}`,
+      at,
+      title: "Bientôt la rentrée",
+      body: `${capital(WEEKDAYS[back.getDay()])}, c'est la rentrée ! On se remet en route avec 5 minutes ?`,
+      url: "",
+    });
   }
 
   return out.sort((a, b) => a.at.getTime() - b.at.getTime());

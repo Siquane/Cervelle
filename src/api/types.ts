@@ -28,7 +28,39 @@ export interface Learner {
   owned: string[];
   equipped: string[];
   timer: { focus: number; pause: number };
+  /** Mode vacances (absent d'un serveur plus ancien). */
+  holiday?: LearnerHoliday;
   studyProfile: { profile: string; scores: Record<string, number>; methods: string[]; at?: string } | null;
+}
+
+export type HolidayKind = "toussaint" | "noel" | "hiver" | "printemps" | "ete" | "pont" | "autre";
+
+export interface LearnerHoliday {
+  /** Vacances en cours : la série est à l'abri, Cervelle porte `wear`. */
+  current: { name: string; kind: HolidayKind; start: string; end: string; daysLeft: number; wear: string[] } | null;
+  /** Vacances qui commencent dans 3 jours au plus. */
+  soon: { name: string; start: string; end: string; inDays: number } | null;
+  /** Vacances finies depuis 3 jours au plus. */
+  ended: { name: string; start: string; end: string } | null;
+  /** Jours de vacances à venir. */
+  upcoming: string[];
+}
+
+/** Carte postale du retour : ce que l'enfant a fait pendant les vacances. */
+export interface Postcard {
+  name: string;
+  start: string;
+  end: string;
+  workedDays: number;
+  learned: number;
+}
+
+export interface HolidaySettings {
+  zone: "A" | "B" | "C" | null;
+  auto: boolean;
+  last: Postcard | null;
+  school: { name: string; start: string; end: string }[];
+  extra: { id: string; name: string; start: string; end: string }[];
 }
 
 export interface RevisionCard {
@@ -98,6 +130,8 @@ export interface Missions {
   total: number;
   chestOpened: boolean;
   chestCoins: number;
+  /** Mode vacances : petits défis facultatifs. */
+  holiday?: boolean;
 }
 
 export interface Home {
@@ -107,6 +141,8 @@ export interface Home {
   dueReview: number;
   /** « Cadeau du jour » running now and not bought yet (older servers: absent). */
   gift?: HomeGift | null;
+  /** Retour de vacances (absent d'un serveur plus ancien). */
+  postcard?: Postcard | null;
 }
 
 export interface HomeGift {

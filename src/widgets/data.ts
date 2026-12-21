@@ -16,7 +16,10 @@ export interface WidgetData {
   week?: { day: string; done: boolean; frozen?: boolean; today: boolean }[];
   /** Gels de série en réserve (absent d'un ancien cache). */
   freezes?: number;
+  /** Cervelle, en tenue de vacances pendant les vacances. */
   equipped: string[];
+  /** Mode vacances (absent d'un ancien cache). */
+  holiday?: { name: string; kind: string; end: string; daysLeft: number } | null;
   missions: { done: number; total: number; chestOpened: boolean };
   stars: { total: number; end: number };
   exam: { revisionId: string; title: string; subject: string; examDate: string; daysLeft: number; mastered: number; notions: number; progress: number } | null;

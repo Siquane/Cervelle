@@ -183,8 +183,12 @@ function Serie({ d, size, style }: { d: WidgetData; size: Size; style: WidgetSty
   const th = theme(style, G.serie);
   const wide = size.width >= 230;
   const ice = d.freezes ? ` ${d.freezes} gel${d.freezes > 1 ? "s" : ""} de série.` : "";
-  const label = `Cervelle. ${d.streak} jour${d.streak > 1 ? "s" : ""} d'affilée.${ice} ${d.studiedToday ? "Tu as révisé aujourd'hui." : "Pas encore révisé aujourd'hui."}`;
-  const mascot = <SvgWidget svg={mascotSvgString(d.equipped, d.studiedToday ? "happy" : "sleep")} style={wide ? { width: 110, height: 107 } : { width: 64, height: 62 }} />;
+  // Mode vacances : Cervelle en tenue de vacances (envoyée par le serveur), la série à l'abri.
+  const holiday = d.holiday ?? null;
+  const label = holiday
+    ? `Cervelle est en vacances. Ta série de ${d.streak} jour${d.streak > 1 ? "s" : ""} est à l'abri.`
+    : `Cervelle. ${d.streak} jour${d.streak > 1 ? "s" : ""} d'affilée.${ice} ${d.studiedToday ? "Tu as révisé aujourd'hui." : "Pas encore révisé aujourd'hui."}`;
+  const mascot = <SvgWidget svg={mascotSvgString(d.equipped, d.studiedToday || holiday ? "happy" : "sleep")} style={wide ? { width: 110, height: 107 } : { width: 64, height: 62 }} />;
   const count = (
     <FlexWidget style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
       <Big e="🔥" size={wide ? 36 : 26} />
@@ -192,7 +196,7 @@ function Serie({ d, size, style }: { d: WidgetData; size: Size; style: WidgetSty
       {d.freezes ? <TextWidget text={`  ❄ ${d.freezes}`} style={{ fontSize: wide ? 18 : 14, color: th.soft, fontFamily: BOLD }} /> : null}
     </FlexWidget>
   );
-  const status = <Txt th={th} text={d.studiedToday ? "Bravo, c'est fait !" : d.streak > 0 ? "Garde le rythme !" : "C'est parti !"} size={13} color={th.soft} font={BOLD} />;
+  const status = <Txt th={th} text={holiday ? (d.studiedToday ? "Bravo, en vacances !" : "En vacances, série à l'abri") : d.studiedToday ? "Bravo, c'est fait !" : d.streak > 0 ? "Garde le rythme !" : "C'est parti !"} size={13} color={th.soft} font={BOLD} />;
   if (!wide) {
     return (
       <Frame th={th} label={label}>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, View, type ScrollViewInstance } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { errorMessage } from "../src/api/client";
@@ -11,11 +11,12 @@ import { Coin } from "../src/components/Coin";
 import { Mascot } from "../src/components/mascot/Mascot";
 import { Button, ErrorBox, Loading, T } from "../src/components/ui";
 import { useLid } from "../src/lib/lid";
-import { font, GUTTER, radius, size, space } from "../src/theme/tokens";
+import { color, font, GUTTER, radius, size, space } from "../src/theme/tokens";
 
 // « Chemin d'étoiles »: a month's path, from the bottom (start) to the top
-// (100 cases, une toutes les 5 étoiles : 500 étoiles). The scene is always night-coloured, in both themes, so its
-// colours are set here (white text on dark grounds, ink text on the cards).
+// (100 cases, une toutes les 5 étoiles : 500 étoiles). The month's scene (night sky, ocean…)
+// colours the header only, in both themes (white text on it); the path itself
+// follows the chosen theme (tokens), like every other screen.
 
 const SCENES: Record<StarPath["theme"]["id"], { bg: string; deco: string[] }> = {
   espace: { bg: "#17123F", deco: ["#6D3FD9", "#3D8BFD", "#FF8A6B"] },
@@ -24,7 +25,6 @@ const SCENES: Record<StarPath["theme"]["id"], { bg: string; deco: string[] }> = 
   nuit: { bg: "#141433", deco: ["#A98BFF", "#5AA2FF", "#FFC94D"] },
 };
 const INK = "#1F1A3D";
-const CARD = "#E8ECFF";
 const DONE = "#FFC94D";
 const RAIL = "#7C86D9";
 const ROW = 118;
@@ -80,6 +80,7 @@ export default function StarsScreen() {
   }, [p]);
 
   const scene = SCENES[p?.theme.id ?? "espace"];
+  const insets = useSafeAreaInsets();
   const steps = p ? [...p.steps].reverse() : [];
   const next = p?.steps.find((s) => !s.reached && s.reward.type !== "none");
   const square = p ? Math.min(p.steps.length, Math.floor(p.stars / (p.steps[0]?.at || 5))) : 0;
@@ -88,7 +89,8 @@ export default function StarsScreen() {
   const scrolled = useRef(false);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: scene.bg }} edges={["top", "left", "right"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["left", "right"]}>
+      <View style={{ backgroundColor: scene.bg, paddingTop: insets.top }}>
       <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: GUTTER, paddingVertical: space.sm, gap: space.sm }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Retour" hitSlop={12} onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={{ width: 44, height: 44, justifyContent: "center" }}>
           <Ionicons name="chevron-back" size={28} color="#FFFFFF" />
@@ -100,6 +102,7 @@ export default function StarsScreen() {
           <Ionicons name="information-circle" size={28} color="#FFFFFF" />
         </Pressable>
       </View>
+      </View>
 
       {stars.isLoading ? <Loading /> : null}
       {stars.error ? (
@@ -110,11 +113,14 @@ export default function StarsScreen() {
 
       {p ? (
         <ScrollView ref={scroll} contentContainerStyle={{ paddingHorizontal: GUTTER, paddingBottom: 60 }}>
-          <View style={{ backgroundColor: "rgba(255,255,255,0.1)", borderRadius: radius.lg, padding: space.md, gap: 4, marginBottom: space.lg }}>
+          {/* Le ciel du mois continue sous l'en-tête, jusqu'au résumé ; le chemin suit le thème choisi. */}
+          <View style={{ backgroundColor: scene.bg, marginHorizontal: -GUTTER, paddingHorizontal: GUTTER, paddingBottom: space.lg, borderBottomLeftRadius: 28, borderBottomRightRadius: 28, marginBottom: space.lg }}>
+          <View style={{ backgroundColor: "rgba(255,255,255,0.1)", borderRadius: radius.lg, padding: space.md, gap: 4 }}>
             <T style={{ fontFamily: font.title, fontSize: size.xl, color: "#FFFFFF" }}>⭐ {p.stars} étoile{p.stars > 1 ? "s" : ""} ce mois-ci</T>
             <T style={{ color: "#DDE3FF", fontSize: size.sm }}>
               {next ? `Case ${square} sur ${p.steps.length}. Encore ${next.at - p.stars} étoile${next.at - p.stars > 1 ? "s" : ""} pour la prochaine récompense.` : `Chemin terminé ! Ton cadeau : ${p.theme.itemName}.`} Le chemin repart de zéro le 1er du mois.
             </T>
+          </View>
           </View>
 
           {steps.map((s, i) => {
@@ -149,22 +155,22 @@ export default function StarsScreen() {
                   <View style={{ flexDirection: "row", alignItems: "center", height: 40 }} accessible accessibilityLabel={`${s.at} étoiles${s.reached ? ", atteint" : ""}`}>
                     <View style={{ width: 60, alignItems: "center", alignSelf: "stretch", justifyContent: "center" }}>
                       <View style={{ position: "absolute", top: 0, bottom: 0, width: 14, backgroundColor: s.reached ? DONE : RAIL }} />
-                      <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: s.reached ? "#FFFFFF" : CARD, borderWidth: 3, borderColor: s.reached ? DONE : RAIL }} />
+                      <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: color.card, borderWidth: 3, borderColor: s.reached ? DONE : RAIL }} />
                     </View>
-                    <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: s.reached ? DONE : "#DDE3FF" }}>{s.at}</T>
+                    <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: s.reached ? color.sunDark : color.muted }}>{s.at}</T>
                   </View>
                 ) : (
                 <View style={{ flexDirection: "row", alignItems: "center", height: ROW }}>
                   <View style={{ width: 60, alignItems: "center", alignSelf: "stretch" }}>
                     <View style={{ position: "absolute", top: 0, bottom: 0, width: 14, backgroundColor: s.reached ? DONE : RAIL }} />
-                    <View style={{ position: "absolute", top: ROW / 2 - 2, width: 22, height: 4, borderRadius: 2, backgroundColor: "#FFFFFF" }} />
+                    <View style={{ position: "absolute", top: ROW / 2 - 2, width: 22, height: 4, borderRadius: 2, backgroundColor: color.card }} />
                   </View>
-                  <View accessible accessibilityLabel={stepLabel(s)} style={{ flex: 1, flexDirection: "row", alignItems: "center", height: ROW - 18, borderRadius: radius.lg, backgroundColor: s.reached ? DONE : CARD, paddingLeft: space.lg, paddingRight: space.sm, gap: space.md }}>
+                  <View accessible accessibilityLabel={stepLabel(s)} style={{ flex: 1, flexDirection: "row", alignItems: "center", height: ROW - 18, borderRadius: radius.lg, backgroundColor: s.reached ? DONE : color.card, borderWidth: s.reached ? 0 : 1, borderColor: color.line, paddingLeft: space.lg, paddingRight: space.sm, gap: space.md }}>
                     <View style={{ flex: 1 }}>
-                      <T style={{ fontFamily: font.title, fontSize: size.xl, lineHeight: 30, color: INK }}>{s.at}</T>
-                      <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: INK }}>étoiles</T>
+                      <T style={{ fontFamily: font.title, fontSize: size.xl, lineHeight: 30, color: s.reached ? INK : color.ink }}>{s.at}</T>
+                      <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: s.reached ? INK : color.ink }}>étoiles</T>
                     </View>
-                    <View style={{ width: 96, height: 84, borderRadius: radius.md, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" }}>
+                    <View style={{ width: 96, height: 84, borderRadius: radius.md, backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E3E6EF", alignItems: "center", justifyContent: "center" }}>
                       <RewardArt step={s} item={p.theme.item} />
                       {s.result ? (
                         <View style={{ position: "absolute", top: -6, right: -6, width: 26, height: 26, borderRadius: 13, backgroundColor: "#027C3E", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#FFFFFF" }}>
@@ -180,9 +186,9 @@ export default function StarsScreen() {
           })}
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, marginTop: space.md }}>
             <View style={{ width: 60, alignItems: "center" }}>
-              <Ionicons name="flag" size={28} color={DONE} />
+              <Ionicons name="flag" size={28} color={color.sunDark} />
             </View>
-            <T style={{ color: "#FFFFFF", fontFamily: font.textBold }}>Départ</T>
+            <T style={{ color: color.ink, fontFamily: font.textBold }}>Départ</T>
           </View>
         </ScrollView>
       ) : null}

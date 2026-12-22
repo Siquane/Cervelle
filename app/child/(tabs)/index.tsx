@@ -127,6 +127,8 @@ export default function ChildHome() {
         : advent.data
           ? adventChip(advent.data, () => go("/avent"))
           : null;
+  // L'Avent et son cadeau du jour, en bleu nuit : sous « Mes leçons ».
+  const adventNews = !!news && news.bg === color.adventNight;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["left", "right"]}>
@@ -262,8 +264,8 @@ export default function ChildHome() {
             </View>
           ) : null}
 
-          {/* 2. Une seule nouvelle à la fois. */}
-          {news ? <Chip {...news} /> : null}
+          {/* 2. Une seule nouvelle à la fois. L'Avent (bleu nuit) va sous les leçons, pour ne pas couper le fil. */}
+          {news && !adventNews ? <Chip {...news} /> : null}
 
           {/* 3. Mes dernières leçons. */}
           {recent.length ? (
@@ -285,6 +287,8 @@ export default function ChildHome() {
               </View>
             </Cascade>
           ) : null}
+
+          {news && adventNews ? <Chip {...news} /> : null}
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -32,6 +32,15 @@ const ROW = 118;
 /** 0,5 → « ½ étoile », 1 → « 1 ». */
 const half = (n: number) => (n === 0.5 ? "½ étoile" : n % 1 === 0.5 ? `${Math.floor(n)} ½` : String(n));
 
+/** Les pièces données par une case (0 : pas de pièces, ou coffre pas encore ouvert). */
+const coinsOf = (step: StarPath["steps"][number]) => step.result?.coins ?? (step.reward.type === "coins" ? step.reward.coins : 0);
+
+/** Lu par le lecteur d'écran : la case, et ce qu'elle donne. */
+function stepLabel(step: StarPath["steps"][number]) {
+  const gift = step.result?.itemName ?? (coinsOf(step) ? `${coinsOf(step)} pièces` : step.reward.type === "chest" ? "un coffre surprise" : "le cadeau du mois");
+  return `${step.at} étoiles${step.reached ? ", atteint" : ""}. Cadeau : ${gift}`;
+}
+
 function RewardArt({ step, item }: { step: StarPath["steps"][number]; item: string }) {
   if (step.reward.type === "item" || step.result?.item) {
     return <Mascot size={70} accessories={[step.result?.item ?? item]} />;
@@ -40,7 +49,9 @@ function RewardArt({ step, item }: { step: StarPath["steps"][number]; item: stri
     return (
       <View style={{ alignItems: "center", gap: 4 }}>
         <Coin size={40} />
-        <T style={{ fontFamily: font.title, fontSize: size.md, color: INK }}>+{step.result?.coins ?? (step.reward.type === "coins" ? step.reward.coins : 0)}</T>
+        <T style={{ fontFamily: font.title, fontSize: size.sm, color: INK }} numberOfLines={1} adjustsFontSizeToFit>
+          +{coinsOf(step)} pièces
+        </T>
       </View>
     );
   }
@@ -148,7 +159,7 @@ export default function StarsScreen() {
                     <View style={{ position: "absolute", top: 0, bottom: 0, width: 14, backgroundColor: s.reached ? DONE : RAIL }} />
                     <View style={{ position: "absolute", top: ROW / 2 - 2, width: 22, height: 4, borderRadius: 2, backgroundColor: "#FFFFFF" }} />
                   </View>
-                  <View accessible accessibilityLabel={`${s.at} étoiles${s.reached ? ", atteint" : ""}`} style={{ flex: 1, flexDirection: "row", alignItems: "center", height: ROW - 18, borderRadius: radius.lg, backgroundColor: s.reached ? DONE : CARD, paddingLeft: space.lg, paddingRight: space.sm, gap: space.md }}>
+                  <View accessible accessibilityLabel={stepLabel(s)} style={{ flex: 1, flexDirection: "row", alignItems: "center", height: ROW - 18, borderRadius: radius.lg, backgroundColor: s.reached ? DONE : CARD, paddingLeft: space.lg, paddingRight: space.sm, gap: space.md }}>
                     <View style={{ flex: 1 }}>
                       <T style={{ fontFamily: font.title, fontSize: size.xl, lineHeight: 30, color: INK }}>{s.at}</T>
                       <T style={{ fontFamily: font.textBold, fontSize: size.sm, color: INK }}>étoiles</T>

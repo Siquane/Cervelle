@@ -155,7 +155,8 @@ export default function ChildHome() {
             </Defs>
             <Rect x="0" y="0" width={heroSize.w} height={heroSize.h} fill="url(#hero)" />
           </Svg>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+          {/* Les pastilles passent à la ligne quand elles ne tiennent pas (grande police du téléphone, gros chiffres) : jamais coupées par le bord. */}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: space.sm }}>
             {asParent ? (
               <Pressable accessibilityRole="button" accessibilityLabel="Retour à l'espace parent" hitSlop={10} onPress={() => router.back()}>
                 <Ionicons name="chevron-back" size={28} color={color.ink} />

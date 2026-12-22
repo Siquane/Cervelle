@@ -16,7 +16,7 @@ import { BottomSheet } from "../../src/components/bits";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { RevisionRow } from "../../src/components/RevisionRow";
 import { Button, Card, ErrorBox, Loading, Page, Segmented, T } from "../../src/components/ui";
-import { duration, longDate, MODE_LABEL, shortDate, whenLabel } from "../../src/lib/format";
+import { duration, longDate, MODE_LABEL, notionsLabel, shortDate, whenLabel } from "../../src/lib/format";
 import { useParentPrefs } from "../../src/state/parentPrefs";
 import { useSession } from "../../src/state/session";
 import { useParentWidget } from "../../src/widgets/useParentWidget";
@@ -111,7 +111,7 @@ export default function ParentHome() {
           ) : null}
 
           <SlideIn k={selected.id} direction={learnerDir} style={{ gap: space.lg }}>
-          <Button label="Ajouter une révision" icon="camera" onPress={() => router.push({ pathname: "/revision/new", params: { lid: selected.id } })} style={{ minHeight: 72 }} />
+          <Button label="Ajouter une leçon" icon="camera" onPress={() => router.push({ pathname: "/revision/new", params: { lid: selected.id } })} style={{ minHeight: 72 }} />
           <Button tone="white" icon="stats-chart" label={`Bilan de la semaine ${de(selected.name)}`} onPress={() => router.push("/parent/bilan")} />
 
           {overview.isLoading ? <Loading /> : null}
@@ -159,6 +159,12 @@ export default function ParentHome() {
                     </T>
                   </View>
                 ))}
+                {/* Sans cette phrase, un parent croit à une erreur quand l'enfant voit « 3 notions apprises » et ici « Maîtrisé 0 ». */}
+                {o.notions.review > 0 ? (
+                  <T v="small" style={{ flexBasis: "100%" }}>
+                    Une notion apprise revient « À revoir » après quelques jours : c'est normal. Cervelle la refait travailler pour qu'elle ne s'oublie pas.
+                  </T>
+                ) : null}
               </Card>
 
               <T v="h2">Les prochaines interros</T>
@@ -179,17 +185,17 @@ export default function ParentHome() {
                         {r.title}
                       </T>
                       <T v="small">
-                        {whenLabel(r.examDate!)} · révisé à {r.progress} %
+                        {whenLabel(r.examDate!)} · {notionsLabel(r.counts)}
                       </T>
                     </View>
                   </Card>
                 ))
               )}
 
-              <T v="h2">Révisions</T>
+              <T v="h2">Leçons</T>
               {o.revisions.length === 0 ? (
                 <T v="body" style={{ color: color.muted }}>
-                  Pas encore de révision. Prends une leçon en photo avec le bouton en haut.
+                  Pas encore de leçon. Prends-la en photo avec le bouton en haut.
                 </T>
               ) : (
                 o.revisions.map((r) => <RevisionRow key={r.id} r={r} lid={selected.id} />)

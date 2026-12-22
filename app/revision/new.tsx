@@ -58,7 +58,7 @@ export default function NewRevision() {
   const isPdf = pages[0]?.mimeType === "application/pdf";
 
   return (
-    <Page header={<TopBar title="Nouvelle révision" />}>
+    <Page header={<TopBar title="Nouvelle leçon" />}>
       <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
         <Mascot size={80} mood="wow" />
         <T v="body" style={{ flex: 1 }}>

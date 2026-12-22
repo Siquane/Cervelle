@@ -80,13 +80,14 @@ export function RevisionIcon({ icon, size: px = 56, seed = "" }: { icon: string;
 }
 
 /** Coins, streak… in a little rounded chip. */
-export function Stat({ icon, value, tint, label }: { icon: keyof typeof Ionicons.glyphMap | "coin"; value: string | number; tint: string; label: string }) {
+export function Stat({ icon, value, tint, label, word }: { icon: keyof typeof Ionicons.glyphMap | "coin"; value: string | number; tint: string; label: string; /** Petit mot visible après le chiffre (« jours », « gel »), pour qu'un enfant sache ce qu'il compte. */ word?: string }) {
   return (
     // Le compteur saute quand il change, et « +5 » s'envole quand il augmente.
     <Pop k={String(value)} scale={1.18}>
       <View style={s.stat} accessibilityLabel={`${label} : ${value}`}>
         {icon === "coin" ? <Coin /> : <Ionicons name={icon} size={20} color={tint} />}
         <Text style={[s.statText, { fontFamily: font.textBlack }]}>{value}</Text>
+        {word ? <Text style={[s.statWord, { fontFamily: font.textBold }]}>{word}</Text> : null}
       </View>
       {typeof value === "number" ? <FloatUp value={value} color={tint} /> : null}
     </Pop>
@@ -101,4 +102,5 @@ const s = themed(() => StyleSheet.create({
   grabber: { alignSelf: "center", width: 44, height: 5, borderRadius: 3, backgroundColor: color.line },
   stat: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: color.card, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 2, borderColor: color.line },
   statText: { fontSize: size.md, color: color.ink, includeFontPadding: false },
+  statWord: { fontSize: size.sm, color: color.muted, includeFontPadding: false, marginLeft: -2 },
 }));

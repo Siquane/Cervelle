@@ -5,7 +5,7 @@ import { errorMessage } from "../../../src/api/client";
 import { useAdvent, useFriends, useHome, useStars } from "../../../src/api/hooks";
 import { Mascot } from "../../../src/components/mascot/Mascot";
 import { Scene } from "../../../src/components/mascot/Scene";
-import { Tile } from "../../../src/components/Tile";
+import { BigTile, TileGrid } from "../../../src/components/BigTile";
 import { Button, Card, ErrorBox, Loading, T } from "../../../src/components/ui";
 import { useLid } from "../../../src/lib/lid";
 import { color, GUTTER, space } from "../../../src/theme/tokens";
@@ -45,12 +45,15 @@ export default function Play() {
             <Button small emoji="👕" label="Habiller Cervelle" onPress={() => go("/child/shop")} />
           </View>
         </Card>
-        {advent.data ? <Tile e="🎁" label="Calendrier de l'Avent" sub="Une révision par jour ouvre une case" onPress={() => go("/avent")} /> : null}
-        <Tile e="🌟" label="Mon chemin d'étoiles" sub={stars.data ? `${stars.data.stars} étoiles ce mois-ci` : undefined} onPress={() => go("/etoiles")} />
-        <Tile e="🏆" label="Mes badges" onPress={() => go("/badges")} />
-        <Tile e="🃏" label="Mon album de cartes" onPress={() => go("/album")} />
-        <Tile e="🗺" label="Ma carte au trésor" onPress={() => go("/carte")} />
-        <Tile e="🤝" label="Mes amis et défis" sub={news ? `${news} nouveauté${news > 1 ? "s" : ""}` : undefined} onPress={() => router.navigate({ pathname: "/child/amis", params: { lid } })} />
+        {/* De grandes tuiles plutôt qu'une longue liste : l'enfant trouve d'un coup d'œil. */}
+        <TileGrid>
+          {advent.data ? <BigTile e="🎁" label="Calendrier de l'Avent" sub="Une case par jour" onPress={() => go("/avent")} /> : null}
+          <BigTile e="🌟" label="Chemin d'étoiles" sub={stars.data ? `${stars.data.stars} étoile${stars.data.stars > 1 ? "s" : ""}` : undefined} onPress={() => go("/etoiles")} />
+          <BigTile e="🏆" label="Mes badges" onPress={() => go("/badges")} />
+          <BigTile e="🃏" label="Mon album" onPress={() => go("/album")} />
+          <BigTile e="🗺" label="Carte au trésor" onPress={() => go("/carte")} />
+          <BigTile e="🤝" label="Amis et défis" sub={news ? `${news} nouveauté${news > 1 ? "s" : ""}` : undefined} onPress={() => router.navigate({ pathname: "/child/amis", params: { lid } })} />
+        </TileGrid>
       </ScrollView>
     </SafeAreaView>
   );

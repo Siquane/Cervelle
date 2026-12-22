@@ -15,7 +15,7 @@ import { Scene } from "../../../src/components/mascot/Scene";
 import { RevisionRow } from "../../../src/components/RevisionRow";
 import { Button, Card, ErrorBox, Loading, ProgressBar, T } from "../../../src/components/ui";
 import { Emoji } from "../../../src/components/Emoji";
-import { daysUntil, untilLabel, whenLabel } from "../../../src/lib/format";
+import { daysUntil, notionsLabel, untilLabel, whenLabel } from "../../../src/lib/format";
 import { useLid } from "../../../src/lib/lid";
 import { flushOutbox, useOffline } from "../../../src/lib/offline";
 import { keepOffline } from "../../../src/lib/keepOffline";
@@ -91,11 +91,11 @@ export default function ChildHome() {
   const urgent = nextExams.find((r) => daysUntil(r.examDate!.slice(0, 10)) <= 3);
   const weakest = [...ready].sort((a, b) => a.progress - b.progress)[0];
   const today: Today | null = urgent
-    ? { kind: "exam", r: urgent, title: urgent.title, sub: `Interro ${whenLabel(urgent.examDate!)} · ${urgent.progress} % compris`, run: () => go("/quiz", { revisionId: urgent.id, mode: "express" }) }
+    ? { kind: "exam", r: urgent, title: urgent.title, sub: `Interro ${whenLabel(urgent.examDate!)} · ${notionsLabel(urgent.counts)}`, run: () => go("/quiz", { revisionId: urgent.id, mode: "express" }) }
     : dueReview > 0
       ? { kind: "review", r: null, title: `${dueReview} notion${dueReview > 1 ? "s" : ""} à revoir`, sub: "Quelques questions pour ne pas les oublier", run: () => go("/quiz", { mode: "a_revoir" }) }
       : weakest
-        ? { kind: "lesson", r: weakest, title: weakest.title, sub: `${weakest.progress} % compris`, run: () => go("/quiz", { revisionId: weakest.id, mode: "express" }) }
+        ? { kind: "lesson", r: weakest, title: weakest.title, sub: notionsLabel(weakest.counts), run: () => go("/quiz", { revisionId: weakest.id, mode: "express" }) }
         : null;
   // Les petits défis des vacances : sur ce que l'enfant sait déjà.
   const best = [...ready].sort((a, b) => b.progress - a.progress)[0];
@@ -105,7 +105,8 @@ export default function ChildHome() {
     else if (id === "minuteur") router.navigate({ pathname: "/child/minuteur", params: { lid } });
     else if (id === "journal") go("/journal");
   };
-  const recent = [...revisions].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
+  // La leçon déjà mise en avant en haut n'est pas répétée dans la liste.
+  const recent = [...revisions].filter((r) => r.id !== today?.r?.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
 
   // Une seule nouvelle à la fois, la plus utile d'abord.
   const news: NewsChip | null = gift
@@ -161,15 +162,15 @@ export default function ChildHome() {
               </Pressable>
             ) : null}
             <Pressable accessibilityRole="button" accessibilityLabel={`${learner.streak} jours d'affilée : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
-              <Stat icon="flame" tint={learner.streak ? color.flame : color.faint} value={learner.streak} label="Jours d'affilée" />
+              <Stat icon="flame" tint={learner.streak ? color.flame : color.faint} value={learner.streak} label="Jours d'affilée" word={learner.streak > 1 ? "jours" : "jour"} />
             </Pressable>
             {learner.freezes ? (
               <Pressable accessibilityRole="button" accessibilityLabel={`${learner.freezes.count} gel${learner.freezes.count > 1 ? "s" : ""} de série : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
-                <Stat icon="snow" tint={learner.freezes.count ? color.sky : color.faint} value={learner.freezes.count} label="Gels de série" />
+                <Stat icon="snow" tint={learner.freezes.count ? color.sky : color.faint} value={learner.freezes.count} label="Gels de série" word={learner.freezes.count > 1 ? "gels" : "gel"} />
               </Pressable>
             ) : null}
             <Pressable accessibilityRole="button" accessibilityLabel="Mes étoiles" hitSlop={STAT_SLOP} onPress={() => go("/etoiles")}>
-              <Stat icon="star" tint={color.star} value={stars.data?.stars ?? "…"} label="Étoiles" />
+              <Stat icon="star" tint={color.star} value={stars.data?.stars ?? "…"} label="Étoiles" word={(stars.data?.stars ?? 0) > 1 ? "étoiles" : "étoile"} />
             </Pressable>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, marginTop: space.md }}>

@@ -12,7 +12,7 @@ import { Mascot } from "../../src/components/mascot/Mascot";
 import { BossArt, bossName } from "../../src/components/Boss";
 import { SlideIn } from "../../src/components/motion";
 import { Button, Card, ErrorBox, Loading, Page, ProgressBar, Segmented, T, TopBar } from "../../src/components/ui";
-import { shortDate, whenLabel } from "../../src/lib/format";
+import { notionsLabel, shortDate, whenLabel } from "../../src/lib/format";
 import { useLid } from "../../src/lib/lid";
 import { color, font, radius, space } from "../../src/theme/tokens";
 
@@ -63,6 +63,8 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
   // What is left to learn, rather than a mark.
   const toReview = r.notions.flatMap((n): { mastery: string }[] => (n.children.length ? n.children : [n])).filter((n) => n.mastery !== "mastered").length;
   const toReviewLabel = toReview ? `${toReview} notion${toReview > 1 ? "s" : ""} à revoir` : "tout est compris";
+  const leaves = r.notions.flatMap((n): { mastery: string }[] => (n.children.length ? n.children : [n]));
+  const learned = notionsLabel({ mastered: leaves.filter((n) => n.mastery === "mastered").length, review: leaves.filter((n) => n.mastery === "review").length, new: leaves.filter((n) => n.mastery === "new").length });
   const play = (mode: QuizMode) => router.push({ pathname: "/quiz", params: { lid, revisionId: r.id, mode } });
   // « Apprends-le à papa/maman » : 5 questions de la leçon envoyées aux parents (dans Passerelle).
   const teach = useMutation({
@@ -77,11 +79,10 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
   return (
     <>
       <Card style={{ gap: space.sm }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, marginBottom: space.sm }}>
-          <View style={{ flex: 1 }}>
-            <ProgressBar value={r.progress} tint={color.teal} />
-          </View>
-          <T v="h3">{r.progress} %</T>
+        {/* Ce qui est appris, en notions : pas de pourcentage qui ressemble à une note. */}
+        <View style={{ gap: space.xs, marginBottom: space.sm }}>
+          <T v="bodyBold">{learned}</T>
+          <ProgressBar value={r.progress} tint={color.teal} />
         </View>
         {/* Un seul gros bouton : Cervelle choisit les questions (les notions à revoir d'abord). */}
         <Button emoji="⚡" label="Réviser · 5 minutes" onPress={() => play("express")} />

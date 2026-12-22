@@ -115,7 +115,7 @@ export default function ImportTimetable() {
             <T v="body" style={{ flex: 1 }}>
               Remplacer mon ancien emploi du temps
             </T>
-            <Switch value={replace} onValueChange={setReplace} trackColor={{ true: color.brand, false: color.line }} accessibilityLabel="Remplacer mon ancien emploi du temps" />
+            <Switch value={replace} onValueChange={setReplace} trackColor={{ true: color.brand, false: color.trackEdge }} accessibilityLabel="Remplacer mon ancien emploi du temps" />
           </View>
           {save.error ? <ErrorBox message={errorMessage(save.error)} /> : null}
           <Button label={`Ajouter ${kept} cours`} icon="checkmark" disabled={!kept} loading={save.isPending} onPress={() => save.mutate()} />

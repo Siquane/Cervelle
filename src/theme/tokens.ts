@@ -26,6 +26,8 @@ const light = {
   muted: "#64617F",
   faint: "#74728C",
   line: "#E3E6EF",
+  /** Contour des barres de progression et interrupteur éteint : 3:1 sur la carte, pour qu'une barre vide se voie. */
+  trackEdge: "#878BA6",
   /** Background of segmented controls and neutral chips. */
   chip: "#E8EBF3",
 
@@ -93,6 +95,7 @@ const dark: Palette = {
   muted: "#A7ACC9",
   faint: "#858CAC",
   line: "#252C47",
+  trackEdge: "#626A90",
   chip: "#1D2440",
 
   brand: "#FF6F98",

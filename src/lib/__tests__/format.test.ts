@@ -1,4 +1,4 @@
-import { de, duration, shortDate, untilLabel } from "../format";
+import { de, duration, notionsLabel, shortDate, untilLabel } from "../format";
 
 describe("format", () => {
   it("writes durations the French way", () => {
@@ -29,5 +29,15 @@ describe("untilLabel", () => {
     expect(untilLabel(end, at(2026, 12, 14, 6))).toBe("aujourd'hui 8 h");
     expect(untilLabel(end, at(2026, 12, 12, 9))).toBe("lundi 8 h");
     expect(untilLabel(at(2026, 12, 14, 20, 30).toISOString(), at(2026, 12, 14, 9))).toBe("ce soir 20 h 30");
+  });
+});
+
+describe("notionsLabel", () => {
+  it("parle des notions, jamais d'un pourcentage", () => {
+    expect(notionsLabel({ mastered: 0, review: 1, new: 2 })).toBe("3 notions à apprendre");
+    expect(notionsLabel({ mastered: 0, review: 0, new: 1 })).toBe("1 notion à apprendre");
+    expect(notionsLabel({ mastered: 1, review: 1, new: 1 })).toBe("1 notion apprise sur 3");
+    expect(notionsLabel({ mastered: 2, review: 1, new: 0 })).toBe("2 notions apprises sur 3");
+    expect(notionsLabel({ mastered: 4, review: 0, new: 0 })).toBe("Tout est appris\u00a0!");
   });
 });

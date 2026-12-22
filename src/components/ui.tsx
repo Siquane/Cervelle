@@ -199,7 +199,8 @@ export function ProgressBar({ value, tint = color.brand, track = color.line, hei
   // La barre se remplit jusqu'à sa valeur.
   const fill = useFill(pct);
   return (
-    <View style={{ height, backgroundColor: track, borderRadius: radius.pill, overflow: "hidden" }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: pct }}>
+    // Un contour à 3:1 : même vide, la barre se voit (WCAG 1.4.11).
+    <View style={{ height, backgroundColor: track, borderRadius: radius.pill, overflow: "hidden", borderWidth: 1, borderColor: color.trackEdge }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: pct }}>
       <Animated.View style={{ width: fill.interpolate({ inputRange: [0, 100], outputRange: ["0%", "100%"] }), height: "100%", backgroundColor: tint, borderRadius: radius.pill }} />
     </View>
   );

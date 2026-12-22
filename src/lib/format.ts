@@ -76,3 +76,16 @@ export function untilLabel(iso: string, now: Date = new Date()): string {
   if (gap === 1) return `demain ${hour}`;
   return `${WEEKDAYS[d.getDay()]} ${hour}`;
 }
+
+/**
+ * Ce qu'une leçon a déjà apporté, en notions et pas en pourcentage (une note
+ * n'est pas le but) : « 3 notions à apprendre », « 1 notion apprise sur 3 »,
+ * « Tout est appris ! ».
+ */
+export function notionsLabel(counts: { mastered: number; review: number; new: number }): string {
+  const total = counts.mastered + counts.review + counts.new;
+  if (!total) return "Fiches en préparation";
+  if (counts.mastered >= total) return "Tout est appris\u00a0!";
+  if (!counts.mastered) return `${total} notion${total > 1 ? "s" : ""} à apprendre`;
+  return `${counts.mastered} notion${counts.mastered > 1 ? "s" : ""} apprise${counts.mastered > 1 ? "s" : ""} sur ${total}`;
+}

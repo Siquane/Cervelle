@@ -40,7 +40,8 @@ export default function Lessons() {
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["top", "left", "right"]}>
       <ScrollView contentContainerStyle={{ padding: GUTTER, gap: space.lg, paddingBottom: space.xxl }}>
         <T v="title">Mes leçons</T>
-        <Button emoji="📷" label="Ajouter une leçon" onPress={() => go("/revision/new")} />
+        {/* Bouton blanc : le gros bouton rose Photo de la barre du bas fait déjà la même chose. Les leçons passent devant. */}
+        <Button tone="white" emoji="📷" label="Ajouter une leçon" onPress={() => go("/revision/new")} />
 
         {groups.size === 0 ? (
           <T v="body">Pas encore de leçon. Prends-en une en photo : Cervelle prépare les fiches et les quiz.</T>

@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useGoals } from "../../../src/api/hooks";
 import { GoalRow } from "../../../src/components/GoalCard";
 import { RoutineCard } from "../../../src/components/RoutineCard";
+import { BigTile, TileGrid } from "../../../src/components/BigTile";
 import { Tile } from "../../../src/components/Tile";
 import { Button, Card, T } from "../../../src/components/ui";
 import { useLid } from "../../../src/lib/lid";
@@ -37,12 +38,19 @@ export default function Me() {
           </Card>
         ) : null}
 
+        {/* Les outils de tous les jours en grandes tuiles, le reste en lignes en dessous. */}
         <View style={{ gap: space.sm }}>
           <T v="h3">Mes outils</T>
-          <Tile e="⏰" label="Minuteur" sub="Travailler concentré, puis une pause" onPress={() => tab("/child/minuteur")} />
-          <Tile e="📅" label="Mon agenda" sub="Emploi du temps et interros" onPress={() => tab("/child/agenda")} />
-          <Tile e="📝" label="Mes tâches" onPress={() => go("/todos")} />
-          <Tile e="🔁" label="Mes habitudes" onPress={() => go("/habits")} />
+          <TileGrid>
+            <BigTile e="⏰" label="Minuteur" onPress={() => tab("/child/minuteur")} />
+            <BigTile e="📅" label="Mon agenda" onPress={() => tab("/child/agenda")} />
+            <BigTile e="📝" label="Mes tâches" onPress={() => go("/todos")} />
+            <BigTile e="🔁" label="Mes habitudes" onPress={() => go("/habits")} />
+          </TileGrid>
+        </View>
+
+        <View style={{ gap: space.sm }}>
+          <T v="h3">Pour aller plus loin</T>
           <Tile e="📖" label="Mon journal" sub="Ce que j'ai appris aujourd'hui" onPress={() => go("/journal")} />
           <Tile e="🌟" label="Mon journal de fierté" sub="Ma semaine, à envoyer à mes parents" onPress={() => go("/fierte")} />
           <Tile e="💬" label="Poser une question à Cervelle" onPress={() => go("/assistant")} />

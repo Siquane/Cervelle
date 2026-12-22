@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AppState, Linking, Switch, View } from "react-native";
+import { AppState, Linking, Pressable, Switch, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { TimeField } from "../src/components/organize";
 import { Button, Card, Page, Segmented, T, TopBar } from "../src/components/ui";
@@ -7,7 +7,7 @@ import { askPermission, notificationsAllowed, useReminderPrefs } from "../src/li
 import { EVE_HOUR, type ReminderPrefs } from "../src/lib/reminders";
 import { useReading } from "../src/state/reading";
 import { useSession } from "../src/state/session";
-import { color, space, type Scheme } from "../src/theme/tokens";
+import { color, radius, space, type Scheme } from "../src/theme/tokens";
 import { setScheme, useTheme } from "../src/state/theme";
 
 type Key = "exams" | "review" | "daily" | "ready";
@@ -21,14 +21,25 @@ const ROWS: { key: Key; icon: keyof typeof Ionicons.glyphMap; title: string; tex
 
 function Row({ icon, title, text, value, onChange }: { icon: keyof typeof Ionicons.glyphMap; title: string; text: string; value: boolean; onChange: (on: boolean) => void }) {
   return (
-    <Card style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
+    // Toute la carte allume ou éteint le rappel, pas seulement le petit interrupteur.
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityLabel={title}
+      accessibilityHint={text}
+      accessibilityState={{ checked: value }}
+      onPress={() => onChange(!value)}
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: color.card, borderRadius: radius.lg, borderWidth: 2, borderColor: color.line, padding: space.lg, opacity: pressed ? 0.85 : 1 })}
+    >
       <Ionicons name={icon} size={30} color={color.brand} />
       <View style={{ flex: 1, gap: 2 }}>
         <T v="bodyBold">{title}</T>
         <T v="small">{text}</T>
       </View>
-      <Switch value={value} onValueChange={onChange} trackColor={{ true: color.brand, false: color.line }} thumbColor={color.white} accessibilityLabel={title} />
-    </Card>
+      {/* L'interrupteur montre l'état ; c'est la carte qui reçoit le toucher (pas de double bascule). */}
+      <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Switch value={value} trackColor={{ true: color.brand, false: color.trackEdge }} thumbColor={color.white} />
+      </View>
+    </Pressable>
   );
 }
 

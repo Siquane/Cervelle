@@ -87,5 +87,6 @@ export function notionsLabel(counts: { mastered: number; review: number; new: nu
   if (!total) return "Fiches en préparation";
   if (counts.mastered >= total) return "Tout est appris\u00a0!";
   if (!counts.mastered) return `${total} notion${total > 1 ? "s" : ""} à apprendre`;
-  return `${counts.mastered} notion${counts.mastered > 1 ? "s" : ""} apprise${counts.mastered > 1 ? "s" : ""} sur ${total}`;
+  // « apprise sur 3 » reste ensemble (espaces insécables) : jamais « sur 3 » seul sur sa ligne.
+  return `${counts.mastered} notion${counts.mastered > 1 ? "s" : ""} apprise${counts.mastered > 1 ? "s" : ""}\u00a0sur\u00a0${total}`;
 }

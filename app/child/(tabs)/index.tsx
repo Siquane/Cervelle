@@ -155,22 +155,22 @@ export default function ChildHome() {
             </Defs>
             <Rect x="0" y="0" width={heroSize.w} height={heroSize.h} fill="url(#hero)" />
           </Svg>
-          {/* Les pastilles passent à la ligne quand elles ne tiennent pas (grande police du téléphone, gros chiffres) : jamais coupées par le bord. */}
-          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: space.sm }}>
+          {/* Une seule ligne de pastilles : le mot est sous le chiffre (Stat), et chaque pastille peut rétrécir. */}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             {asParent ? (
               <Pressable accessibilityRole="button" accessibilityLabel="Retour à l'espace parent" hitSlop={10} onPress={() => router.back()}>
                 <Ionicons name="chevron-back" size={28} color={color.ink} />
               </Pressable>
             ) : null}
-            <Pressable accessibilityRole="button" accessibilityLabel={`${learner.streak} jours d'affilée : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
+            <Pressable accessibilityRole="button" accessibilityLabel={`${learner.streak} jours d'affilée : voir mes progrès`} hitSlop={STAT_SLOP} style={{ flexShrink: 1 }} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
               <Stat icon="flame" tint={learner.streak ? color.flame : color.faint} value={learner.streak} label="Jours d'affilée" word={learner.streak > 1 ? "jours" : "jour"} />
             </Pressable>
             {learner.freezes ? (
-              <Pressable accessibilityRole="button" accessibilityLabel={`${learner.freezes.count} gel${learner.freezes.count > 1 ? "s" : ""} de série : voir mes progrès`} hitSlop={STAT_SLOP} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
+              <Pressable accessibilityRole="button" accessibilityLabel={`${learner.freezes.count} gel${learner.freezes.count > 1 ? "s" : ""} de série : voir mes progrès`} hitSlop={STAT_SLOP} style={{ flexShrink: 1 }} onPress={() => router.navigate({ pathname: "/child/progres", params: { lid } })}>
                 <Stat icon="snow" tint={learner.freezes.count ? color.sky : color.faint} value={learner.freezes.count} label="Gels de série" word={learner.freezes.count > 1 ? "gels" : "gel"} />
               </Pressable>
             ) : null}
-            <Pressable accessibilityRole="button" accessibilityLabel="Mes étoiles" hitSlop={STAT_SLOP} onPress={() => go("/etoiles")}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Mes étoiles" hitSlop={STAT_SLOP} style={{ flexShrink: 1 }} onPress={() => go("/etoiles")}>
               <Stat icon="star" tint={color.star} value={stars.data?.stars ?? "…"} label="Étoiles" word={(stars.data?.stars ?? 0) > 1 ? "étoiles" : "étoile"} />
             </Pressable>
           </View>

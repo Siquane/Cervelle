@@ -36,8 +36,8 @@ describe("notionsLabel", () => {
   it("parle des notions, jamais d'un pourcentage", () => {
     expect(notionsLabel({ mastered: 0, review: 1, new: 2 })).toBe("3 notions à apprendre");
     expect(notionsLabel({ mastered: 0, review: 0, new: 1 })).toBe("1 notion à apprendre");
-    expect(notionsLabel({ mastered: 1, review: 1, new: 1 })).toBe("1 notion apprise sur 3");
-    expect(notionsLabel({ mastered: 2, review: 1, new: 0 })).toBe("2 notions apprises sur 3");
+    expect(notionsLabel({ mastered: 1, review: 1, new: 1 })).toBe("1 notion apprise\u00a0sur\u00a03");
+    expect(notionsLabel({ mastered: 2, review: 1, new: 0 })).toBe("2 notions apprises\u00a0sur\u00a03");
     expect(notionsLabel({ mastered: 4, review: 0, new: 0 })).toBe("Tout est appris\u00a0!");
   });
 });

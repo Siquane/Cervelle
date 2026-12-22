@@ -16,17 +16,21 @@ import { notionsLabel, shortDate, whenLabel } from "../../src/lib/format";
 import { useLid } from "../../src/lib/lid";
 import { color, font, radius, space } from "../../src/theme/tokens";
 
-function Step({ done, label, detail, onPress }: { done: boolean; label: string; detail: string; onPress: () => void }) {
+/**
+ * Une façon de réviser : son icône (une case grise ressemblait à une case à
+ * cocher qui ne fait rien), cochée en vert une fois faite. Toute la ligne l'ouvre.
+ */
+function Step({ done, icon, label, detail, onPress }: { done: boolean; icon: keyof typeof Ionicons.glyphMap; label: string; detail: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 52 }}>
-      <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: done ? color.greenFill : color.line, alignItems: "center", justifyContent: "center" }}>
-        {done ? <Ionicons name="checkmark" size={22} color={color.white} /> : null}
+    <Pressable accessibilityRole="button" accessibilityLabel={`${label}. ${detail}${done ? ". Fait" : ""}`} onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 52 }}>
+      <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: done ? color.greenFill : color.brandSoft, alignItems: "center", justifyContent: "center" }}>
+        <Ionicons name={done ? "checkmark" : icon} size={22} color={done ? color.white : color.brand} />
       </View>
       <View style={{ flex: 1 }}>
         <T v="bodyBold">{label}</T>
         <T v="small">{detail}</T>
       </View>
-      <Ionicons name="play-circle" size={40} color={color.brand} />
+      <Ionicons name="chevron-forward" size={22} color={color.muted} />
     </Pressable>
   );
 }
@@ -86,10 +90,10 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
         </View>
         {/* Un seul gros bouton : Cervelle choisit les questions (les notions à revoir d'abord). */}
         <Button emoji="⚡" label="Réviser · 5 minutes" onPress={() => play("express")} />
-        <Step done={r.steps.sheets} label="Lire mes fiches" detail={r.steps.sheets ? "Lues" : `${r.sheets.length} fiches à lire`} onPress={() => router.push({ pathname: "/revision/sheets", params: { lid, id: r.id } })} />
-        <Step done={r.steps.quizBest !== null} label="Quiz" detail={r.steps.quizBest !== null ? `Fait · ${toReviewLabel}` : "10 questions rapides"} onPress={() => play("qcm")} />
-        <Step done={false} label="Cartes mémoire" detail="Retourne la carte : tu savais ?" onPress={() => play("cartes")} />
-        <Step done={r.steps.examBest !== null} label="Interro blanche" detail={r.steps.examBest !== null ? `Faite · ${toReviewLabel}` : "15 questions, comme en classe"} onPress={() => play("interro")} />
+        <Step done={r.steps.sheets} icon="book" label="Lire mes fiches" detail={r.steps.sheets ? "Lues" : `${r.sheets.length} fiches à lire`} onPress={() => router.push({ pathname: "/revision/sheets", params: { lid, id: r.id } })} />
+        <Step done={r.steps.quizBest !== null} icon="flash" label="Quiz" detail={r.steps.quizBest !== null ? `Fait · ${toReviewLabel}` : "10 questions rapides"} onPress={() => play("qcm")} />
+        <Step done={false} icon="albums" label="Cartes mémoire" detail="Retourne la carte : tu savais ?" onPress={() => play("cartes")} />
+        <Step done={r.steps.examBest !== null} icon="school" label="Interro blanche" detail={r.steps.examBest !== null ? `Faite · ${toReviewLabel}` : "15 questions, comme en classe"} onPress={() => play("interro")} />
         {/* Les autres façons de réviser, repliées pour ne pas tout montrer d'un coup. */}
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: more }} onPress={() => setMore(!more)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 44, marginTop: space.sm }}>
           <T v="bodyBold" style={{ flex: 1, color: color.brand }}>

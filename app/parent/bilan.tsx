@@ -78,6 +78,10 @@ export default function Bilan() {
 
           <Card style={{ gap: space.md }}>
             <T v="h3">Jour par jour</T>
+            {/* Semaine vide : une phrase plutôt qu'un grand graphique blanc. */}
+            {w.perDay.every((d) => !d.minutes) ? (
+              <T v="body">Aucune révision ni minuteur cette semaine pour l'instant. Les barres apparaîtront ici jour après jour.</T>
+            ) : (
             <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, height: 120 }}>
               {w.perDay.map((d, i) => (
                 <View key={d.day} style={{ flex: 1, alignItems: "center", gap: 4 }}>
@@ -91,6 +95,7 @@ export default function Bilan() {
                 </View>
               ))}
             </View>
+            )}
             <T v="small">En minutes : révisions et minuteur.</T>
           </Card>
 

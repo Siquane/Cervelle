@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { AppState, Linking, Pressable, Switch, View } from "react-native";
+import { Alert, AppState, Linking, Pressable, Switch, View } from "react-native";
+import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { TimeField } from "../src/components/organize";
 import { Button, Card, Page, Segmented, T, TopBar } from "../src/components/ui";
@@ -91,6 +92,20 @@ export default function Reglages() {
   const dyslexia = useReading((s) => s.dyslexia);
   const theme = useTheme((s) => s.scheme);
   const setDyslexia = useReading((s) => s.setDyslexia);
+  const signOut = useSession((s) => s.signOut);
+  // Déconnecter le téléphone de l'enfant : tout en bas, et seulement après confirmation.
+  const askSignOut = () =>
+    Alert.alert("Déconnecter ce téléphone ?", "Il faudra un nouveau code de tes parents pour retrouver Cervelle ici.", [
+      { text: "Annuler", style: "cancel" },
+      {
+        text: "Déconnecter",
+        style: "destructive",
+        onPress: async () => {
+          await signOut();
+          router.replace("/auth");
+        },
+      },
+    ]);
 
   return (
     <Page header={<TopBar title="Réglages" />}>
@@ -130,6 +145,8 @@ export default function Reglages() {
           Dessins des animaux de l'album et des petites images (émojis) : Fluent Emoji, © Microsoft Corporation, licence MIT (github.com/microsoft/fluentui-emoji).
         </T>
       </Card>
+
+      {child ? <Button tone="white" icon="log-out" label="Déconnecter ce téléphone" onPress={askSignOut} /> : null}
     </Page>
   );
 }

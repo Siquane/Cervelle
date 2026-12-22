@@ -1,4 +1,5 @@
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useGoals } from "../../../src/api/hooks";
@@ -6,25 +7,31 @@ import { GoalRow } from "../../../src/components/GoalCard";
 import { RoutineCard } from "../../../src/components/RoutineCard";
 import { BigTile, TileGrid } from "../../../src/components/BigTile";
 import { Tile } from "../../../src/components/Tile";
-import { Button, Card, T } from "../../../src/components/ui";
+import { Card, T } from "../../../src/components/ui";
 import { useLid } from "../../../src/lib/lid";
-import { useSession } from "../../../src/state/session";
 import { color, GUTTER, space } from "../../../src/theme/tokens";
 
 // Moi : mes progrès, ma routine, mes objectifs, et mes outils (minuteur,
-// agenda, tâches, habitudes, journaux), puis les réglages.
+// agenda, tâches, habitudes, journaux). Réglages en haut à droite ; la
+// déconnexion du téléphone est dans les Réglages, avec une confirmation.
 
 export default function Me() {
-  const { lid, asParent } = useLid();
+  const { lid } = useLid();
   const goals = useGoals(lid);
-  const signOut = useSession((s) => s.signOut);
   const go = (pathname: string) => router.push({ pathname: pathname as never, params: { lid } });
   const tab = (pathname: string) => router.navigate({ pathname: pathname as never, params: { lid } });
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }} edges={["top", "left", "right"]}>
       <ScrollView contentContainerStyle={{ padding: GUTTER, gap: space.md, paddingBottom: space.xxl }}>
-        <T v="title">Moi</T>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <T v="title" style={{ flex: 1 }}>
+            Moi
+          </T>
+          <Pressable accessibilityRole="button" accessibilityLabel="Réglages" hitSlop={6} onPress={() => router.push("/reglages")} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: color.card, borderWidth: 1, borderColor: color.line, alignItems: "center", justifyContent: "center" }}>
+            <Ionicons name="settings-outline" size={22} color={color.ink} />
+          </Pressable>
+        </View>
         <Tile e="📈" label="Mes progrès" sub="Ce que tu as appris, tes jours de travail" onPress={() => tab("/child/progres")} />
 
         <RoutineCard lid={lid} />
@@ -57,20 +64,6 @@ export default function Me() {
           <Tile e="💡" label="Quel élève es-tu ?" onPress={() => go("/profil")} />
         </View>
 
-        <View style={{ gap: space.sm }}>
-          <Button tone="white" icon="settings" label="Réglages" onPress={() => router.push("/reglages")} />
-          {asParent ? null : (
-            <Button
-              tone="white"
-              icon="log-out"
-              label="Déconnecter ce téléphone"
-              onPress={async () => {
-                await signOut();
-                router.replace("/auth");
-              }}
-            />
-          )}
-        </View>
       </ScrollView>
     </SafeAreaView>
   );

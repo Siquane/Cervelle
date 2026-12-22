@@ -126,6 +126,12 @@ export default function ParentHome() {
                 <T v="small" style={{ alignSelf: "stretch", textAlign: "center" }}>Temps passé à réviser</T>
                 <T style={{ fontFamily: font.title, fontSize: 48, lineHeight: 58, color: color.ink }}>{duration(Math.round(shownSeconds))}</T>
                 {range === "30" ? (
+                  // Pas de flèche quand il n'y a rien à comparer (0 min avant et après).
+                  shownSeconds === 0 && o.time.changePercent === 0 ? (
+                    <T v="small" style={{ textAlign: "center" }}>
+                      Pas encore de révision ces 30 derniers jours.
+                    </T>
+                  ) : (
                   <View style={{ alignSelf: "stretch", alignItems: "center", gap: 2 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                       <Ionicons name={o.time.changePercent >= 0 ? "arrow-up" : "arrow-down"} size={18} color={o.time.changePercent >= 0 ? color.green : color.red} />
@@ -138,6 +144,7 @@ export default function ParentHome() {
                       par rapport aux 30 jours précédents
                     </T>
                   </View>
+                  )
                 ) : (
                   <T v="small">{o.time.sessionsTotal} séances en tout</T>
                 )}

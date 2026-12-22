@@ -155,8 +155,9 @@ export function Button({
   small?: boolean;
 }) {
   useFontRefresh();
-  const t = tones[tone];
   const off = disabled || loading;
+  // Désactivé : gris lisible (texte ≥ 4,5:1) plutôt que la couleur pâlie, où le blanc ne se lisait plus.
+  const t = disabled && !loading && tone !== "ghost" ? { bg: color.chip, edge: color.line, fg: color.muted } : tones[tone];
   return (
     <Pressable
       accessibilityRole="button"
@@ -165,7 +166,7 @@ export function Button({
       style={({ pressed }) => [
         styles.btn,
         small && styles.btnSmall,
-        { backgroundColor: t.bg, borderColor: t.edge, borderBottomWidth: tone === "ghost" ? 0 : pressed && !off ? 2 : 5, opacity: off && !loading ? 0.5 : 1, marginTop: pressed && !off && tone !== "ghost" ? 3 : 0 },
+        { backgroundColor: t.bg, borderColor: t.edge, borderBottomWidth: tone === "ghost" ? 0 : pressed && !off ? 2 : 5, opacity: off && !loading && tone === "ghost" ? 0.5 : 1, marginTop: pressed && !off && tone !== "ghost" ? 3 : 0 },
         // Dark theme: the pink button glows a little, like Passerelle's neon.
         tone === "brand" && !off ? { boxShadow: `0 0 16px ${color.glow}` } : null,
         style,

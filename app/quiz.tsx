@@ -45,7 +45,12 @@ function Feedback({ r, mode }: { r: AnswerResult; mode: string }) {
         <T v="h3" style={{ flex: 1, color: r.correct ? color.green : selfGraded ? color.sunDark : color.red }}>
           {r.correct ? (selfGraded ? "Super !" : "Bonne réponse !") : selfGraded ? encouragement(r.expected) : "Pas tout à fait"}
         </T>
-        {r.coins ? <T v="bodyBold" style={{ color: color.sunDark }}>+{r.coins} 🪙</T> : null}
+        {r.coins ? (
+          <View accessible accessibilityLabel={`${r.coins} pièces gagnées`} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <T v="bodyBold" style={{ color: color.sunDark }}>+{r.coins}</T>
+            <Coin size={20} />
+          </View>
+        ) : null}
       </View>
       {!r.correct && !selfGraded ? <T read v="bodyBold">Réponse : {r.expected}</T> : null}
       {r.comment ? <T read v="body">{r.comment}</T> : null}

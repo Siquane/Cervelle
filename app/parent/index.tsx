@@ -14,6 +14,7 @@ import { errorMessage } from "../../src/api/client";
 import { MasteryTag } from "../../src/components/bits";
 import { BottomSheet } from "../../src/components/bits";
 import { Mascot } from "../../src/components/mascot/Mascot";
+import { WeekBars } from "../../src/components/WeekBars";
 import { RevisionRow } from "../../src/components/RevisionRow";
 import { Button, Card, ErrorBox, Loading, Page, Segmented, T } from "../../src/components/ui";
 import { duration, longDate, MODE_LABEL, notionsLabel, shortDate, whenLabel } from "../../src/lib/format";
@@ -29,7 +30,7 @@ export default function ParentHome() {
   const { learnerId, setLearner } = useParentPrefs();
   const selected = learners.data?.find((l) => l.id === learnerId) ?? learners.data?.[0] ?? null;
   const overview = useOverview(selected?.id ?? null);
-  const [range, setRange] = useState<"total" | "30">("30");
+  const [range, setRange] = useState<"total" | "week">("week");
   const [allSessions, setAllSessions] = useState(false);
   const [orga, setOrga] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -50,8 +51,10 @@ export default function ParentHome() {
   const tint = learnerColorOf(selected?.color ?? "violet");
   const o = overview.data;
   const learnerDir = useDirection(Math.max(0, learners.data?.findIndex((l) => l.id === selected?.id) ?? 0));
+  const weeks = o?.time.weeks ?? [];
+  const thisWeek = weeks.at(-1)?.seconds ?? 0;
   // Le temps passé défile jusqu'à sa nouvelle valeur quand on change d'enfant ou de période.
-  const shownSeconds = useCountUp(o ? (range === "30" ? o.time.last30Seconds : o.time.totalSeconds) : 0);
+  const shownSeconds = useCountUp(o ? (range === "week" ? thisWeek : o.time.totalSeconds) : 0);
 
   return (
     <Page>
@@ -120,31 +123,13 @@ export default function ParentHome() {
           {o ? (
             <>
               <T v="h2">Utilisation</T>
-              <Segmented options={[{ key: "total", label: "Total" }, { key: "30", label: "30 jours" }]} value={range} onChange={setRange} tint={tint.fill} />
-              <SlideIn k={range} direction={range === "30" ? 1 : -1}>
+              <Segmented options={[{ key: "total", label: "Total" }, { key: "week", label: "Semaine" }]} value={range} onChange={setRange} tint={tint.fill} />
+              <SlideIn k={range} direction={range === "week" ? 1 : -1}>
               <Card style={{ alignItems: "center", gap: 4, paddingVertical: space.xl }}>
-                <T v="small" style={{ alignSelf: "stretch", textAlign: "center" }}>Temps passé à réviser</T>
+                <T v="small" style={{ alignSelf: "stretch", textAlign: "center" }}>{range === "week" ? "Temps passé à réviser cette semaine" : "Temps passé à réviser"}</T>
                 <T style={{ fontFamily: font.title, fontSize: 48, lineHeight: 58, color: color.ink }}>{duration(Math.round(shownSeconds))}</T>
-                {range === "30" ? (
-                  // Pas de flèche quand il n'y a rien à comparer (0 min avant et après).
-                  shownSeconds === 0 && o.time.changePercent === 0 ? (
-                    <T v="small" style={{ textAlign: "center" }}>
-                      Pas encore de révision ces 30 derniers jours.
-                    </T>
-                  ) : (
-                  <View style={{ alignSelf: "stretch", alignItems: "center", gap: 2 }}>
-                    <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                      <Ionicons name={o.time.changePercent >= 0 ? "arrow-up" : "arrow-down"} size={18} color={o.time.changePercent >= 0 ? color.green : color.red} />
-                      <T v="bodyBold" style={{ color: o.time.changePercent >= 0 ? color.green : color.red }}>
-                        {o.time.changePercent >= 0 ? "+" : "−"}
-                        {Math.abs(o.time.changePercent)} %
-                      </T>
-                    </View>
-                    <T v="small" style={{ textAlign: "center" }}>
-                      par rapport aux 30 jours précédents
-                    </T>
-                  </View>
-                  )
+                {range === "week" ? (
+                  <WeekBars weeks={weeks} tint={tint} />
                 ) : (
                   <T v="small">{o.time.sessionsTotal} séances en tout</T>
                 )}

@@ -164,7 +164,11 @@ export interface SessionResult {
 
 export interface Overview {
   learner: Learner;
-  time: { last30Seconds: number; totalSeconds: number; changePercent: number; sessionsLast30: number; sessionsTotal: number };
+  time: {
+    last30Seconds: number; totalSeconds: number; changePercent: number; sessionsLast30: number; sessionsTotal: number;
+    /** Les 6 dernières semaines (lundi à dimanche), la semaine en cours à la fin. */
+    weeks?: { monday: string; seconds: number }[];
+  };
   lastActiveAt: string | null;
   notions: { mastered: number; review: number; new: number };
   upcoming: RevisionCard[];

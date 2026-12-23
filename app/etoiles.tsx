@@ -14,7 +14,7 @@ import { useLid } from "../src/lib/lid";
 import { color, font, GUTTER, radius, size, space } from "../src/theme/tokens";
 
 // « Chemin d'étoiles »: a month's path, from the bottom (start) to the top
-// (100 cases, une toutes les 5 étoiles : 500 étoiles). The month's scene (night sky, ocean…)
+// (100 cases, une toutes les 2 étoiles : 200 étoiles). The month's scene (night sky, ocean…)
 // colours the header only, in both themes (white text on it); the path itself
 // follows the chosen theme (tokens), like every other screen.
 

@@ -206,7 +206,7 @@ export function saveScheme(next: Scheme) {
  * fill / edge: a ground for white text, and the darker line under it.
  * soft: a pale background.
  */
-type LearnerTint = { main: string; dark: string; fill: string; edge: string; soft: string };
+export type LearnerTint = { main: string; dark: string; fill: string; edge: string; soft: string };
 
 /** The colour each child picks for their profile. */
 const learnerLight: Record<string, LearnerTint> = {

@@ -175,3 +175,6 @@ export const useMental = (lid: string) =>
   useQuery({ queryKey: ["mental", lid], enabled: !!lid, gcTime: 0, queryFn: () => api.get<MentalState & { problems: MentalProblem[]; stars: number }>(`${L(lid)}/mental`) });
 export const usePride = (lid: string, week?: string) =>
   useQuery({ queryKey: ["pride", lid, week ?? ""], enabled: !!lid, queryFn: () => api.get<{ pride: Pride; stars: number }>(`${L(lid)}/pride${week ? `?week=${week}` : ""}`) });
+/** La dernière réponse de parent pas encore lue, pour l'accueil. */
+export const usePrideReply = (lid: string) =>
+  useQuery({ queryKey: ["prideReply", lid], enabled: !!lid, queryFn: () => api.get<{ unseen: { week: string; name: string } | null }>(`${L(lid)}/pride/replies/unseen`).then((r) => r.unseen) });

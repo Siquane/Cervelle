@@ -92,6 +92,8 @@ describe("safeRoute", () => {
   it("n'ouvre que les écrans prévus", () => {
     expect(safeRoute("/apprends")).toBe("/apprends");
     expect(safeRoute("/fierte")).toBe("/fierte");
+    expect(safeRoute("/fierte?week=2026-12-21")).toBe("/fierte?week=2026-12-21");
+    expect(safeRoute("/fierte?week=hier")).toBeNull();
     expect(safeRoute("/revision/ck123")).toBe("/revision/ck123");
     expect(safeRoute("/quiz?mode=express&revisionId=ck123")).toBe("/quiz?mode=express&revisionId=ck123");
     expect(safeRoute("/quiz?mode=a_revoir")).toBe("/quiz?mode=a_revoir");

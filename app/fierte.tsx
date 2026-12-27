@@ -1,23 +1,26 @@
 import { useEffect, useState } from "react";
 import { Share, View } from "react-native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, errorMessage } from "../src/api/client";
 import { learnerPath, usePride, useRefreshLearner } from "../src/api/hooks";
-import type { Pride } from "../src/api/types";
+import type { Pride, PrideReply } from "../src/api/types";
+import { Emoji } from "../src/components/Emoji";
 import { Field } from "../src/components/Field";
 import { Mascot } from "../src/components/mascot/Mascot";
 import { StarBurst } from "../src/components/motion";
 import { Button, Card, ErrorBox, Loading, Page, T, TopBar } from "../src/components/ui";
-import { longDate } from "../src/lib/format";
+import { addDays, mondayOf } from "../src/lib/dates";
+import { longDate, todayIso } from "../src/lib/format";
 import { useLid } from "../src/lib/lid";
 import { API_URL } from "../src/state/session";
 import { color, font, radius, space } from "../src/theme/tokens";
 
 // Journal de fierté : chaque dimanche, la page de la semaine (ce que
 // l'enfant a appris, ce dont il est fier, ses jours de travail). Il l'envoie
-// à ses parents et peut partager le lien (grands-parents…).
+// à ses parents et peut partager le lien (grands-parents…). Les réponses des
+// parents s'affichent sous chaque fierté.
 
 function Stat({ value, label, tint }: { value: number; label: string; tint: string }) {
   return (
@@ -30,11 +33,27 @@ function Stat({ value, label, tint }: { value: number; label: string; tint: stri
   );
 }
 
+/** La réponse d'un parent, dans une bulle sous la fierté. */
+function Reply({ r }: { r: PrideReply }) {
+  return (
+    <View accessible accessibilityLabel={`${r.name} t'a répondu : ${[r.emoji, r.text].filter(Boolean).join(" ")}`} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, backgroundColor: color.brandSoft, borderRadius: radius.md, padding: space.sm, marginLeft: space.md }}>
+      {r.emoji ? <Emoji e={r.emoji} size={32} /> : null}
+      <View style={{ flex: 1 }}>
+        <T v="small" style={{ color: color.ink }}>
+          {r.name}
+        </T>
+        {r.text ? <T v="body">{r.text}</T> : null}
+      </View>
+    </View>
+  );
+}
+
 export default function PrideScreen() {
   const { lid, asParent } = useLid();
   const qc = useQueryClient();
   const refresh = useRefreshLearner(lid);
-  const q = usePride(lid);
+  const { week } = useLocalSearchParams<{ week?: string }>();
+  const q = usePride(lid, week);
   const [message, setMessage] = useState("");
   const [stars, setStars] = useState(0);
   const p = q.data?.pride;
@@ -43,10 +62,20 @@ export default function PrideScreen() {
     if (p) setMessage(p.message);
   }, [p?.week]);
 
+  // Les réponses affichées sont lues (le serveur ignore un parent qui regarde).
+  const unread = !!p?.replies?.some((r) => !r.seen);
+  useEffect(() => {
+    if (!p || !unread || asParent) return;
+    api
+      .post<void>(`${learnerPath(lid)}/pride/replies/seen?week=${p.week}`)
+      .then(() => qc.invalidateQueries({ queryKey: ["prideReply", lid] }))
+      .catch(() => undefined);
+  }, [p?.week, unread, asParent]);
+
   const send = useMutation({
     mutationFn: () => api.post<{ pride: Pride; stars: number }>(`${learnerPath(lid)}/pride${p ? `?week=${p.week}` : ""}`, { message }),
     onSuccess: (r) => {
-      qc.setQueryData(["pride", lid, ""], { pride: r.pride, stars: q.data?.stars ?? 1 });
+      qc.setQueryData(["pride", lid, week ?? ""], { pride: r.pride, stars: q.data?.stars ?? 1 });
       if (r.stars) {
         setStars(r.stars);
         refresh();
@@ -70,6 +99,7 @@ export default function PrideScreen() {
       </Page>
     );
   }
+  const thisWeek = p.week === mondayOf(todayIso());
   const empty = !p.learned.length && !p.proud.length && !p.notions.length && p.activeDays === 0;
 
   return (
@@ -122,9 +152,14 @@ export default function PrideScreen() {
         <Card style={{ gap: space.xs }}>
           <T v="h3">Ce dont je suis fier</T>
           {p.proud.map((x) => (
-            <T key={x.day} v="body">
-              {"•"} {x.text}
-            </T>
+            <View key={x.day} style={{ gap: space.xs }}>
+              <T v="body">
+                {"•"} {x.text}
+              </T>
+              {(p.replies ?? []).filter((r) => r.day === x.day).map((r) => (
+                <Reply key={r.id} r={r} />
+              ))}
+            </View>
           ))}
         </Card>
       ) : null}
@@ -141,7 +176,7 @@ export default function PrideScreen() {
             <T v="body">« {p.message} »</T>
           </Card>
         ) : null
-      ) : (
+      ) : !thisWeek && !p.sent ? null : (
         <>
           <Field label="Un mot pour mes parents (si tu veux)" value={message} onChangeText={setMessage} multiline maxLength={400} placeholder="Cette semaine, je suis le plus fier de…" />
           <Button icon={p.sent ? "refresh" : "send"} label={p.sent ? "Mettre à jour ma page" : "Envoyer à mes parents"} loading={send.isPending} onPress={() => send.mutate()} />
@@ -158,6 +193,13 @@ export default function PrideScreen() {
         </>
       )}
       {p.sharePath ? <Button tone="white" icon="share-social" label="Partager ma page (grands-parents…)" onPress={() => share(p.sharePath!)} /> : null}
+      <Button
+        small
+        tone="white"
+        icon={thisWeek ? "chevron-back" : "calendar"}
+        label={thisWeek ? "Voir la semaine d'avant" : "Revenir à cette semaine"}
+        onPress={() => router.replace({ pathname: "/fierte", params: thisWeek ? { lid, week: addDays(p.week, -7) } : { lid } })}
+      />
       {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
       {stars ? <StarBurst k="sent" now /> : null}
     </Page>

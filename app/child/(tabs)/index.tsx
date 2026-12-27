@@ -6,7 +6,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { api, errorMessage } from "../../../src/api/client";
-import { learnerPath, useHome, useRefreshLearner, useStars, useAdvent, useAlbumPending, usePride } from "../../../src/api/hooks";
+import { learnerPath, useHome, useRefreshLearner, useStars, useAdvent, useAlbumPending, usePride, usePrideReply } from "../../../src/api/hooks";
 import type { Advent, RevisionCard } from "../../../src/api/types";
 import { RevisionIcon, Stat } from "../../../src/components/bits";
 import { Alive, Cascade, useBlink } from "../../../src/components/motion";
@@ -40,6 +40,7 @@ export default function ChildHome() {
   const advent = useAdvent(lid);
   const sunday = new Date().getDay() === 0;
   const pride = usePride(sunday ? lid : "");
+  const prideReply = usePrideReply(lid);
   const albumPending = useAlbumPending(lid);
   const teachUnseen = useQuery({ queryKey: ["teachUnseen", lid], enabled: !!lid, queryFn: () => api.get<{ unseen: number }>(`${learnerPath(lid)}/teach`).then((r) => r.unseen) });
   const home = useHome(lid);
@@ -118,6 +119,8 @@ export default function ChildHome() {
         edge: color.adventGold,
         run: () => go("/child/shop"),
       }
+    : prideReply.data
+    ? { e: "💌", label: `${prideReply.data.name} a répondu à ton journal de fierté`, bg: color.brandSoft, fg: color.ink, edge: color.brand, run: () => go("/fierte", { week: prideReply.data!.week }) }
     : teachUnseen.data
     ? { e: "🗣", label: teachUnseen.data > 1 ? "Tes parents ont répondu à tes quiz\u00a0!" : "Un parent a répondu à ton quiz\u00a0!", bg: color.skySoft, fg: color.ink, edge: color.sky, run: () => go("/apprends") }
     : albumPending.data

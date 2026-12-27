@@ -207,7 +207,7 @@ export function dailyNudge(day: Date): { title: string; body: string } {
 }
 
 // Seuls ces écrans peuvent être ouverts depuis une notification.
-const ALLOWED = /^\/(apprends|fierte|revision\/[A-Za-z0-9_-]{1,40}|quiz\?mode=(a_revoir|express(&revisionId=[A-Za-z0-9_-]{1,40})?))$/;
+const ALLOWED = /^\/(apprends|fierte(\?week=\d{4}-\d{2}-\d{2})?|revision\/[A-Za-z0-9_-]{1,40}|quiz\?mode=(a_revoir|express(&revisionId=[A-Za-z0-9_-]{1,40})?))$/;
 
 export function safeRoute(url: unknown): string | null {
   return typeof url === "string" && ALLOWED.test(url) ? url : null;

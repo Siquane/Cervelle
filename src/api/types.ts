@@ -703,6 +703,16 @@ export interface MentalState {
   goal: number;
 }
 
+/** La réponse d'un parent à une fierté (le jour = celui du journal). */
+export interface PrideReply {
+  id: string;
+  day: string;
+  name: string;
+  emoji: string;
+  text: string;
+  mine: boolean;
+  seen: boolean;
+}
 export interface Pride {
   name: string;
   week: string;
@@ -717,4 +727,5 @@ export interface Pride {
   sent: boolean;
   sharePath: string | null;
   seen: boolean;
+  replies?: PrideReply[];
 }

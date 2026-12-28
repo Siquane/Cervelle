@@ -1,4 +1,9 @@
-import { de, duration, notionsLabel, shortDate, untilLabel } from "../format";
+import { de, duration, notionsLabel, shortDate, untilLabel, hourLabel } from "../format";
+
+it("writes hours the short way", () => {
+  expect(hourLabel("08:00")).toBe("8h");
+  expect(hourLabel("16:30")).toBe("16h30");
+});
 
 describe("format", () => {
   it("writes durations the French way", () => {

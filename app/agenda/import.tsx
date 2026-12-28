@@ -10,6 +10,7 @@ import { Mascot } from "../../src/components/mascot/Mascot";
 import { Check } from "../../src/components/organize";
 import { Button, Card, ErrorBox, Page, T, TopBar } from "../../src/components/ui";
 import { WEEKDAYS } from "../../src/lib/dates";
+import { hourLabel } from "../../src/lib/format";
 import { PermissionDenied, pickPhotos, type PickedPage } from "../../src/lib/files";
 import { useLid } from "../../src/lib/lid";
 import { color, radius, space } from "../../src/theme/tokens";
@@ -44,7 +45,7 @@ export default function ImportTimetable() {
       }),
     onSuccess: (r) => {
       qc.invalidateQueries({ queryKey: keys.agenda(lid) });
-      Alert.alert("C'est fait !", `${r.created} cours ajoutés à ton agenda.`);
+      Alert.alert("C'est fait !", `${r.created} jour${r.created > 1 ? "s" : ""} ajouté${r.created > 1 ? "s" : ""} à ton agenda.`);
       router.back();
     },
   });
@@ -58,7 +59,7 @@ export default function ImportTimetable() {
           <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
             <Mascot size={80} mood="wow" />
             <T v="body" style={{ flex: 1 }}>
-              Prends ton emploi du temps en photo, bien à plat. Cervelle le lit et range tes cours dans ton agenda.
+              Prends ton emploi du temps en photo, bien à plat. Cervelle note à quelle heure tu commences et à quelle heure tu finis chaque jour.
             </T>
           </View>
           {pages.length ? (
@@ -89,28 +90,20 @@ export default function ImportTimetable() {
         </>
       ) : (
         <>
-          <T v="body">Vérifie les cours trouvés. Décoche ceux qui sont faux, tu pourras tout modifier ensuite dans l'agenda.</T>
-          {WEEKDAYS.map((name, wd) => {
-            const ofDay = slots.map((s, i) => ({ s, i })).filter(({ s }) => s.weekday === wd);
-            if (!ofDay.length) return null;
-            return (
-              <Card key={name} style={{ gap: space.sm }}>
-                <T v="h3">{name}</T>
-                {ofDay.map(({ s, i }) => (
-                  <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-                    <Check on={s.keep} label={`${s.title} ${s.start}`} onPress={() => setSlots((all) => all!.map((x, j) => (j === i ? { ...x, keep: !x.keep } : x)))} />
-                    <T v="bodyBold" style={{ width: 104, fontVariant: ["tabular-nums"] }}>
-                      {s.start} – {s.end}
-                    </T>
-                    <T v="body" numberOfLines={1} style={{ flex: 1, color: s.keep ? color.ink : color.faint }}>
-                      {s.title}
-                      {s.room ? ` · ${s.room}` : ""}
-                    </T>
-                  </View>
-                ))}
-              </Card>
-            );
-          })}
+          <T v="body">Vérifie tes heures de début et de fin. Décoche un jour s'il est faux. Tu pourras tout modifier ensuite dans l'agenda.</T>
+          <Card style={{ gap: space.md }}>
+            {slots.map((s, i) => (
+              <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+                <Check on={s.keep} label={`${WEEKDAYS[s.weekday]}, ${hourLabel(s.start)} à ${hourLabel(s.end)}`} onPress={() => setSlots((all) => all!.map((x, j) => (j === i ? { ...x, keep: !x.keep } : x)))} />
+                <T v="bodyBold" style={{ flex: 1, color: s.keep ? color.ink : color.faint }}>
+                  {WEEKDAYS[s.weekday]}
+                </T>
+                <T v="body" style={{ fontVariant: ["tabular-nums"], color: s.keep ? color.ink : color.faint }}>
+                  {hourLabel(s.start)} – {hourLabel(s.end)}
+                </T>
+              </View>
+            ))}
+          </Card>
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
             <T v="body" style={{ flex: 1 }}>
               Remplacer mon ancien emploi du temps
@@ -118,7 +111,7 @@ export default function ImportTimetable() {
             <Switch value={replace} onValueChange={setReplace} trackColor={{ true: color.brand, false: color.trackEdge }} accessibilityLabel="Remplacer mon ancien emploi du temps" />
           </View>
           {save.error ? <ErrorBox message={errorMessage(save.error)} /> : null}
-          <Button label={`Ajouter ${kept} cours`} icon="checkmark" disabled={!kept} loading={save.isPending} onPress={() => save.mutate()} />
+          <Button label={`Ajouter ${kept} jour${kept > 1 ? "s" : ""}`} icon="checkmark" disabled={!kept} loading={save.isPending} onPress={() => save.mutate()} />
           <Button tone="ghost" label="Reprendre la photo" onPress={() => setSlots(null)} />
         </>
       )}

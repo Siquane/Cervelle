@@ -1,4 +1,4 @@
-import { advance, flap, flightOpen, gapAt, newFlight, speedAt, worldAt, GROUND, RADIUS, type Flight } from "../flight";
+import { advance, flap, flightOpen, gapAt, newFlight, speedAt, worldAt, GROUND, RADIUS, STAGE, type Flight } from "../flight";
 
 const missions = (done: number, total: number, chestOpened = false) => ({ list: [], done, total, chestOpened, chestCoins: 20 });
 /** Un hasard qui se répète à l'identique. */
@@ -48,10 +48,17 @@ describe("le vol de Cervelle", () => {
     expect(new Set(f.gates.map((g) => g.id)).size).toBe(f.gates.length);
   });
 
-  it("accélère un peu, puis reste stable, et change de décor tous les 8 passages", () => {
-    expect(speedAt(10)).toBeGreaterThan(speedAt(0));
-    expect(speedAt(100)).toBe(speedAt(30));
-    expect(gapAt(100)).toBe(155);
+  it("devient plus difficile à chacun des 10 niveaux, puis reste stable", () => {
+    for (let level = 1; level <= 10; level++) {
+      const [from, to] = [(level - 1) * STAGE, level * STAGE];
+      expect(speedAt(to)).toBeGreaterThan(speedAt(from));
+      expect(gapAt(to)).toBeLessThan(gapAt(from));
+    }
+    expect(speedAt(500)).toBe(speedAt(80));
+    expect(gapAt(500)).toBe(gapAt(80));
+  });
+
+  it("change de décor à chaque niveau", () => {
     expect([0, 7, 8, 16, 24, 32].map(worldAt)).toEqual([0, 0, 1, 2, 3, 0]);
   });
 });

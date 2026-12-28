@@ -20,7 +20,7 @@ import { color, font, radius, space } from "../src/theme/tokens";
 // Journal de fierté : chaque dimanche, la page de la semaine (ce que
 // l'enfant a appris, ce dont il est fier, ses jours de travail). Il l'envoie
 // à ses parents et peut partager le lien (grands-parents…). Les réponses des
-// parents s'affichent sous chaque fierté.
+// parents s'affichent sous chaque phrase.
 
 function Stat({ value, label, tint }: { value: number; label: string; tint: string }) {
   return (
@@ -33,7 +33,7 @@ function Stat({ value, label, tint }: { value: number; label: string; tint: stri
   );
 }
 
-/** La réponse d'un parent, dans une bulle sous la fierté. */
+/** La réponse d'un parent, dans une bulle sous la phrase. */
 function Reply({ r }: { r: PrideReply }) {
   return (
     <View accessible accessibilityLabel={`${r.name} t'a répondu : ${[r.emoji, r.text].filter(Boolean).join(" ")}`} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, backgroundColor: color.brandSoft, borderRadius: radius.md, padding: space.sm, marginLeft: space.md }}>
@@ -63,7 +63,7 @@ export default function PrideScreen() {
   }, [p?.week]);
 
   // Les réponses affichées sont lues (le serveur ignore un parent qui regarde).
-  const unread = !!p?.replies?.some((r) => !r.seen);
+  const unread = [...(p?.replies ?? []), ...(p?.journalReplies ?? [])].some((r) => !r.seen);
   useEffect(() => {
     if (!p || !unread || asParent) return;
     api
@@ -114,8 +114,9 @@ export default function PrideScreen() {
 
       <View style={{ flexDirection: "row", gap: space.sm }}>
         <Stat value={p.activeDays} label={p.activeDays > 1 ? "jours de travail" : "jour de travail"} tint={color.teal} />
-        <Stat value={p.notions.length} label={p.notions.length > 1 ? "notions apprises" : "notion apprise"} tint={color.brand} />
-        <Stat value={p.minutes} label="minutes" tint={color.sky} />
+        {/* Pas de « 0 notion » ni de « 0 minute » : la page montre ce qui est fait. */}
+        {p.notions.length ? <Stat value={p.notions.length} label={p.notions.length > 1 ? "notions apprises" : "notion apprise"} tint={color.brand} /> : null}
+        {p.minutes ? <Stat value={p.minutes} label={p.minutes > 1 ? "minutes de révision" : "minute de révision"} tint={color.sky} /> : null}
       </View>
 
       {empty ? (
@@ -142,9 +143,14 @@ export default function PrideScreen() {
         <Card style={{ gap: space.xs }}>
           <T v="h3">Dans mon journal : « j'ai appris… »</T>
           {p.learned.map((x) => (
-            <T key={x.day} v="body">
-              {"•"} {x.text}
-            </T>
+            <View key={x.day} style={{ gap: space.xs }}>
+              <T v="body">
+                {"•"} {x.text}
+              </T>
+              {(p.journalReplies ?? []).filter((r) => r.day === x.day).map((r) => (
+                <Reply key={r.id} r={r} />
+              ))}
+            </View>
           ))}
         </Card>
       ) : null}

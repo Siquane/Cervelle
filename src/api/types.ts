@@ -728,4 +728,6 @@ export interface Pride {
   sharePath: string | null;
   seen: boolean;
   replies?: PrideReply[];
+  /** Réponses des parents à « j'ai appris… ». */
+  journalReplies?: PrideReply[];
 }

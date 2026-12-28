@@ -3,6 +3,9 @@ import { AppState, Platform } from "react-native";
 import { api } from "./client";
 import { retryDelay, shouldRetry } from "./retry";
 import { withOffline } from "../lib/offline";
+import { addDays, mondayOf } from "../lib/dates";
+import { todayIso } from "../lib/format";
+import { prideToAnswer } from "../lib/prideReply";
 import type { Dictation, MindMap, MentalProblem, MentalState, Pride, Mastery, Advent, AiUsageReport, Album, TreasureMap, Agenda, Badges, Goal, StarPath, Duel, Device, ExamReview, FriendRequest, Friends, Habit, Home, JournalEntry, Learner, Overview, Programme, RevisionCard, RevisionDetail, Shop, Stats, Todo, WeeklyReport, Homework, BrevetHome, BrevetSujet } from "./types";
 
 export const queryClient = new QueryClient({
@@ -175,6 +178,14 @@ export const useMental = (lid: string) =>
   useQuery({ queryKey: ["mental", lid], enabled: !!lid, gcTime: 0, queryFn: () => api.get<MentalState & { problems: MentalProblem[]; stars: number }>(`${L(lid)}/mental`) });
 export const usePride = (lid: string, week?: string) =>
   useQuery({ queryKey: ["pride", lid, week ?? ""], enabled: !!lid, queryFn: () => api.get<{ pride: Pride; stars: number }>(`${L(lid)}/pride${week ? `?week=${week}` : ""}`) });
+/** Pour l'accueil du parent : la page envoyée cette semaine (ou la semaine d'avant, lue le lundi) qui attend sa réponse. */
+export function usePrideToAnswer(lid: string) {
+  const monday = mondayOf(todayIso());
+  const now = usePride(lid, monday);
+  const before = usePride(lid, addDays(monday, -7));
+  // Les deux semaines d'abord : sinon la carte de la semaine d'avant clignote.
+  return now.data && before.data ? prideToAnswer([now.data.pride, before.data.pride]) : null;
+}
 /** La dernière réponse de parent pas encore lue, pour l'accueil. */
 export const usePrideReply = (lid: string) =>
   useQuery({ queryKey: ["prideReply", lid], enabled: !!lid, queryFn: () => api.get<{ unseen: { week: string; name: string } | null }>(`${L(lid)}/pride/replies/unseen`).then((r) => r.unseen) });

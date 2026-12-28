@@ -7,12 +7,13 @@ import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "../../src/api/client";
-import { keys, useFriendRequests, useLearners, useOverview, useQueryClient } from "../../src/api/hooks";
+import { keys, useFriendRequests, useLearners, useOverview, usePrideToAnswer, useQueryClient } from "../../src/api/hooks";
 import { LEVEL_LABEL, de } from "../../src/lib/format";
 import { freezeParentText } from "../../src/lib/freezes";
 import { errorMessage } from "../../src/api/client";
 import { MasteryTag } from "../../src/components/bits";
 import { BottomSheet } from "../../src/components/bits";
+import { Emoji } from "../../src/components/Emoji";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { WeekBars } from "../../src/components/WeekBars";
 import { RevisionRow } from "../../src/components/RevisionRow";
@@ -30,6 +31,7 @@ export default function ParentHome() {
   const { learnerId, setLearner } = useParentPrefs();
   const selected = learners.data?.find((l) => l.id === learnerId) ?? learners.data?.[0] ?? null;
   const overview = useOverview(selected?.id ?? null);
+  const pride = usePrideToAnswer(selected?.id ?? "");
   const [range, setRange] = useState<"total" | "week">("week");
   const [allSessions, setAllSessions] = useState(false);
   const [orga, setOrga] = useState(false);
@@ -115,6 +117,18 @@ export default function ParentHome() {
           ) : null}
 
           <SlideIn k={selected.id} direction={learnerDir} style={{ gap: space.lg }}>
+          {pride ? (
+            <Card onPress={() => router.push({ pathname: "/fierte", params: { lid: selected.id, week: pride.week } })} style={{ flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: color.brandSoft, borderColor: color.brand }}>
+              <Emoji e="🌟" size={40} />
+              <View style={{ flex: 1 }}>
+                <T v="bodyBold">{selected.name} t'a envoyé son journal de fierté</T>
+                <T v="small" style={{ color: color.ink }}>
+                  {pride.proud.length || pride.learned.length ? "Lis sa page et réponds-lui." : "Lis sa page."}
+                </T>
+              </View>
+              <Ionicons name="chevron-forward" size={24} color={color.brand} />
+            </Card>
+          ) : null}
           <Button label="Ajouter une leçon" icon="camera" onPress={() => router.push({ pathname: "/revision/new", params: { lid: selected.id } })} style={{ minHeight: 72 }} />
           <Button tone="white" icon="stats-chart" label={`Bilan de la semaine ${de(selected.name)}`} onPress={() => router.push("/parent/bilan")} />
 

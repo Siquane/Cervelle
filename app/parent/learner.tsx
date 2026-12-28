@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -36,8 +36,11 @@ export default function LearnerForm() {
   const members = useQuery({ queryKey: ["members"], queryFn: () => api.get<{ members: { id: string; name: string }[] }>("/members").then((r) => r.members) });
   const [memberId, setMemberId] = useState<string | null>(null);
 
+  // Once only: the list refreshing must not undo what is being typed.
+  const filled = useRef(false);
   useEffect(() => {
-    if (existing) {
+    if (existing && !filled.current) {
+      filled.current = true;
       setName(existing.name);
       setLevel(existing.level);
       setGrade(existing.grade);

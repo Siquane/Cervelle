@@ -59,10 +59,14 @@ export default function NewExam() {
           ))}
         </View>
       ) : null}
+      {pages.length < MAX_PAGES ? (
       <View style={{ flexDirection: "row", gap: space.md }}>
         <Button tone={pages.length ? "white" : "brand"} emoji="📷" label="Photo" onPress={() => add("camera")} style={{ flex: 1 }} />
         <Button tone="white" icon="images" label="Galerie" onPress={() => add("library")} style={{ flex: 1 }} />
       </View>
+      ) : (
+        <T v="small">{MAX_PAGES} photos, c'est le maximum. Retires-en une pour la remplacer.</T>
+      )}
       {ready.length ? (
         <View style={{ gap: space.sm }}>
           <T v="bodyBold">Sur quelle révision ? (facultatif)</T>

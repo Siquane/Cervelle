@@ -105,6 +105,7 @@ export default function MentalMath() {
   const refresh = useRefreshLearner(lid);
   const q = useMental(lid);
   const [phase, setPhase] = useState<"intro" | "run" | "done">("intro");
+  const [run, setRun] = useState<typeof q.data>(undefined);
   const [i, setI] = useState(0);
   const [typed, setTyped] = useState("");
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -126,19 +127,22 @@ export default function MentalMath() {
     },
   });
 
-  if (q.isLoading) return <Loading />;
-  if (q.error || !q.data) {
+  // Between two series, wait for the new questions; during one, a refresh changes nothing.
+  if (q.isLoading || (phase === "intro" && q.isFetching)) return <Loading />;
+  if (!q.data || (phase === "intro" && q.error)) {
     return (
       <Page header={<TopBar title="Calcul mental" />}>
         <ErrorBox message={errorMessage(q.error)} onRetry={() => q.refetch()} />
       </Page>
     );
   }
-  const s = q.data;
+  // The series being played is kept aside: a refresh in the middle would change its questions.
+  const s = run && phase !== "intro" ? run : q.data;
   const problems = s.problems;
   const decimals = s.level >= 7;
 
   const start = () => {
+    setRun(q.data);
     setAnswers([]);
     setI(0);
     setTyped("");
@@ -206,7 +210,7 @@ export default function MentalMath() {
               +{r.stars} étoile pour ton entraînement du jour ⭐
             </T>
           ) : null}
-          {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
+          {send.error ? <ErrorBox message={errorMessage(send.error)} onRetry={() => send.variables && send.mutate(send.variables)} /> : null}
         </Card>
         {missed.length ? (
           <Card style={{ gap: space.xs }}>
@@ -250,7 +254,7 @@ export default function MentalMath() {
         onKey={(k) => !feedback && typed.length < 8 && setTyped(k === "−" ? (typed.startsWith("−") ? typed.slice(1) : `−${typed}`) : k === "," && typed.includes(",") ? typed : typed + k)}
         onDelete={() => setTyped(typed.slice(0, -1))}
         onOk={validate}
-        okDisabled={!typed || !!feedback}
+        okDisabled={!/\d/.test(typed) || !!feedback}
       />
     </Page>
   );

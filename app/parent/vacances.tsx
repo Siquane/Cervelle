@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Alert, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, errorMessage } from "../../src/api/client";
@@ -41,7 +41,7 @@ export default function ParentHolidays() {
 
   const zone = useMutation({ mutationFn: (z: string) => api.put("/cervelle/holidays/zone", { zone: z }), onSuccess: refresh });
   const auto = useMutation({ mutationFn: (on: boolean) => api.put(`${learnerPath(lid)}/holidays/auto`, { auto: on }), onSuccess: refresh });
-  const remove = useMutation({ mutationFn: (id: string) => api.delete(`${learnerPath(lid)}/holidays/${id}`), onSuccess: refresh });
+  const remove = useMutation({ mutationFn: (id: string) => api.delete(`${learnerPath(lid)}/holidays/${id}`), onSuccess: refresh, onError: (e) => Alert.alert("Oups, ces jours ne sont pas retirés", errorMessage(e)) });
   const [start, setStart] = useState<string | null>(null);
   const [end, setEnd] = useState<string | null>(null);
   const [name, setName] = useState("");

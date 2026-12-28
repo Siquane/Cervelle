@@ -181,8 +181,8 @@ export default function RevisionScreen() {
   const [menu, setMenu] = useState(false);
 
   const retry = useMutation({ mutationFn: () => api.post(`${learnerPath(lid)}/revisions/${id}/retry`), onSuccess: () => { revision.refetch(); refresh(); }, onError: (e) => Alert.alert("Oups, la préparation n'a pas redémarré", errorMessage(e)) });
-  const remove = useMutation({ mutationFn: () => api.delete(`${learnerPath(lid)}/revisions/${id}`), onSuccess: () => { refresh(); router.back(); } });
-  const setDate = useMutation({ mutationFn: (examDate: string | null) => api.patch(`${learnerPath(lid)}/revisions/${id}`, { examDate }), onSuccess: () => { revision.refetch(); refresh(); } });
+  const remove = useMutation({ mutationFn: () => api.delete(`${learnerPath(lid)}/revisions/${id}`), onSuccess: () => refresh() });
+  const setDate = useMutation({ mutationFn: (examDate: string | null) => api.patch(`${learnerPath(lid)}/revisions/${id}`, { examDate }), onSuccess: () => { revision.refetch(); refresh(); }, onError: (e) => Alert.alert("Oups, la date n'est pas enregistrée", errorMessage(e)) });
 
   const r = revision.data;
   const menuButton = (
@@ -287,7 +287,7 @@ export default function RevisionScreen() {
           onPress={() =>
             Alert.alert("Supprimer la révision ?", "Les fiches, les questions et les progrès de cette révision seront effacés.", [
               { text: "Garder", style: "cancel" },
-              { text: "Supprimer la révision", style: "destructive", onPress: () => { setMenu(false); remove.mutate(); } },
+              { text: "Supprimer la révision", style: "destructive", onPress: () => { setMenu(false); remove.mutate(undefined, { onSuccess: () => router.back(), onError: (e) => Alert.alert("Oups, la révision n'est pas supprimée", errorMessage(e)) }); } },
             ])
           }
         />

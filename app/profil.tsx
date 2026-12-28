@@ -37,7 +37,14 @@ export default function StudyProfile() {
     },
   });
 
-  if (home.isLoading || !home.data) return <Loading />;
+  if (!home.data) {
+    if (!home.error) return <Loading />;
+    return (
+      <Page header={<TopBar title="Quel élève es-tu ?" />}>
+        <ErrorBox message={errorMessage(home.error)} onRetry={() => home.refetch()} />
+      </Page>
+    );
+  }
   const stored = home.data.learner.studyProfile;
 
   // The questionnaire.

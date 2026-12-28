@@ -12,6 +12,9 @@ jest.mock("expo-file-system", () => {
       return true;
     }
     create() {}
+    delete() {
+      mockDisk.clear();
+    }
   }
   class File {
     uri: string;
@@ -31,7 +34,7 @@ jest.mock("expo-file-system", () => {
   return { Directory, File, Paths: { document: { uri: "doc" } } };
 });
 
-import { flushOutbox, queueOffline, readOffline, useOffline, withOffline } from "../offline";
+import { clearOffline, flushOutbox, queueOffline, readOffline, useOffline, withOffline } from "../offline";
 
 const offlineError = () => new ApiError(0, "Pas de connexion au serveur.");
 
@@ -74,4 +77,27 @@ test("sends the outbox in order, keeps it while offline, drops what the server r
   });
   expect(sent).toEqual(["/a", "/c"]);
   expect(readOffline("outbox")).toEqual([]);
+});
+
+test("keeps what is queued while sending, and waits when the server is in trouble", async () => {
+  queueOffline("/a", { n: 1 });
+  await flushOutbox(async (path) => {
+    if (path === "/a") queueOffline("/late", {});
+    else throw new ApiError(500, "Oups");
+  });
+  expect(readOffline<{ path: string }[]>("outbox")?.map((p) => p.path)).toEqual(["/late"]);
+});
+
+test("forgets everything when the phone changes hands, even while sending", async () => {
+  await withOffline("home-me", async () => 1);
+  queueOffline("/a", {});
+  queueOffline("/b", {});
+  const sent: string[] = [];
+  await flushOutbox(async (path) => {
+    sent.push(path);
+    clearOffline();
+  });
+  expect(sent).toEqual(["/a"]);
+  expect(readOffline("home-me")).toBeNull();
+  expect(readOffline("outbox")).toBeNull();
 });

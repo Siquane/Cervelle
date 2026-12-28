@@ -16,10 +16,7 @@ export default function ExamScreen() {
   const qc = useQueryClient();
   const remove = useMutation({
     mutationFn: () => api.delete(`${learnerPath(lid)}/exam-reviews/${id}`),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: keys.exams(lid) });
-      router.back();
-    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.exams(lid) }),
   });
   const e = exam.data;
   const a = e?.analysis;

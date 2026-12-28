@@ -2,7 +2,7 @@ import { useParentWeeklyReminder } from "../../src/lib/notifications";
 import { SlideIn, useCountUp, useDirection } from "../../src/components/motion";
 
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Alert, Pressable, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
@@ -46,6 +46,7 @@ export default function ParentHome() {
   const decide = useMutation({
     mutationFn: (b: { id: string; yes: boolean }) => (b.yes ? api.post(`/cervelle/friend-requests/${b.id}/approve`) : api.delete(`/cervelle/friend-requests/${b.id}`)),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.friendRequests }),
+    onError: (e) => Alert.alert("Oups, ta réponse n'est pas enregistrée", errorMessage(e)),
   });
 
   const tint = learnerColorOf(selected?.color ?? "violet");

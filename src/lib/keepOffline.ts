@@ -1,7 +1,7 @@
 import { api } from "../api/client";
 import { cardsKey, learnerPath, revisionKey } from "../api/hooks";
 import type { Question, RevisionDetail } from "../api/types";
-import { hasOffline, saveOffline } from "./offline";
+import { hasOffline, isNetworkError, saveOffline } from "./offline";
 
 // Keeps every ready revision on the phone (its sheets and its memory cards),
 // in the background, one at a time. A sheet does not change once written, so
@@ -24,9 +24,9 @@ export async function keepOffline(lid: string, revisionIds: string[]) {
           const q = await api.get<{ questions: Question[] }>(`${learnerPath(lid)}/quiz?mode=cartes&revisionId=${id}`);
           saveOffline(cardsKey(lid, id), q.questions);
         }
-      } catch {
-        // No network or a revision removed meanwhile: try again next time.
-        return;
+      } catch (e) {
+        // No network: try again next time. One revision in trouble must not keep the others off the phone.
+        if (isNetworkError(e)) return;
       }
     }
   } finally {

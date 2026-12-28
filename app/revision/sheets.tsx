@@ -5,10 +5,10 @@ import { Alert, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
-import { api } from "../../src/api/client";
+import { api, errorMessage } from "../../src/api/client";
 import { learnerPath, useRefreshLearner, useRevision } from "../../src/api/hooks";
 import type { SessionResult } from "../../src/api/types";
-import { Button, Card, Loading, Page, ProgressBar, T, TopBar } from "../../src/components/ui";
+import { Button, Card, ErrorBox, Loading, Page, ProgressBar, T, TopBar } from "../../src/components/ui";
 import { useLid } from "../../src/lib/lid";
 import { isNetworkError, queueOffline } from "../../src/lib/offline";
 import { color, radius, space } from "../../src/theme/tokens";
@@ -23,7 +23,7 @@ export default function Sheets() {
   const startedAt = useRef(Date.now());
   const finish = useMutation({
     mutationFn: async (): Promise<SessionResult | null> => {
-      const body = { revisionId: id, mode: "fiches", seconds: Math.round((Date.now() - startedAt.current) / 1000) };
+      const body = { revisionId: id, mode: "fiches", seconds: Math.min(4 * 3600, Math.round((Date.now() - startedAt.current) / 1000)) };
       try {
         return await api.post<SessionResult>(`${learnerPath(lid)}/sessions`, body);
       } catch (e) {
@@ -38,12 +38,13 @@ export default function Sheets() {
       router.back();
       if (r?.session.coins) Alert.alert("Fiches lues !", `+${r.session.coins} pièces. Maintenant, teste-toi avec le quiz.`);
     },
-    onError: () => router.back(),
+    onError: (e) => Alert.alert("Oups, ta lecture n'est pas enregistrée", errorMessage(e)),
   });
 
   const sheets = revision.data?.sheets ?? [];
   const s = sheets[index];
   if (revision.isLoading) return <Loading />;
+  if (revision.error && !revision.data) return <Page header={<TopBar title="Fiches" />}><ErrorBox message={errorMessage(revision.error)} onRetry={() => revision.refetch()} /></Page>;
   if (!s) return <Page header={<TopBar title="Fiches" />}><T v="body">Pas de fiche pour cette révision. Fais le quiz pour t'entraîner.</T></Page>;
   const last = index === sheets.length - 1;
 

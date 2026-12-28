@@ -966,14 +966,17 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_chat: {
-    // Grandes oreilles de chat sur un serre-tête : l'intérieur rose et des poils.
+    // Oreilles de chat sur un bonnet doux en fourrure tigrée, bord festonné :
+    // des oreilles arrondies tournées vers l'extérieur, l'intérieur rose et duveteux.
     shapes: [
-      { kind: "path", d: "M 46 66 L 48 4 L 98 44 Z", fill: "#FF9F5A", ...st },
-      { kind: "path", d: "M 160 66 L 158 4 L 108 44 Z", fill: "#FF9F5A", ...st },
-      { kind: "path", d: "M 55 56 L 56 20 L 86 44 Z", fill: "#FFB3C9" },
-      { kind: "path", d: "M 151 56 L 150 20 L 120 44 Z", fill: "#FFB3C9" },
-      { kind: "path", d: "M 60 40 l 7 5 M 62 32 l 6 6 M 146 40 l -7 5 M 144 32 l -6 6", fill: "none", stroke: "#FFFFFF", strokeWidth: 1.4 },
-      { kind: "path", d: CAP_BAND, fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 44 54 C 36 36 32 16 38 0 C 56 6 74 16 90 30 Z", fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 162 54 C 170 36 174 16 168 0 C 150 6 132 16 116 30 Z", fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 51 44 C 46 31 44 18 47 9 C 59 15 70 22 80 31 Z", fill: "#FFB3C9" },
+      { kind: "path", d: "M 155 44 C 160 31 162 18 159 9 C 147 15 136 22 126 31 Z", fill: "#FFB3C9" },
+      { kind: "path", d: "M 54 40 l -3 -9 M 60 36 l -2 -10 M 66 34 l 0 -9 M 152 40 l 3 -9 M 146 36 l 2 -10 M 140 34 l 0 -9", fill: "none", stroke: "#FFE6EE", strokeWidth: 1.6 },
+      { kind: "path", d: "M 34 80 C 30 44 64 22 103 22 C 142 22 176 44 172 80 Q 165.9 81.2 163.2 75.4 Q 156.8 77.2 152.9 71.7 Q 146.3 74.0 141.4 68.8 Q 134.7 71.5 129.1 66.7 Q 122.3 69.9 116.2 65.4 Q 109.5 69.1 103.0 65.0 Q 96.5 69.1 89.8 65.4 Q 83.7 69.9 76.9 66.7 Q 71.3 71.5 64.6 68.8 Q 59.7 74.0 53.1 71.7 Q 49.2 77.2 42.8 75.4 Q 40.1 81.2 34.0 80.0 Z", fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 96 26 C 98 34 99 40 103 46 C 107 40 108 34 110 26 C 107 30 105 36 103 40 C 101 36 99 30 96 26 Z M 82 30 C 84 36 86 42 90 46 C 88 40 87 34 87 28 Z M 124 30 C 122 36 120 42 116 46 C 118 40 119 34 119 28 Z", fill: "#D9622B" },
+      { kind: "path", d: "M 48 60 C 54 56 60 54 66 54 C 60 58 54 60 48 62 Z M 158 60 C 152 56 146 54 140 54 C 146 58 152 60 158 62 Z", fill: "#D9622B" },
     ],
   },
   oreilles_ours: {
@@ -1024,6 +1027,16 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 160 158 C 176 160 190 150 196 136 M 168 148 C 180 146 190 136 194 124 M 176 162 C 188 158 198 148 200 136", fill: "none", stroke: "#D9622B", strokeWidth: 1.8 },
       { kind: "path", d: "M 186 168 l 3 3 M 198 156 l 4 1 M 204 140 l 4 -1 M 205 124 l 4 -2", fill: "none", stroke: "#D9622B", strokeWidth: 1.4 },
       { kind: "path", d: "M 194 86 C 196 94 196 102 194 108 M 199 96 C 201 102 202 108 201 112", fill: "none", stroke: "#D5D8E8", strokeWidth: 1.2 },
+    ],
+  },
+  queue_chat: {
+    layer: "behind",
+    fit: "translate(-4 0)",
+    // Queue de chat souple qui s'affine, rayée comme un chat tigré, et remonte en
+    // point d'interrogation sur le côté.
+    shapes: [
+      { kind: "path", d: "M 135.3 161.4 L 142.3 164.5 L 149.0 167.0 L 155.5 168.8 L 161.7 170.1 L 167.6 170.7 L 173.3 170.7 L 178.7 170.1 L 183.8 169.0 L 188.5 167.3 L 192.9 165.2 L 196.8 162.5 L 200.3 159.4 L 203.2 156.0 L 205.7 152.3 L 207.7 148.4 L 209.2 144.3 L 210.2 140.0 L 210.7 135.8 L 210.8 131.4 L 210.4 127.1 L 209.5 122.8 L 208.2 118.6 L 206.5 114.6 L 204.4 110.7 L 203.2 108.8 L 202.2 106.9 L 201.4 105.1 L 200.7 103.3 L 200.1 101.5 L 199.7 99.8 L 199.4 98.2 L 199.2 96.6 L 199.1 95.1 L 199.1 93.6 L 199.2 92.3 L 199.4 91.0 L 199.7 89.9 L 200.0 88.8 L 200.4 87.8 L 200.9 86.9 L 201.4 86.1 L 202.0 85.3 L 202.6 84.7 L 203.3 84.1 L 204.1 83.5 L 204.9 83.1 L 205.9 82.7 L 206.9 82.4 A 6.5 6.5 0 0 0 205.1 69.6 L 202.7 69.9 L 200.4 70.6 L 198.2 71.4 L 196.1 72.5 L 194.1 73.7 L 192.3 75.2 L 190.6 76.9 L 189.1 78.7 L 187.8 80.6 L 186.6 82.7 L 185.7 84.9 L 184.9 87.2 L 184.3 89.6 L 183.8 92.1 L 183.6 94.6 L 183.5 97.2 L 183.6 99.9 L 183.9 102.5 L 184.4 105.3 L 185.1 108.0 L 185.9 110.8 L 187.0 113.6 L 188.2 116.4 L 189.6 119.3 L 190.9 121.8 L 191.8 124.3 L 192.5 126.8 L 192.8 129.3 L 192.9 131.8 L 192.8 134.2 L 192.4 136.5 L 191.7 138.7 L 190.8 140.7 L 189.8 142.6 L 188.5 144.3 L 187.0 145.8 L 185.3 147.2 L 183.4 148.3 L 181.2 149.3 L 178.7 150.0 L 175.8 150.5 L 172.6 150.7 L 169.0 150.6 L 165.0 150.0 L 160.5 149.0 L 155.7 147.4 L 150.4 145.3 L 144.7 142.6 Z", fill: "#FF9F5A", ...st },
+      { kind: "path", d: "M 189.4 142.4 Q 198.9 145.5 206.1 152.5 M 192.5 131.8 Q 201.8 129.4 211.2 131.4 M 189.3 119.5 Q 195.9 113.2 204.7 110.5 M 184.0 105.4 Q 191.8 101.4 200.5 101.4 M 183.4 92.0 Q 191.6 90.9 199.5 93.7 M 187.5 80.5 Q 195.0 82.6 200.7 88.0 M 195.9 72.2 Q 201.2 77.4 203.5 84.4", fill: "none", stroke: "#D9622B", strokeWidth: 3.5 },
     ],
   },
   collier_etoile: {

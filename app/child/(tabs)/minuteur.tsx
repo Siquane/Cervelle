@@ -163,7 +163,7 @@ export default function TimerTab() {
               placeholder="Exo 3 de physique, poésie…"
               placeholderTextColor={color.faint}
               accessibilityLabel="Sur quoi tu travailles"
-              style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, paddingHorizontal: 16, fontFamily: font.textSemi, fontSize: size.md, color: color.ink }}
+              style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, paddingHorizontal: 16, fontFamily: font.textSemi, fontSize: size.md, color: color.ink }}
             />
             {openTodos.length || ready.length ? (
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>

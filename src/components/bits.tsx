@@ -30,7 +30,7 @@ export function MasteryHelp() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Pressable accessibilityRole="button" accessibilityLabel="Que veulent dire les étiquettes ?" hitSlop={10} onPress={() => setOpen(true)}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Que veulent dire les étiquettes ?" onPress={() => setOpen(true)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
         <Ionicons name="help-circle-outline" size={26} color={color.muted} />
       </Pressable>
       <BottomSheet open={open} onClose={() => setOpen(false)} title="Que veulent dire les étiquettes ?">

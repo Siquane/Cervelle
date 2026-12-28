@@ -90,7 +90,7 @@ export default function Objectifs() {
             placeholder="Ex. une sortie au cinéma"
             placeholderTextColor={color.faint}
             accessibilityLabel="La récompense"
-            style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, paddingHorizontal: 16, fontFamily: font.text, fontSize: size.md, color: color.ink }}
+            style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, paddingHorizontal: 16, fontFamily: font.text, fontSize: size.md, color: color.ink }}
           />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
             {IDEAS.map((i) => (

@@ -112,7 +112,7 @@ export default function NewRevision() {
       {send.error ? <ErrorBox message={errorMessage(send.error)} /> : null}
       <Button label="Préparer mes fiches et mes quiz" emoji="✨" disabled={!pages.length} loading={send.isPending} onPress={() => send.mutate()} />
       <T v="small" style={{ textAlign: "center" }}>
-        Ça prend environ une minute. Tu peux fermer l'écran : la révision apparaîtra quand elle sera prête.
+        Ça prend environ une minute. Tu peux fermer l'écran : la leçon apparaîtra quand elle sera prête.
       </T>
     </Page>
   );

@@ -1,4 +1,5 @@
 import type { FreezeEvent, Freezes } from "../lib/freezes";
+import type { NotionCounts } from "../lib/format";
 export type Level = "primaire" | "college" | "lycee" | "superieur" | "adulte";
 export type Mastery = "new" | "review" | "mastered";
 export type QuizMode = "qcm" | "cartes" | "interro" | "a_revoir" | "express" | "boss";
@@ -252,7 +253,7 @@ export interface ProgrammeChapter {
   notions: string[];
   /** Compétences officielles (« ce que tu sauras faire ») ; absent avec un ancien serveur. */
   competences?: string[];
-  revisions: { id: string; title: string; progress: number }[];
+  revisions: { id: string; title: string; progress: number; /** Absent tant que le serveur n'est pas à jour. */ counts?: NotionCounts }[];
   status: "todo" | "started" | "mastered";
 }
 

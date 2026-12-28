@@ -69,7 +69,7 @@ function QuestionCard({ q, lid, id }: { q: Question; lid: string; id: string }) 
             placeholderTextColor={color.faint}
             accessibilityLabel={`Ma réponse à : ${q.prompt}`}
             multiline
-            style={{ minHeight: 56, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, paddingHorizontal: 16, paddingVertical: 12, fontFamily: font.read, fontSize: readSize(size.md), color: color.ink }}
+            style={{ minHeight: 56, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, backgroundColor: color.card, paddingHorizontal: 16, paddingVertical: 12, fontFamily: font.read, fontSize: readSize(size.md), color: color.ink }}
           />
           {verdict && !verdict.correct ? (
             <T read v="body" style={{ color: color.sunDark }}>

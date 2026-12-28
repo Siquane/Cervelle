@@ -1,6 +1,6 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEffect, useRef } from "react";
-import { Alert, AppState, View } from "react-native";
+import { Alert, AppState, useWindowDimensions, View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
@@ -85,6 +85,8 @@ function useTimerWatcher(lid: string) {
 export default function ChildTabs() {
   const { lid } = useLid();
   const insets = useSafeAreaInsets();
+  // La barre grandit avec le texte du téléphone, pour que les mots ne soient pas coupés en bas.
+  const extra = Math.round(Math.max(0, useWindowDimensions().fontScale - 1) * 24);
   useTimerWatcher(lid);
   useChildNotifications(lid);
   const friends = useFriends(lid);
@@ -96,9 +98,9 @@ export default function ChildTabs() {
         headerShown: false,
         tabBarActiveTintColor: color.brand,
         tabBarInactiveTintColor: color.muted,
-        tabBarLabelStyle: { fontFamily: font.textBold, fontSize: 12 },
+        tabBarLabelStyle: { fontFamily: font.textBold, fontSize: 13 },
         // The fixed height must include the phone's navigation buttons, or the tabs slide under them.
-        tabBarStyle: { backgroundColor: color.card, borderTopColor: color.line, borderTopWidth: 2, height: 64 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 4 },
+        tabBarStyle: { backgroundColor: color.card, borderTopColor: color.line, borderTopWidth: 2, height: 64 + extra + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 4 },
         sceneStyle: { backgroundColor: color.bg },
       }}
     >

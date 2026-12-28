@@ -115,7 +115,7 @@ export default function LearnerForm() {
       <Button label="Enregistrer" icon="checkmark" loading={save.isPending} disabled={!name.trim()} onPress={() => save.mutate()} />
       {id ? <Button tone="ghost" label="Supprimer ce profil" icon="trash" onPress={() => setConfirm(true)} /> : null}
       <BottomSheet open={confirm} onClose={() => setConfirm(false)} title={`Supprimer le profil ${de(name)} ?`}>
-        <T v="body">Ses révisions, ses progrès et ses pièces seront effacés, et ses téléphones déliés. C'est définitif.</T>
+        <T v="body">Ses leçons, ses progrès et ses pièces seront effacés, et ses téléphones déliés. C'est définitif.</T>
         {remove.error ? <ErrorBox message={errorMessage(remove.error)} /> : null}
         <Button tone="danger" label="Supprimer le profil" icon="trash" loading={remove.isPending} onPress={() => remove.mutate()} />
         <Button tone="white" label="Garder le profil" onPress={() => setConfirm(false)} />

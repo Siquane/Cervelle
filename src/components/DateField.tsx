@@ -19,7 +19,7 @@ export function DateField({ label, value, onChange }: { label: string; value: st
           accessibilityRole="button"
           accessibilityLabel={`${label} : ${value ? longDate(value) : "aucune"}`}
           onPress={() => setOpen(true)}
-          style={{ flex: 1, minHeight: 54, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}
+          style={{ flex: 1, minHeight: 54, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, backgroundColor: color.card, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}
         >
           <Ionicons name="calendar" size={20} color={color.brand} />
           <T v="bodyBold" style={{ color: value ? color.ink : color.faint }}>

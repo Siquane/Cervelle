@@ -12,14 +12,9 @@ import { BottomSheet } from "../../../src/components/bits";
 import { Mascot } from "../../../src/components/mascot/Mascot";
 import { Button, KeyboardSafe, Card, ErrorBox, Loading, ProgressBar, T } from "../../../src/components/ui";
 import { duration, de } from "../../../src/lib/format";
+import { teamGoal } from "../../../src/lib/team";
 import { useLid } from "../../../src/lib/lid";
-import { color, font, GUTTER, learnerColorOf, onColor, radius, size, space } from "../../../src/theme/tokens";
-
-const PODIUM = [
-  { place: 2, height: 70, tint: "#C9CFDB" },
-  { place: 1, height: 100, tint: "#FFC23D" },
-  { place: 3, height: 50, tint: "#E8A27A" },
-];
+import { color, font, GUTTER, learnerColorOf, radius, size, space } from "../../../src/theme/tokens";
 
 export default function FriendsTab() {
   const { lid, asParent } = useLid();
@@ -106,7 +101,7 @@ export default function FriendsTab() {
     );
   }
   const f = friends.data;
-  const top = PODIUM.map((p) => ({ ...p, row: f.board[p.place - 1] })).filter((p) => p.row);
+  const team = teamGoal(f.board);
   const incoming = f.challenges.filter((c) => c.status === "pending" && !c.sentByMe);
   const others = f.challenges.filter((c) => !(c.status === "pending" && !c.sentByMe));
 
@@ -140,38 +135,27 @@ export default function FriendsTab() {
         {duels.data?.length ? <DuelsCard duels={duels.data} lid={lid} canPlay={!asParent} /> : null}
 
         <Card style={{ gap: space.md }}>
-          <T v="h3">Classement de la semaine</T>
-          {f.board.length > 1 ? (
-            <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: space.sm }}>
-              {top.map(({ place, height, tint, row }) => (
-                <Pressable key={place} accessibilityRole="button" accessibilityLabel={`${place}e : ${row!.name}, ${row!.weekMinutes} minutes`} onPress={() => !row!.me && setPicked(row!)} style={{ alignItems: "center", width: 96, gap: 4 }}>
-                  <Mascot size={place === 1 ? 64 : 52} accessories={[...row!.equipped.filter((e) => e !== "couronne"), ...(place === 1 ? ["couronne"] : [])]} />
-                  <T v="bodyBold" numberOfLines={1}>
-                    {row!.me ? "Moi" : row!.name}
-                  </T>
-                  <T v="small">{duration(row!.weekMinutes * 60)}</T>
-                  <View style={{ width: "100%", height, borderTopLeftRadius: radius.md, borderTopRightRadius: radius.md, backgroundColor: tint, alignItems: "center", paddingTop: 6 }}>
-                    <T style={{ fontFamily: font.title, fontSize: size.xl, color: onColor(tint) }}>{place}</T>
-                  </View>
-                </Pressable>
-              ))}
-            </View>
+          <T v="h3">Ensemble cette semaine</T>
+          {/* Un but commun, sans rang ni minutes à côté d'un prénom : chacun aide, personne n'est dernier. */}
+          {team.people > 1 ? (
+            <>
+              <T v="bodyBold" style={{ color: team.reached ? color.green : color.ink }}>
+                {duration(team.minutes * 60)} de travail sur {duration(team.goal * 60)}
+              </T>
+              <ProgressBar value={(team.minutes / team.goal) * 100} tint={team.reached ? color.green : color.sun} />
+              <T v="body">{team.reached ? "But atteint\u00a0! Bravo à toute l'équipe." : `Encore ${duration((team.goal - team.minutes) * 60)} à faire tous ensemble. Chaque minute compte\u00a0!`}</T>
+            </>
           ) : (
             <T v="body" style={{ color: color.muted }}>
-              Ajoute un ami avec son code : vous verrez qui travaille le plus chaque semaine.
+              Ajoute un ami avec son code : vos minutes de travail s'additionnent pour atteindre un but ensemble.
             </T>
           )}
-          {f.board.map((r, i) => {
+          {team.rows.map((r) => {
             const c = learnerColorOf(r.color);
             return (
-              <Pressable key={r.id} accessibilityRole="button" disabled={r.me} onPress={() => setPicked(r)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, paddingVertical: 4, borderRadius: radius.md, backgroundColor: r.me ? c.soft : "transparent", paddingHorizontal: r.me ? 8 : 0 }}>
-                <T v="bodyBold" style={{ width: 24, color: color.muted }}>
-                  {i + 1}
-                </T>
-                <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c.soft, alignItems: "center", justifyContent: "center" }}>
-                  <T v="bodyBold" style={{ color: c.dark }}>
-                    {r.name.slice(0, 1).toUpperCase()}
-                  </T>
+              <Pressable key={r.id} accessibilityRole="button" accessibilityLabel={r.me ? `${r.name}, moi` : `${r.name}${r.weekMinutes ? ", a travaillé cette semaine" : ""}. Encourager`} disabled={r.me} onPress={() => setPicked(r)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 52, borderRadius: radius.md, backgroundColor: r.me ? c.soft : "transparent", paddingHorizontal: r.me ? 8 : 0 }}>
+                <View style={{ width: 44, alignItems: "center" }}>
+                  <Mascot size={40} accessories={r.equipped} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <T v="bodyBold" numberOfLines={1}>
@@ -182,12 +166,12 @@ export default function FriendsTab() {
                     {r.sibling ? " · famille" : ""}
                   </T>
                 </View>
-                <T v="bodyBold" style={{ color: c.dark, fontVariant: ["tabular-nums"] }}>
-                  {duration(r.weekMinutes * 60)}
-                </T>
+                {r.weekMinutes ? <Ionicons name="checkmark-circle" size={22} color={color.green} /> : null}
+                {r.me ? null : <Ionicons name="heart-outline" size={24} color={color.brand} />}
               </Pressable>
             );
           })}
+          {team.people > 1 ? <T v="small">La coche verte : a travaillé cette semaine. Touche un prénom pour l'encourager.</T> : null}
         </Card>
 
         {others.length ? (
@@ -246,7 +230,7 @@ export default function FriendsTab() {
               autoCapitalize="characters"
               autoCorrect={false}
               accessibilityLabel="Code de ton ami"
-              style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, paddingHorizontal: 16, fontFamily: font.textBlack, fontSize: size.lg, letterSpacing: 3, color: color.ink }}
+              style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, paddingHorizontal: 16, fontFamily: font.textBlack, fontSize: size.lg, letterSpacing: 3, color: color.ink }}
             />
             <Button icon="person-add" label="Ajouter" disabled={code.length !== 6} loading={add.isPending} onPress={() => add.mutate()} />
           </View>

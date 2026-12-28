@@ -40,7 +40,7 @@ function Tile({ label, sub, metal, shape, icon, dot, onPress }: { label: string;
     <Pressable accessibilityRole="button" accessibilityLabel={`${label}, ${sub}${dot ? ", nouveau" : ""}`} onPress={onPress} style={({ pressed }) => ({ width: "33.333%", paddingHorizontal: 2, alignItems: "center", gap: 4, opacity: pressed ? 0.7 : 1 })}>
       <Medal shape={shape} metal={metal} icon={icon} size={92} dot={dot} />
       <FitLabel text={label} base={size.sm} style={{ fontFamily: font.textBold, color: color.ink }} />
-      <T v="small" numberOfLines={1} style={{ textAlign: "center", fontSize: 12 }}>
+      <T v="small" numberOfLines={1} style={{ textAlign: "center", fontSize: 13 }}>
         {sub}
       </T>
     </Pressable>

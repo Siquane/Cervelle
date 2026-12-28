@@ -30,7 +30,7 @@ function RarityTag({ rarity }: { rarity: CardRarity }) {
   const r = RARITY[rarity];
   return (
     <View style={{ alignSelf: "center", backgroundColor: r.bg, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 }}>
-      <T style={{ fontFamily: font.textBold, fontSize: 12, color: r.fg }}>{r.label}</T>
+      <T style={{ fontFamily: font.textBold, fontSize: 13, color: r.fg }}>{r.label}</T>
     </View>
   );
 }
@@ -62,11 +62,11 @@ function CardTile({ card, n, onPress }: { card: AlbumCard; n: number; onPress: (
       <Image source={CARD_IMAGES[card.id]} style={{ width: 70, height: 70, tintColor: owned ? undefined : color.faint, opacity: owned ? 1 : 0.3 }} resizeMode="contain" />
       <FitLabel text={owned ? card.name : "?"} base={13} style={{ fontFamily: font.textBold, color: owned ? color.ink : color.muted }} />
       {owned ? null : (
-        <T style={{ position: "absolute", top: 4, left: 8, fontFamily: font.textBold, fontSize: 11, color: color.muted }}>n° {n}</T>
+        <T style={{ position: "absolute", top: 4, left: 8, fontFamily: font.textBold, fontSize: 13, color: color.muted }}>n° {n}</T>
       )}
       {card.count > 1 ? (
         <View style={{ position: "absolute", top: 4, right: 4, backgroundColor: color.brandFill, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
-          <T style={{ fontFamily: font.textBold, fontSize: 11, color: color.white }}>×{card.count}</T>
+          <T style={{ fontFamily: font.textBold, fontSize: 13, color: color.white }}>×{card.count}</T>
         </View>
       ) : null}
     </Pressable>

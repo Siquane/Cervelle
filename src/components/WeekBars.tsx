@@ -29,11 +29,11 @@ export function WeekBars({ weeks, tint }: { weeks: { monday: string; seconds: nu
           const label = current ? "Cette semaine" : `Semaine du ${shortDate(w.monday)} au ${shortDate(addDays(w.monday, 6))}`;
           return (
             <View key={w.monday} accessible accessibilityLabel={`${label} : ${duration(w.seconds)}`} style={{ flex: 1, alignItems: "center", gap: 4 }}>
-              <T v="small" numberOfLines={1} style={{ fontSize: 12, fontFamily: current ? font.textBold : font.text, color: current ? color.ink : color.muted }}>
+              <T v="small" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontSize: 13, fontFamily: current ? font.textBold : font.text, color: current ? color.ink : color.muted }}>
                 {w.seconds ? duration(w.seconds) : ""}
               </T>
               <View style={{ width: "100%", height: Math.max(4, (w.seconds / max) * BAR), borderRadius: 6, backgroundColor: w.seconds ? tint.main : color.line, opacity: current || !w.seconds ? 1 : 0.55 }} />
-              <T v="small" numberOfLines={1} style={{ fontSize: 12, fontFamily: current ? font.textBold : font.text, color: current ? color.ink : color.muted }}>
+              <T v="small" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontSize: 13, fontFamily: current ? font.textBold : font.text, color: current ? color.ink : color.muted }}>
                 {shortDate(w.monday)}
               </T>
             </View>

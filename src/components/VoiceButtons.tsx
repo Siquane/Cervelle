@@ -6,7 +6,7 @@ import { speak, stopSpeaking, useSpeaking } from "../lib/voice";
 import { color } from "../theme/tokens";
 
 /** 🔊 Reads `text` aloud; touching it again stops. */
-export function SpeakButton({ id, text, size = 26 }: { id: string; text: string; size?: number }) {
+export function SpeakButton({ id, text, size = 26, tint = color.brand }: { id: string; text: string; size?: number; /** Blanc sur une carte colorée. */ tint?: string }) {
   const speaking = useSpeaking() === id;
   return (
     <Pressable
@@ -16,7 +16,7 @@ export function SpeakButton({ id, text, size = 26 }: { id: string; text: string;
       onPress={() => (speaking ? stopSpeaking() : speak(id, text))}
       style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: speaking ? color.brandSoft : "transparent" }}
     >
-      <Ionicons name={speaking ? "stop-circle" : "volume-high"} size={size} color={color.brand} />
+      <Ionicons name={speaking ? "stop-circle" : "volume-high"} size={size} color={speaking ? color.brand : tint} />
     </Pressable>
   );
 }

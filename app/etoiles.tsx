@@ -58,7 +58,7 @@ function RewardArt({ step, item }: { step: StarPath["steps"][number]; item: stri
   return (
     <View style={{ alignItems: "center", gap: 2 }}>
       <Ionicons name="gift" size={44} color="#C24F82" />
-      <T style={{ fontFamily: font.textBold, fontSize: 12, color: INK }}>Surprise</T>
+      <T style={{ fontFamily: font.textBold, fontSize: 13, color: INK }}>Surprise</T>
     </View>
   );
 }

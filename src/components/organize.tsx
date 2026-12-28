@@ -46,7 +46,7 @@ export function TimeField({ label, value, onChange }: { label: string; value: st
         accessibilityRole="button"
         accessibilityLabel={`${label} : ${value}`}
         onPress={() => setOpen(true)}
-        style={{ minHeight: 54, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}
+        style={{ minHeight: 54, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, backgroundColor: color.card, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}
       >
         <Ionicons name="time" size={20} color={color.brand} />
         <T v="bodyBold">{value}</T>
@@ -82,7 +82,7 @@ export function DayPicker({ value, onChange, multi = true }: { value: number[]; 
   const letters = ["L", "M", "M", "J", "V", "S", "D"];
   const names = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
   return (
-    <View style={{ flexDirection: "row", gap: space.xs, justifyContent: "space-between" }}>
+    <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
       {letters.map((l, i) => {
         const on = value.includes(i);
         return (
@@ -92,11 +92,14 @@ export function DayPicker({ value, onChange, multi = true }: { value: number[]; 
             accessibilityState={multi ? { checked: on } : { selected: on }}
             accessibilityLabel={names[i]}
             onPress={() => onChange(multi ? (on ? value.filter((d) => d !== i) : [...value, i].sort()) : [i])}
-            style={{ width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: on ? color.brandFill : color.card, borderWidth: 2, borderColor: on ? color.brandEdge : color.line }}
+            // Toute la largeur du jour répond au doigt, pas seulement le rond.
+            style={{ flex: 1, minHeight: 46, alignItems: "center", justifyContent: "center" }}
           >
-            <T v="bodyBold" style={{ color: on ? color.white : color.ink }}>
-              {l}
-            </T>
+            <View style={{ width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: on ? color.brandFill : color.card, borderWidth: 2, borderColor: on ? color.brandEdge : color.trackEdge }}>
+              <T v="bodyBold" style={{ color: on ? color.white : color.ink }}>
+                {l}
+              </T>
+            </View>
           </Pressable>
         );
       })}

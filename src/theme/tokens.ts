@@ -26,7 +26,7 @@ const light = {
   muted: "#64617F",
   faint: "#74728C",
   line: "#E3E6EF",
-  /** Contour des barres de progression et interrupteur éteint : 3:1 sur la carte, pour qu'une barre vide se voie. */
+  /** Contour des barres de progression et interrupteur éteint : 3:1 sur la carte, pour qu'une barre vide se voie. Aussi le bord des champs à remplir. */
   trackEdge: "#878BA6",
   /** Background of segmented controls and neutral chips. */
   chip: "#E8EBF3",
@@ -99,23 +99,24 @@ const dark: Palette = {
   chip: "#1D2440",
 
   brand: "#FF6F98",
-  brandDark: "#B8345E",
+  // Sur fond nuit, la teinte lisible est la claire : les « Dark » servent au texte.
+  brandDark: "#FF6F98",
   brandSoft: "#3A1830",
   brandBrain: "#FF8FB1",
 
   teal: "#2ED3C0",
-  tealDark: "#12907F",
+  tealDark: "#2ED3C0",
   tealSoft: "#0F3333",
   sun: "#FFC94D",
   sunDark: "#BD8E30",
   sunSoft: "#372C12",
   sky: "#5AA2FF",
-  skyDark: "#2C6FD0",
+  skyDark: "#5AA2FF",
   skySoft: "#132649",
   green: "#3DD486",
   greenSoft: "#103425",
   red: "#FF5C6C",
-  redDark: "#C23845",
+  redDark: "#FF5C6C",
   redSoft: "#3D1621",
   violet: "#A98BFF",
   violetSoft: "#272052",

@@ -69,7 +69,7 @@ export default function Journal() {
               style={{ alignItems: "center", gap: 2, padding: 6, borderRadius: radius.md, backgroundColor: mood === m.v ? color.brandSoft : "transparent" }}
             >
               <T style={{ fontSize: 34, lineHeight: 42 }}>{m.emoji}</T>
-              <T v="small" style={{ fontSize: 12 }}>
+              <T v="small" style={{ fontSize: 13 }}>
                 {m.label}
               </T>
             </Pressable>

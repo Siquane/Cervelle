@@ -103,7 +103,7 @@ export default function Assistant() {
             accessibilityLabel="Ta question"
             multiline
             maxLength={2000}
-            style={{ flex: 1, minHeight: 52, maxHeight: 140, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, fontFamily: font.textSemi, fontSize: size.md, color: color.ink }}
+            style={{ flex: 1, minHeight: 52, maxHeight: 140, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, backgroundColor: color.card, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, fontFamily: font.textSemi, fontSize: size.md, color: color.ink }}
           />
           <Pressable accessibilityRole="button" accessibilityLabel="Envoyer" disabled={!text.trim() || ask.isPending} onPress={() => send(text)} style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: text.trim() ? color.brandFill : color.line, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="send" size={22} color={color.white} />

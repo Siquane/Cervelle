@@ -4,6 +4,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { color, font, GUTTER, onColor, radius, reading, size, space, themed } from "../theme/tokens";
+import { notionsLabel, type NotionCounts } from "../lib/format";
 import { WAKE_MESSAGES } from "../lib/wakeMessages";
 import { useFontRefresh } from "../state/reading";
 import { Coin } from "./Coin";
@@ -56,9 +57,11 @@ export function T({ v = "body", read = false, style, children, ...rest }: TextPr
   // Une ligne trop basse pour la taille du texte coupe le haut des lettres et
   // des illustrations (émojis en 1,15 × la taille) : jamais moins de 1,3 ×.
   const lineHeight = Math.max(flat.lineHeight ?? 0, lineFor(fontSize));
+  // Un titre s'annonce comme un titre au lecteur d'écran (sauf une question ou une fiche : c'est du texte à lire).
+  const heading = !read && (v === "title" || v === "h2" || v === "h3");
   // Emojis become 3D images (Emoji.tsx), at the size of the letters.
   return (
-    <RNText {...rest} style={[flat, { lineHeight }]}>
+    <RNText accessibilityRole={heading ? "header" : undefined} {...rest} style={[flat, { lineHeight }]}>
       {withEmojis(children, fontSize)}
     </RNText>
   );
@@ -111,7 +114,7 @@ export function TopBar({ title, right, onBack }: { title?: string; right?: React
       >
         <Ionicons name="chevron-back" size={26} color={color.ink} />
       </Pressable>
-      <T v="h3" numberOfLines={1} style={{ flex: 1, textAlign: "center" }}>
+      <T v="h3" numberOfLines={2} style={{ flex: 1, textAlign: "center" }}>
         {title ?? ""}
       </T>
       <View style={{ minWidth: 44, alignItems: "flex-end" }}>{right}</View>
@@ -203,6 +206,28 @@ export function ProgressBar({ value, tint = color.brand, track = color.line, hei
     // Un contour à 3:1 : même vide, la barre se voit (WCAG 1.4.11).
     <View style={{ height, backgroundColor: track, borderRadius: radius.pill, overflow: "hidden", borderWidth: 1, borderColor: color.trackEdge }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: pct }}>
       <Animated.View style={{ width: fill.interpolate({ inputRange: [0, 100], outputRange: ["0%", "100%"] }), height: "100%", backgroundColor: tint, borderRadius: radius.pill }} />
+    </View>
+  );
+}
+
+/** Au-delà, les parts seraient trop fines pour se compter : une barre pleine de la même proportion. */
+const MAX_PARTS = 12;
+
+/** Une leçon : une part par notion, remplie quand elle est apprise. Dit la même chose que `notionsLabel`. */
+export function NotionsBar({ counts, height = 8 }: { counts: NotionCounts; height?: number }) {
+  const total = counts.mastered + counts.review + counts.new;
+  if (!total) return null;
+  return (
+    <View accessible accessibilityLabel={notionsLabel(counts)}>
+      {total > MAX_PARTS ? (
+        <ProgressBar value={(counts.mastered / total) * 100} tint={color.teal} height={height} />
+      ) : (
+        <View style={{ flexDirection: "row", gap: 4 }}>
+          {Array.from({ length: total }, (_, i) => (
+            <View key={i} style={{ flex: 1, height, borderRadius: radius.pill, borderWidth: 1, borderColor: i < counts.mastered ? color.teal : color.trackEdge, backgroundColor: i < counts.mastered ? color.teal : color.line }} />
+          ))}
+        </View>
+      )}
     </View>
   );
 }

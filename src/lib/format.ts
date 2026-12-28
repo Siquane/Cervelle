@@ -18,6 +18,12 @@ export function duration(seconds: number): string {
   return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`;
 }
 
+/** « 8h », « 16h30 » from « 08:00 », « 16:30 ». */
+export function hourLabel(hhmm: string): string {
+  const [h, m] = hhmm.split(":");
+  return `${Number(h)}h${m === "00" ? "" : m}`;
+}
+
 /** Days from today to a « YYYY-MM-DD » date (0 = today). */
 export function daysUntil(day: string): number {
   const today = new Date();

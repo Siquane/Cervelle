@@ -36,8 +36,8 @@ export interface Learner {
 export type HolidayKind = "toussaint" | "noel" | "hiver" | "printemps" | "ete" | "pont" | "autre";
 
 export interface LearnerHoliday {
-  /** Vacances en cours : la série est à l'abri, Cervelle porte `wear`. */
-  current: { name: string; kind: HolidayKind; start: string; end: string; daysLeft: number; wear: string[] } | null;
+  /** Vacances en cours : la série est à l'abri, Cervelle porte `wear`. `outfitOn` : faux si l'enfant a enlevé la tenue de vacances (`outfit`). */
+  current: { name: string; kind: HolidayKind; start: string; end: string; daysLeft: number; wear: string[]; outfit?: string[]; outfitOn?: boolean } | null;
   /** Vacances qui commencent dans 3 jours au plus. */
   soon: { name: string; start: string; end: string; inDays: number } | null;
   /** Vacances finies depuis 3 jours au plus. */

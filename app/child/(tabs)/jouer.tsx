@@ -7,6 +7,7 @@ import { Mascot } from "../../../src/components/mascot/Mascot";
 import { Scene } from "../../../src/components/mascot/Scene";
 import { BigTile, TileGrid } from "../../../src/components/BigTile";
 import { Button, Card, ErrorBox, Loading, T } from "../../../src/components/ui";
+import { flightOpen } from "../../../src/lib/flight";
 import { useLid } from "../../../src/lib/lid";
 import { color, GUTTER, space } from "../../../src/theme/tokens";
 
@@ -14,7 +15,7 @@ import { color, GUTTER, space } from "../../../src/theme/tokens";
 // Cervelle, étoiles, badges, album, carte au trésor, Avent en saison, amis).
 
 export default function Play() {
-  const { lid } = useLid();
+  const { lid, asParent } = useLid();
   const home = useHome(lid);
   const stars = useStars(lid);
   const advent = useAdvent(lid);
@@ -29,7 +30,9 @@ export default function Play() {
       </SafeAreaView>
     );
   }
-  const { learner } = home.data;
+  const { learner, missions } = home.data;
+  // Le mini-jeu : la pause, quand les missions du jour sont finies.
+  const canFly = asParent || flightOpen(missions);
   const news = (friends.data?.cheers.length ?? 0) + (friends.data?.challenges.filter((c) => c.status === "pending" && !c.sentByMe).length ?? 0);
 
   return (
@@ -48,6 +51,7 @@ export default function Play() {
         {/* De grandes tuiles plutôt qu'une longue liste : l'enfant trouve d'un coup d'œil. */}
         <TileGrid>
           {advent.data ? <BigTile e="🎁" label="Calendrier de l'Avent" sub="Une case par jour" onPress={() => go("/avent")} /> : null}
+          <BigTile e="🚀" label="Le vol de Cervelle" sub={canFly ? "Le jeu est ouvert\u00a0!" : `Après tes ${missions.holiday ? "défis" : "missions"} : ${missions.done}/${missions.total}`} onPress={() => go("/vol")} />
           <BigTile e="🌟" label="Chemin d'étoiles" sub={stars.data ? `${stars.data.stars} étoile${stars.data.stars > 1 ? "s" : ""}` : undefined} onPress={() => go("/etoiles")} />
           <BigTile e="🏆" label="Mes badges" onPress={() => go("/badges")} />
           <BigTile e="🃏" label="Mon album" onPress={() => go("/album")} />

@@ -16,6 +16,7 @@ import { RevisionRow } from "../../../src/components/RevisionRow";
 import { Button, Card, ErrorBox, Loading, ProgressBar, T } from "../../../src/components/ui";
 import { Emoji } from "../../../src/components/Emoji";
 import { daysUntil, notionsLabel, untilLabel, whenLabel } from "../../../src/lib/format";
+import { flightOpen } from "../../../src/lib/flight";
 import { useLid } from "../../../src/lib/lid";
 import { flushOutbox, useOffline } from "../../../src/lib/offline";
 import { keepOffline } from "../../../src/lib/keepOffline";
@@ -257,6 +258,11 @@ export default function ChildHome() {
               </Card>
             )}
           </Cascade>
+
+          {/* Tout est fait : le mini-jeu est ouvert, pour souffler. */}
+          {!asParent && flightOpen(missions) ? (
+            <Chip e="🚀" label={"Tu as tout fait\u00a0! Viens jouer."} bg={color.tealSoft} fg={color.ink} edge={color.teal} run={() => go("/vol")} />
+          ) : null}
 
           {offline ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, backgroundColor: color.skySoft, borderRadius: radius.md, padding: space.md }}>

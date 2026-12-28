@@ -166,7 +166,7 @@ const NONE_LABEL: Partial<Record<Rayon, string>> = {
 };
 
 /** First tile of a shelf: « Aucun » takes off what Cervelle wears there, in one touch. */
-function NoneTile({ label, on, disabled, onPress, tileW, iconH }: { label: string; on: boolean; disabled: boolean; onPress: () => void; tileW: number; iconH: number }) {
+function NoneTile({ label, on, disabled, onPress, tileW, decor }: { label: string; on: boolean; disabled: boolean; onPress: () => void; tileW: number; decor: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -181,8 +181,9 @@ function NoneTile({ label, on, disabled, onPress, tileW, iconH }: { label: strin
           <Ionicons name="checkmark" size={14} color={color.white} />
         </View>
       ) : null}
-      <View style={{ height: iconH, alignItems: "center", justifyContent: "center" }}>
-        <Ionicons name="ban-outline" size={44} color={color.muted} />
+      {/* Même hauteur que le dessin des autres cases (décor 56, Cervelle 62 × 214/220), et le rond à la hauteur de sa tête. */}
+      <View style={{ height: decor ? 56 : (62 * 214) / 220, paddingBottom: decor ? 0 : 2, alignItems: "center", justifyContent: decor ? "center" : "flex-end" }}>
+        <Ionicons name="ban-outline" size={40} color={color.muted} />
       </View>
       <FitLabel text="Aucun" base={12} style={{ fontFamily: font.textBold, color: color.ink }} />
       <T v="small" style={{ fontSize: 12, ...(on ? { color: color.teal, fontFamily: font.textBold } : {}) }}>
@@ -429,7 +430,7 @@ export default function Shop() {
               </View>
             ) : (
               <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
-                {noneLabel ? <NoneTile label={noneLabel} on={!wornHere && !tried} disabled={act.isPending} onPress={takeOff} tileW={tileW} iconH={slot === "decor" ? 56 : 48} /> : null}
+                {noneLabel ? <NoneTile label={noneLabel} on={!wornHere && !tried} disabled={act.isPending} onPress={takeOff} tileW={tileW} decor={slot === "decor"} /> : null}
                 {shelf.map((item) => (
                   <Tile key={item.id} item={item} level={level} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
                 ))}

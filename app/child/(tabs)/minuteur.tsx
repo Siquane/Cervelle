@@ -7,12 +7,13 @@ import Svg, { Circle } from "react-native-svg";
 import { useMutation } from "@tanstack/react-query";
 import { api, errorMessage } from "../../../src/api/client";
 import { learnerPath, useHome, useRefreshLearner, useRevisions, useStats, useTodos } from "../../../src/api/hooks";
-import type { FocusResult, Learner } from "../../../src/api/types";
+import type { Learner } from "../../../src/api/types";
 import { BottomSheet } from "../../../src/components/bits";
 import { Chip } from "../../../src/components/Chip";
 import { Mascot } from "../../../src/components/mascot/Mascot";
 import { celebrate } from "../../../src/components/organize";
-import { Button, KeyboardSafe, Card, Loading, T } from "../../../src/components/ui";
+import { Button, KeyboardSafe, Card, ErrorBox, Loading, Page, T, TopBar } from "../../../src/components/ui";
+import { saveFocus, type FocusBody } from "../../../src/lib/focus";
 import { useLid } from "../../../src/lib/lid";
 import { freezeEventText } from "../../../src/lib/freezes";
 import { leftOf, mmss, useTimer } from "../../../src/state/timer";
@@ -77,8 +78,9 @@ export default function TimerTab() {
     onError: (e) => Alert.alert("Oups, tes réglages ne sont pas enregistrés", errorMessage(e)),
   });
   const finish = useMutation({
-    mutationFn: (body: { seconds: number; label: string; revisionId: string | null; todoId: string | null }) => api.post<FocusResult>(`${learnerPath(lid)}/focus`, body),
+    mutationFn: (body: FocusBody) => saveFocus(lid, body),
     onSuccess: (r) => {
+      if (!r) return Alert.alert("Séance terminée !", "Pas de réseau pour l'instant : ta séance sera enregistrée dès qu'il revient.");
       refresh();
       if (!r.counted) Alert.alert("Presque !", "À partir de 5 minutes, ta séance compte pour tes jours d'affilée.");
       else {
@@ -90,7 +92,14 @@ export default function TimerTab() {
     onError: (e) => Alert.alert("Oups, ta séance n'est pas enregistrée", errorMessage(e)),
   });
 
-  if (home.isLoading || !home.data) return <Loading />;
+  if (!home.data) {
+    if (!home.error) return <Loading />;
+    return (
+      <Page header={<TopBar title="Minuteur" />}>
+        <ErrorBox message={errorMessage(home.error)} onRetry={() => home.refetch()} />
+      </Page>
+    );
+  }
   const timer = home.data.learner.timer;
   const left = t.phase === "idle" ? timer.focus * 60_000 : leftOf(t);
   const progress = t.phase === "idle" ? 1 : t.lengthMs ? left / t.lengthMs : 0;

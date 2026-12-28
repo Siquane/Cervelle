@@ -68,15 +68,15 @@ const RESUME_MS = 24 * 3600 * 1000;
 
 export default function Quiz() {
   useStopSpeakingOnLeave();
-  const { mode = "qcm", revisionId, notionIds } = useLocalSearchParams<{ mode?: QuizMode; revisionId?: string; notionIds?: string }>();
+  const { mode = "qcm", revisionId, notionIds, replay } = useLocalSearchParams<{ mode?: QuizMode; revisionId?: string; notionIds?: string; replay?: string }>();
   const { lid } = useLid();
   const refresh = useRefreshLearner(lid);
   const quiz = useQuery({
-    queryKey: ["quiz", lid, revisionId ?? "", mode, notionIds ?? ""],
+    queryKey: ["quiz", lid, revisionId ?? "", mode, notionIds ?? "", replay ?? ""],
     queryFn: () => {
-      const get = () => api.get<{ questions: Question[] }>(`${learnerPath(lid)}/quiz?mode=${mode}${revisionId ? `&revisionId=${revisionId}` : ""}${notionIds ? `&notionIds=${notionIds}` : ""}`).then((r) => r.questions);
+      const get = () => api.get<{ questions: Question[] }>(`${learnerPath(lid)}/quiz?mode=${mode}${revisionId ? `&revisionId=${revisionId}` : ""}${notionIds ? `&notionIds=${notionIds}${replay ? "&replay=1" : ""}` : ""}`).then((r) => r.questions);
       // Memory cards of a revision also work offline (kept by the home screen).
-      return mode === "cartes" && revisionId ? withOffline(cardsKey(lid, revisionId), get) : get();
+      return mode === "cartes" && revisionId && !notionIds ? withOffline(cardsKey(lid, revisionId), get) : get();
     },
     staleTime: Infinity,
     gcTime: 0,
@@ -196,8 +196,9 @@ export default function Quiz() {
       </Page>
     );
   }
-  if (quiz.isLoading) return <Loading />;
-  if (quiz.error) return <Page header={<TopBar title={title} />}><ErrorBox message={errorMessage(quiz.error)} onRetry={() => quiz.refetch()} /></Page>;
+  // A resumed quiz has its questions on the phone: no need for the server's.
+  if (choice !== "resume" && quiz.isLoading) return <Loading />;
+  if (choice !== "resume" && quiz.error) return <Page header={<TopBar title={title} />}><ErrorBox message={errorMessage(quiz.error)} onRetry={() => quiz.refetch()} /></Page>;
   if (questions.length === 0) {
     return (
       <Page header={<TopBar title={title} />}>
@@ -325,8 +326,8 @@ export default function Quiz() {
           <Button
             tone="sun"
             icon="albums"
-            label={`Rejouer ${left > 1 ? `les ${left} cartes` : "la carte"}`}
-            onPress={() => router.replace({ pathname: "/quiz", params: { lid, mode, ...(revisionId ? { revisionId } : {}), notionIds: toReview.map(([id]) => id).join(",") } })}
+            label={toReview.length > 1 ? "Rejouer les notions à revoir" : "Rejouer la notion à revoir"}
+            onPress={() => router.replace({ pathname: "/quiz", params: { lid, mode, ...(revisionId ? { revisionId } : {}), notionIds: toReview.map(([id]) => id).join(","), replay: "1" } })}
           />
         ) : null}
         <Button label="Terminer" icon="checkmark" onPress={() => router.back()} />

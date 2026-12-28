@@ -21,12 +21,15 @@ export type Saved =
   | { kind: "parent"; accessToken: string; refreshToken: string; name: string; email: string }
   | { kind: "child"; token: string; learner: Learner };
 
+/** « away »: the server could not be asked, so nobody is signed out. */
+export type Refreshed = "ok" | "refused" | "away";
+
 interface SessionState {
   session: Saved | null;
   hydrated: boolean;
   hydrate: () => Promise<void>;
   save: (s: Saved | null) => Promise<void>;
-  refresh: () => Promise<boolean>;
+  refresh: () => Promise<Refreshed>;
   signOut: () => Promise<void>;
 }
 
@@ -46,7 +49,7 @@ export async function postWithRetry(path: string, body: unknown, deadlineMs = 60
   }
 }
 
-let refreshing: Promise<boolean> | null = null;
+let refreshing: Promise<Refreshed> | null = null;
 
 export const useSession = create<SessionState>((set, get) => ({
   session: null,
@@ -73,15 +76,16 @@ export const useSession = create<SessionState>((set, get) => ({
   refresh: () => {
     if (refreshing) return refreshing;
     const s = get().session;
-    if (s?.kind !== "parent") return Promise.resolve(false);
+    if (s?.kind !== "parent") return Promise.resolve("refused");
     refreshing = (async () => {
       try {
         const { status, data } = await postWithRetry("/auth/refresh", { refreshToken: s.refreshToken });
-        if (status !== 200 || typeof data.accessToken !== "string" || typeof data.refreshToken !== "string") return false;
+        if (status >= 500 || status === 408 || status === 429) return "away";
+        if (status !== 200 || typeof data.accessToken !== "string" || typeof data.refreshToken !== "string") return "refused";
         await get().save({ ...s, accessToken: data.accessToken, refreshToken: data.refreshToken });
-        return true;
+        return "ok";
       } catch {
-        return false;
+        return "away";
       } finally {
         refreshing = null;
       }

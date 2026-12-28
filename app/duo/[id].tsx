@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { api, errorMessage } from "../../src/api/client";
 import { learnerPath, useHome } from "../../src/api/hooks";
+import { retryIfAsleep } from "../../src/api/retry";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { Button, Card, ErrorBox, Loading, Page, T, TopBar } from "../../src/components/ui";
 import { useLid } from "../../src/lib/lid";
@@ -26,7 +27,7 @@ export default function Duo() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { lid } = useLid();
   const home = useHome(lid);
-  const data = useQuery({ queryKey: ["duo", lid, id], enabled: !!id, retry: false, staleTime: Infinity, queryFn: () => api.get<{ title: string; questions: Q[] }>(`${learnerPath(lid)}/revisions/${id}/duo`) });
+  const data = useQuery({ queryKey: ["duo", lid, id], enabled: !!id, retry: retryIfAsleep, staleTime: Infinity, queryFn: () => api.get<{ title: string; questions: Q[] }>(`${learnerPath(lid)}/revisions/${id}/duo`) });
   const [names, setNames] = useState<[string, string]>(["", ""]);
   const [phase, setPhase] = useState<Phase>("names");
   const [index, setIndex] = useState(0);
@@ -67,7 +68,7 @@ export default function Duo() {
   return (
     <Page header={<TopBar title={data.data ? `À deux : ${data.data.title}` : "Révision à deux"} />}>
       {data.isLoading ? <Loading /> : null}
-      {data.error ? <ErrorBox message={errorMessage(data.error)} /> : null}
+      {data.error ? <ErrorBox message={errorMessage(data.error)} onRetry={() => data.refetch()} /> : null}
 
       {data.data && phase !== "names" && phase !== "end" ? (
         <View style={{ flexDirection: "row", gap: space.sm }}>

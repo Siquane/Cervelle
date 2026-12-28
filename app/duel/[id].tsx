@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { api, errorMessage } from "../../src/api/client";
 import { learnerPath, useRefreshLearner } from "../../src/api/hooks";
+import { retryIfAsleep } from "../../src/api/retry";
 import type { DuelQuestion, DuelResult } from "../../src/api/types";
 import { Coin } from "../../src/components/Coin";
 import { Mascot } from "../../src/components/mascot/Mascot";
@@ -23,7 +24,7 @@ export default function DuelScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { lid } = useLid();
   const refresh = useRefreshLearner(lid);
-  const duel = useQuery({ queryKey: ["duel", lid, id], enabled: !!id, retry: false, queryFn: () => api.get<{ id: string; title: string; questions: DuelQuestion[] }>(`${learnerPath(lid)}/duels/${id}`) });
+  const duel = useQuery({ queryKey: ["duel", lid, id], enabled: !!id, retry: retryIfAsleep, staleTime: Infinity, gcTime: 0, queryFn: () => api.get<{ id: string; title: string; questions: DuelQuestion[] }>(`${learnerPath(lid)}/duels/${id}`) });
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const send = useMutation({
@@ -45,7 +46,7 @@ export default function DuelScreen() {
   return (
     <Page header={<TopBar title={duel.data ? `Défi : ${duel.data.title}` : "Défi quiz"} />}>
       {duel.isLoading ? <Loading /> : null}
-      {duel.error ? <ErrorBox message={errorMessage(duel.error)} /> : null}
+      {duel.error ? <ErrorBox message={errorMessage(duel.error)} onRetry={() => duel.refetch()} /> : null}
 
       {r ? (
         <Card style={{ alignItems: "center", gap: space.md, paddingVertical: space.xl }}>

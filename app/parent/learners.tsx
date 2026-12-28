@@ -16,8 +16,11 @@ function Devices({ lid }: { lid: string }) {
   const unlink = useMutation({
     mutationFn: (id: string) => api.delete(`/cervelle/learners/${lid}/devices/${id}`),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.devices(lid) }),
+    onError: (e) => Alert.alert("Oups, le téléphone est encore connecté", errorMessage(e)),
   });
-  if (!devices.data?.length) return <T v="small">Aucun téléphone connecté. Crée un code et tape-le sur le téléphone de ton enfant.</T>;
+  if (devices.error && !devices.data) return <ErrorBox message={errorMessage(devices.error)} onRetry={() => devices.refetch()} />;
+  if (!devices.data) return <T v="small">Chargement…</T>;
+  if (!devices.data.length) return <T v="small">Aucun téléphone connecté. Crée un code et tape-le sur le téléphone de ton enfant.</T>;
   return (
     <View style={{ gap: space.sm }}>
       {devices.data.map((d) => (

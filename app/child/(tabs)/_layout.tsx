@@ -4,9 +4,9 @@ import { Alert, AppState, View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
-import { api } from "../../../src/api/client";
-import { learnerPath, useFriends, useHome, useRefreshLearner } from "../../../src/api/hooks";
-import type { FocusResult } from "../../../src/api/types";
+import { errorMessage } from "../../../src/api/client";
+import { useFriends, useHome, useRefreshLearner } from "../../../src/api/hooks";
+import { saveFocus, type FocusBody } from "../../../src/lib/focus";
 import { useLid } from "../../../src/lib/lid";
 import { useChildNotifications } from "../../../src/lib/notifications";
 import { useTimer } from "../../../src/state/timer";
@@ -31,7 +31,7 @@ function useTimerWatcher(lid: string) {
   const refresh = useRefreshLearner(lid);
   const busy = useRef(false);
   const finish = useMutation({
-    mutationFn: (body: { seconds: number; label: string; revisionId: string | null; todoId: string | null }) => api.post<FocusResult>(`${learnerPath(lid)}/focus`, body),
+    mutationFn: (body: FocusBody) => saveFocus(lid, body),
     onSuccess: () => refresh(),
   });
 
@@ -53,7 +53,9 @@ function useTimerWatcher(lid: string) {
               const grew = r?.levelUp ? ` Cervelle passe au niveau ${r.levelUp.level} !` : "";
               Alert.alert(
                 "Séance terminée !",
-                err ? "Ta séance n'a pas pu être enregistrée. Vérifie ta connexion." : `Bravo, ${Math.round(seconds / 60)} minutes de travail.${gain}${grew}`,
+                err
+                  ? `Ta séance n'a pas pu être enregistrée. ${errorMessage(err)}`
+                  : `Bravo, ${Math.round(seconds / 60)} minutes de travail.${gain}${grew}${r ? "" : " Elle sera enregistrée quand tu auras du réseau."}`,
                 [
                   { text: "Plus tard", style: "cancel" },
                   { text: `Pause de ${pause} min`, onPress: () => useTimer.getState().startPause(pause) },

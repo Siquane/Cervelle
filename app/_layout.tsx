@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { router, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -14,6 +14,9 @@ import { useReading } from "../src/state/reading";
 import { useTheme } from "../src/state/theme";
 import { queryClient } from "../src/api/hooks";
 import { clearNotifications } from "../src/lib/notifications";
+import { clearOffline } from "../src/lib/offline";
+import { useParentPrefs } from "../src/state/parentPrefs";
+import { useTimer } from "../src/state/timer";
 import { API_URL, useSession } from "../src/state/session";
 import { color } from "../src/theme/tokens";
 
@@ -55,11 +58,19 @@ export default function RootLayout() {
   }, [fonts, hydrated, readingLoaded]);
 
   // Signed out (or the phone was unlinked): forget everything cached for the previous user.
+  const wasSignedIn = useRef(false);
   useEffect(() => {
     if (!signedIn) {
       queryClient.clear();
       void clearNotifications();
+      // Only on a real sign-out: at launch nobody is signed in yet, and the phone's copies must stay.
+      if (wasSignedIn.current) {
+        clearOffline();
+        useTimer.getState().reset();
+        useParentPrefs.setState({ learnerId: null });
+      }
     }
+    wasSignedIn.current = signedIn;
   }, [signedIn]);
 
   useEffect(() => {

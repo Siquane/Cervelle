@@ -79,6 +79,7 @@ export default function FriendsTab() {
       setPicked(null);
       refresh();
     },
+    onError: (e) => Alert.alert("Oups, ton ami est encore dans ta liste", errorMessage(e)),
   });
 
   // Cheers are marked as read once the child has seen them here.
@@ -262,7 +263,7 @@ export default function FriendsTab() {
       </KeyboardSafe>
 
       <BottomSheet open={!!duelFor} onClose={() => setDuelFor(null)} title={`Défi quiz avec ${duelFor?.name ?? ""}`}>
-        <T v="body">Choisis une leçon. Vous aurez les mêmes 10 questions. Fini = 10 pièces. Mieux que la dernière fois = 10 de plus !.</T>
+        <T v="body">Choisis une leçon. Vous aurez les mêmes 10 questions. Fini = 10 pièces. Mieux que la dernière fois = 10 de plus !</T>
         <ScrollView style={{ maxHeight: 320 }} contentContainerStyle={{ gap: space.sm }}>
           {(revisions.data ?? [])
             .filter((r) => r.status === "ready")
@@ -303,7 +304,13 @@ export default function FriendsTab() {
           <Button emoji="⚡" label="Défi quiz sur une de mes leçons" onPress={() => { setDuelFor(picked); setPicked(null); }} />
         ) : null}
         <Button tone="sun" emoji="🏆" label="Lancer un défi pour la semaine" loading={challenge.isPending} onPress={() => picked && challenge.mutate(picked.id)} />
-        {picked?.friendshipId ? <Button tone="ghost" icon="person-remove" label="Retirer de mes amis" onPress={() => unfriend.mutate(picked.friendshipId!)} /> : null}
+        {picked?.friendshipId ? <Button tone="ghost" icon="person-remove" label="Retirer de mes amis" loading={unfriend.isPending} onPress={() => {
+          const { friendshipId, name } = picked;
+          Alert.alert(`Retirer ${name} de tes amis ?`, "Vous ne verrez plus vos progrès. Pour redevenir amis, il faudra l'accord de vos parents.", [
+            { text: "Garder", style: "cancel" },
+            { text: "Retirer", style: "destructive", onPress: () => unfriend.mutate(friendshipId!) },
+          ]);
+        }} /> : null}
       </BottomSheet>
     </SafeAreaView>
   );

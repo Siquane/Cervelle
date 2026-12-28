@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
@@ -11,7 +11,7 @@ import { Chip } from "../../src/components/Chip";
 import { DateField } from "../../src/components/DateField";
 import { Field } from "../../src/components/Field";
 import { DayPicker, TimeField } from "../../src/components/organize";
-import { Button, ErrorBox, Page, Segmented, T, TopBar } from "../../src/components/ui";
+import { Button, ErrorBox, Loading, Page, Segmented, T, TopBar } from "../../src/components/ui";
 import { EVENT_KIND, minutesBetween, styleOf } from "../../src/lib/agenda";
 import { weekdayOf } from "../../src/lib/dates";
 import { todayIso } from "../../src/lib/format";
@@ -37,8 +37,11 @@ export default function EventForm() {
   const [room, setRoom] = useState("");
   const [confirm, setConfirm] = useState(false);
 
+  // Once only: the agenda refreshing must not undo what is being typed.
+  const filled = useRef(false);
   useEffect(() => {
-    if (!existing) return;
+    if (!existing || filled.current) return;
+    filled.current = true;
     setTitle(existing.title);
     setKind(existing.kind);
     setRepeat(existing.weekday !== null ? "week" : "once");
@@ -69,6 +72,21 @@ export default function EventForm() {
     onSuccess: done,
   });
   const remove = useMutation({ mutationFn: () => api.delete(`${learnerPath(lid)}/agenda/events/${existing!.id}`), onSuccess: done });
+
+  // Opened to change a slot: wait for it, or the form would add a new one.
+  if (params.id && !existing && !save.isSuccess && !remove.isSuccess) {
+    return (
+      <Page header={<TopBar title="Modifier" />}>
+        {agenda.data ? (
+          <ErrorBox message="Ce créneau n'existe plus. Il a peut-être été supprimé." />
+        ) : agenda.error ? (
+          <ErrorBox message={errorMessage(agenda.error)} onRetry={() => agenda.refetch()} />
+        ) : (
+          <Loading />
+        )}
+      </Page>
+    );
+  }
 
   const tooShort = minutesBetween(start, end) <= 0;
 

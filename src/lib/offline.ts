@@ -51,6 +51,17 @@ export function forgetOffline(key: string) {
   }
 }
 
+/** The phone changes hands: nothing of the previous child may stay (or be sent) under the next one's name. */
+export function clearOffline() {
+  useOffline.getState().set(false);
+  try {
+    if (supported) return dir().delete();
+    for (const k of Object.keys(globalThis.localStorage ?? {})) if (k.startsWith("cervelle.quiz-progress")) globalThis.localStorage.removeItem(k);
+  } catch {
+    // Nothing kept, nothing to do.
+  }
+}
+
 export const hasOffline = (key: string) => supported && (() => { try { return fileOf(key).exists; } catch { return false; } })();
 
 export const isNetworkError = (e: unknown) => e instanceof ApiError && e.status === 0;
@@ -88,21 +99,27 @@ export function queueOffline(path: string, body: unknown) {
   saveOffline(OUTBOX, list.slice(-500));
 }
 
+/** The server read it and said no for good (question deleted…): sending it again would change nothing. */
+const isRefused = (e: unknown) => e instanceof ApiError && e.status >= 400 && e.status < 500 && ![401, 408, 429].includes(e.status);
+
 let flushing = false;
-/** Sends what waits in the outbox, in order. Stops at the first network error; drops what the server refuses. */
+/** Sends what waits in the outbox, in order. Drops what the server refuses; anything else (no network, server in trouble) waits. */
 export async function flushOutbox(post: (path: string, body: unknown) => Promise<unknown>) {
   if (!supported || flushing) return;
   flushing = true;
   try {
-    let list = readOffline<Pending[]>(OUTBOX) ?? [];
-    while (list.length) {
+    for (;;) {
+      const first = readOffline<Pending[]>(OUTBOX)?.[0];
+      if (!first) break;
       try {
-        await post(list[0].path, list[0].body);
+        await post(first.path, first.body);
       } catch (e) {
-        if (isNetworkError(e)) break;
+        if (!isRefused(e)) break;
       }
-      list = list.slice(1);
-      saveOffline(OUTBOX, list);
+      // Read again: something may have joined the queue (or it was emptied) while this one was being sent.
+      const now = readOffline<Pending[]>(OUTBOX) ?? [];
+      if (JSON.stringify(now[0]) !== JSON.stringify(first)) break;
+      saveOffline(OUTBOX, now.slice(1));
     }
   } finally {
     flushing = false;

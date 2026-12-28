@@ -53,6 +53,7 @@ export default function Habits() {
       setEditing(null);
       reload();
     },
+    onError: (e) => Alert.alert("Oups, ton habitude n'est pas supprimée", errorMessage(e)),
   });
   const tick = useMutation({
     mutationFn: (b: { id: string; day: string; on: boolean }) =>
@@ -64,7 +65,14 @@ export default function Habits() {
     onError: (e) => Alert.alert("Oups, ton habitude n'est pas enregistrée", errorMessage(e)),
   });
 
-  if (habits.isLoading || !habits.data) return <Loading />;
+  if (!habits.data) {
+    if (!habits.error) return <Loading />;
+    return (
+      <Page header={<TopBar title="Mes habitudes" />}>
+        <ErrorBox message={errorMessage(habits.error)} onRetry={() => habits.refetch()} />
+      </Page>
+    );
+  }
   const { today, habits: list } = habits.data;
   const week = weekOf(today);
   const yesterday = addDays(today, -1);

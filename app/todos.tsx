@@ -63,6 +63,7 @@ export default function Todos() {
       setEditing(null);
       reload();
     },
+    onError: (e) => Alert.alert("Oups, ta tâche n'est pas supprimée", errorMessage(e)),
   });
   const tick = useMutation({
     mutationFn: (t: Todo) => api.patch<Reward>(`${learnerPath(lid)}/todos/${t.id}`, { done: !t.done }),

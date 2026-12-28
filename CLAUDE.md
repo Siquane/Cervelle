@@ -59,5 +59,11 @@
   (`cards.ts`, dessins `assets/cards/`), boss (mode `boss`), « Apprends-le »
   (`routes/cervelleTeach.ts`), routines (`routes/cervelleRoutines.ts`). Les
   étoiles bonus passent par `StarEvent.stars` (comptées dans le chemin d'étoiles).
+- Mini-jeu « Le vol de Cervelle » (`app/vol.tsx`, règles testées dans
+  `src/lib/flight.ts`, dessin dans `src/components/flight/`) : ouvert quand les
+  missions du jour sont finies (toujours pour un parent), sans limite, sans
+  pièces ni étoiles ni classement ; record par enfant gardé sur le téléphone.
+  Images `assets/vol/` peintes par `scripts/vol/decors.html`
+  (`node scripts/vol/make.js`).
 - L'utilisatrice veut des questions à choix cliquables avant chaque nouveauté,
   puis fusion automatique dès que les vérifications sont vertes.

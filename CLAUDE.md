@@ -62,6 +62,10 @@
   (`cards.ts`, dessins `assets/cards/`), boss (mode `boss`), « Apprends-le »
   (`routes/cervelleTeach.ts`), routines (`routes/cervelleRoutines.ts`). Les
   étoiles bonus passent par `StarEvent.stars` (comptées dans le chemin d'étoiles).
+- Journal de fierté (`app/fierte.tsx`) : l'enfant envoie sa page, un parent y
+  répond ici ou dans Passerelle (`src/components/PrideReplies.tsx`, règles dans
+  `src/lib/prideReply.ts`, même liste d'émojis que le serveur et Passerelle).
+  Carte sur l'accueil du parent tant qu'il n'a pas répondu.
 - Mini-jeu « Le vol de Cervelle » (`app/vol.tsx`, règles testées dans
   `src/lib/flight.ts`, dessin dans `src/components/flight/`) : ouvert quand les
   missions du jour sont finies (toujours pour un parent), sans limite, sans

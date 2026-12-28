@@ -72,12 +72,36 @@ export function flap(f: Flight) {
   if (f.mode === "fly") f.v = JUMP;
 }
 
-function hits(f: Flight, g: Gate): boolean {
-  const left = g.x - f.scroll;
-  const dx = Math.max(left, Math.min(f.x, left + GATE_W)) - f.x;
-  if (Math.abs(dx) >= RADIUS) return false;
-  const r = Math.sqrt(RADIUS * RADIUS - dx * dx);
-  return f.y - r < g.mid - g.gap / 2 - 6 || f.y + r > g.mid + g.gap / 2 + 2;
+/** Le crayon, comme sur le dessin : un corps droit, puis la pointe taillée. */
+const PENCIL = { left: 4, right: 70, cone: 74, tipLeft: 33, tipRight: 41 };
+
+/** Distance d'un point à un segment. */
+function distance(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
+  const [dx, dy] = [bx - ax, by - ay];
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+
+/**
+ * Cervelle touche-t-elle l'obstacle ? On suit les formes dessinées : à côté de
+ * la pointe du crayon, il n'y a rien, donc on passe.
+ */
+export function touches(g: Gate, x: number, y: number): boolean {
+  const px = x - g.x;
+  // Les livres : une pile droite.
+  const top = g.mid + g.gap / 2;
+  const nx = Math.max(0, Math.min(GATE_W, px));
+  if (Math.hypot(nx - px, Math.max(top + 2, y) - y) < RADIUS) return true;
+  // Le crayon.
+  const { left, right, cone, tipLeft, tipRight } = PENCIL;
+  const tip = g.mid - g.gap / 2 - 4;
+  const shoulder = tip - cone;
+  if (y <= shoulder) return px > left - RADIUS && px < right + RADIUS;
+  if (y < tip) {
+    const k = (y - shoulder) / cone;
+    if (px > left + (tipLeft - left) * k && px < right - (right - tipRight) * k) return true;
+  }
+  return Math.min(distance(px, y, left, shoulder, tipLeft, tip), distance(px, y, right, shoulder, tipRight, tip), distance(px, y, tipLeft, tip, tipRight, tip)) < RADIUS;
 }
 
 function step(f: Flight, dt: number) {
@@ -93,7 +117,7 @@ function step(f: Flight, dt: number) {
     f.y = RADIUS;
     f.v = 0;
   }
-  const crash = f.y + RADIUS > GROUND || f.gates.some((g) => hits(f, g));
+  const crash = f.y + RADIUS > GROUND || f.gates.some((g) => touches(g, f.x + f.scroll, f.y));
   if (crash) {
     f.mode = "hit";
     f.v = -260;

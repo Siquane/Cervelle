@@ -24,6 +24,9 @@ const TABS: { name: string; title: string; icon: IconName; on: IconName }[] = [
 ];
 // Anciens onglets, devenus des pages ouvertes depuis Jouer et Moi (mêmes adresses).
 const HIDDEN = ["agenda", "minuteur", "progres", "amis"];
+// Sans bouton dans la barre, mais ouvrables. Surtout pas « href: null » : depuis
+// expo-router 58, il renvoie à l'accueil quand on ouvre la page.
+const HIDDEN_TAB = { tabBarButton: () => null, tabBarItemStyle: { display: "none" } } as const;
 
 /** Ends the timer's phase when its time is up, whichever tab is open. */
 function useTimerWatcher(lid: string) {
@@ -121,7 +124,7 @@ export default function ChildTabs() {
         />
       ))}
       {HIDDEN.map((name) => (
-        <Tabs.Screen key={name} name={name} options={{ href: null }} />
+        <Tabs.Screen key={name} name={name} options={HIDDEN_TAB} />
       ))}
     </Tabs>
   );

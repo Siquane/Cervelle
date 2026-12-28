@@ -50,6 +50,9 @@
   `src/components/mascot/svgString.ts`. Aperçus dans `assets/widgets/`.
 - Avant de pousser : `npm run typecheck` et `npm test`. Ne jamais redescendre
   `runtimeVersion` ; l'augmenter si `package.json` ou `app.json` change.
+- Mise à jour automatique (`src/lib/updates.ts`) : téléchargée à l'ouverture ou au
+  retour, appliquée seulement sur un écran calme (jamais pendant un quiz, le jeu
+  ou le minuteur).
 - Effets de mouvement : `src/components/motion.tsx` (Animated de React Native
   seulement, pas de module natif) ; respecter « réduire les animations »
   (`motionReduced()`). Pas de caractère émoji brut dans le code des écrans (le

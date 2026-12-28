@@ -6,7 +6,6 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { QueryClientProvider } from "@tanstack/react-query";
 import * as SplashScreen from "expo-splash-screen";
 import * as SystemUI from "expo-system-ui";
-import * as Updates from "expo-updates";
 import { useFonts } from "expo-font";
 import { Outfit_600SemiBold, Outfit_700Bold } from "@expo-google-fonts/outfit";
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold } from "@expo-google-fonts/atkinson-hyperlegible";
@@ -15,6 +14,7 @@ import { useTheme } from "../src/state/theme";
 import { queryClient } from "../src/api/hooks";
 import { clearNotifications } from "../src/lib/notifications";
 import { clearOffline } from "../src/lib/offline";
+import { useAutoUpdate } from "../src/lib/updates";
 import { useParentPrefs } from "../src/state/parentPrefs";
 import { useTimer } from "../src/state/timer";
 import { API_URL, useSession } from "../src/state/session";
@@ -24,6 +24,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 SystemUI.setBackgroundColorAsync(color.bg).catch(() => {});
 
 export default function RootLayout() {
+  useAutoUpdate();
   const [fonts] = useFonts({
     Outfit_600SemiBold,
     Outfit_700Bold,
@@ -49,8 +50,6 @@ export default function RootLayout() {
     loadReading();
     // Wake the free-plan server while the app opens.
     fetch(`${API_URL}/health`).catch(() => {});
-    // Install a JavaScript update published since this APK was built, at the next opening.
-    if (!__DEV__) Updates.checkForUpdateAsync().then((r) => (r.isAvailable ? Updates.fetchUpdateAsync() : null)).catch(() => {});
   }, [hydrate, loadReading]);
 
   useEffect(() => {

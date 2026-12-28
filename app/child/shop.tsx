@@ -5,7 +5,7 @@ import { router } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { api, errorMessage } from "../../src/api/client";
-import { learnerPath, useRefreshLearner, useShop } from "../../src/api/hooks";
+import { learnerPath, useHome, useRefreshLearner, useShop } from "../../src/api/hooks";
 import type { ShopItem, ShopSlot } from "../../src/api/types";
 import { BottomSheet, Stat } from "../../src/components/bits";
 import { Coin } from "../../src/components/Coin";
@@ -195,6 +195,7 @@ function NoneTile({ label, on, disabled, onPress, tileW, iconH }: { label: strin
 export default function Shop() {
   const { lid } = useLid();
   const shop = useShop(lid);
+  const home = useHome(lid);
   const refresh = useRefreshLearner(lid);
   const [slot, setSlot] = useState<Rayon>("tete");
   const [trying, setTrying] = useState<string | null>(null);
@@ -223,8 +224,16 @@ export default function Shop() {
     },
     onError,
   });
+  const holidayOutfit = useMutation({
+    mutationFn: (on: boolean) => api.put(`${learnerPath(lid)}/holidays/outfit`, { on }),
+    onSuccess: refresh,
+    onError,
+  });
 
   const data = shop.data;
+  // Pendant les vacances, l'accueil habille Cervelle par-dessus sa tenue : l'enfant peut l'enlever.
+  const holiday = home.data?.learner.holiday?.current ?? null;
+  const holidayOn = holiday?.outfitOn;
   const items = data?.items ?? [];
   const equipped = items.filter((i) => i.equipped && i.id !== "rose").map((i) => i.id);
   const tried = items.find((i) => i.id === trying) ?? null;
@@ -318,6 +327,17 @@ export default function Shop() {
                   Encore {tried.price - data.coins} pièces à gagner.
                 </T>
               ) : null}
+            </View>
+          ) : null}
+
+          {holiday && holidayOn !== undefined ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, borderWidth: 1, borderColor: color.line, backgroundColor: color.card, paddingHorizontal: space.md, paddingVertical: space.sm }}>
+              <Mascot size={52} accessories={holiday.outfit ?? []} />
+              <View style={{ flex: 1 }}>
+                <T v="bodyBold">Tenue de vacances</T>
+                <T v="small">{holidayOn ? "Cervelle la porte sur l'accueil." : "Enlevée : Cervelle porte ta tenue."}</T>
+              </View>
+              <Button small tone="white" label={holidayOn ? "Enlever" : "Remettre"} loading={holidayOutfit.isPending} onPress={() => holidayOutfit.mutate(!holidayOn)} />
             </View>
           ) : null}
 

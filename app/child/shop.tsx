@@ -155,6 +155,43 @@ function Tile({ item, tried, onTry, tileW, level }: { item: ShopItem; tried: boo
   );
 }
 
+/** Shelves that can be left empty, and what their « Aucun » tile says. Colours have none: pink is Cervelle's own. */
+const NONE_LABEL: Partial<Record<Rayon, string>> = {
+  tete: "Rien sur la tête",
+  visage: "Rien sur le visage",
+  cou: "Rien autour du cou",
+  tenue: "Pas de tenue",
+  main: "Rien dans la main",
+  decor: "Pas de décor",
+};
+
+/** First tile of a shelf: « Aucun » takes off what Cervelle wears there, in one touch. */
+function NoneTile({ label, on, disabled, onPress, tileW, iconH }: { label: string; on: boolean; disabled: boolean; onPress: () => void; tileW: number; iconH: number }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Aucun : ${label}`}
+      accessibilityState={{ selected: on, disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({ width: tileW || "30%", alignItems: "center", gap: 2, paddingVertical: space.sm, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: color.card, borderWidth: 1, borderColor: color.line, opacity: pressed ? 0.8 : 1 })}
+    >
+      {on ? (
+        <View style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: color.tealFill, alignItems: "center", justifyContent: "center", zIndex: 2 }}>
+          <Ionicons name="checkmark" size={14} color={color.white} />
+        </View>
+      ) : null}
+      <View style={{ height: iconH, alignItems: "center", justifyContent: "center" }}>
+        <Ionicons name="ban-outline" size={44} color={color.muted} />
+      </View>
+      <FitLabel text="Aucun" base={12} style={{ fontFamily: font.textBold, color: color.ink }} />
+      <T v="small" style={{ fontSize: 12, ...(on ? { color: color.teal, fontFamily: font.textBold } : {}) }}>
+        {on ? "Choisi" : "Enlever"}
+      </T>
+    </Pressable>
+  );
+}
+
 export default function Shop() {
   const { lid } = useLid();
   const shop = useShop(lid);
@@ -203,6 +240,13 @@ export default function Shop() {
   const seasonal = items.find((i) => i.kind === "saison" && i.onSale && !i.owned) ?? null;
   // Le cadeau du jour : à mettre gratuitement pendant 24 heures.
   const gift = items.find((i) => i.gift) ?? null;
+  // What Cervelle wears on this shelf, to take it off with « Aucun ».
+  const wornHere = shelf.find((i) => i.equipped) ?? null;
+  const noneLabel = NONE_LABEL[slot];
+  const takeOff = () => {
+    setTrying(null);
+    if (wornHere) act.mutate({ item: wornHere, action: "off" });
+  };
   const tryItem = (item: ShopItem) => {
     if (slot !== "series") setSlot(item.slot);
     setTrying(item.id);
@@ -254,7 +298,7 @@ export default function Shop() {
           {tried ? (
             <View style={{ gap: space.xs }}>
               <View style={{ flexDirection: "row", gap: space.sm }}>
-                <Button tone="white" icon="close" label="Enlever" onPress={() => setTrying(null)} style={{ flex: 1 }} />
+                <Button tone="white" icon="close" label="Enlever" disabled={act.isPending} onPress={() => (tried.equipped && tried.id !== "rose" ? act.mutate({ item: tried, action: "off" }) : setTrying(null))} style={{ flex: 1 }} />
                 {main}
               </View>
               {tried.gift ? (
@@ -365,6 +409,7 @@ export default function Shop() {
               </View>
             ) : (
               <View onLayout={(e) => setShelfW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
+                {noneLabel ? <NoneTile label={noneLabel} on={!wornHere && !tried} disabled={act.isPending} onPress={takeOff} tileW={tileW} iconH={slot === "decor" ? 56 : 48} /> : null}
                 {shelf.map((item) => (
                   <Tile key={item.id} item={item} level={level} tileW={tileW} tried={trying === item.id} onTry={() => setTrying(trying === item.id ? null : item.id)} />
                 ))}

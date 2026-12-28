@@ -46,8 +46,11 @@ export type Flight = {
   random: () => number;
 };
 
-export const speedAt = (score: number) => 163 + Math.min(score, 30) * 2.3;
-export const gapAt = (score: number) => 205 - Math.min(score, 25) * 2;
+// La difficulté monte à chaque passage pendant 10 niveaux (un niveau : un décor
+// de 8 passages), puis reste la même : toujours faisable.
+const HARDEST = 10 * STAGE;
+export const speedAt = (score: number) => 163 + Math.min(score, HARDEST) * 1.1;
+export const gapAt = (score: number) => 205 - Math.min(score, HARDEST) * 0.7;
 export const worldAt = (score: number) => Math.floor(score / STAGE) % WORLD_NAMES.length;
 
 function addGate(f: Flight, x: number) {

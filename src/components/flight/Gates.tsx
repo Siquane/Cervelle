@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { Animated, Image, View } from "react-native";
 import { GATE_W, GROUND, type Gate } from "../../lib/flight";
 import { BOOKS, PENCILS } from "./art";
@@ -30,13 +30,17 @@ const GateArt = memo(
       </View>
     );
   },
-  (a, b) => a.g.id === b.g.id && a.g.x === b.g.x && a.s === b.s,
+  // On compare l'obstacle lui-même, pas son numéro : d'une partie à l'autre, les
+  // numéros et les places reviennent, mais pas les hauteurs. Sinon l'ancien
+  // dessin reste affiché, et Cervelle se cogne dans un mur invisible.
+  (a, b) => a.g === b.g && a.s === b.s,
 );
 
 /** Tous les obstacles avancent ensemble : une seule valeur animée. */
 export const Gates = memo(function Gates({ gates, scroll, s }: { gates: Gate[]; scroll: Animated.Value; s: number }) {
+  const translateX = useMemo(() => Animated.multiply(scroll, -s), [scroll, s]);
   return (
-    <Animated.View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, right: 0, height: GROUND * s, transform: [{ translateX: Animated.multiply(scroll, -s) }] }}>
+    <Animated.View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0, right: 0, height: GROUND * s, transform: [{ translateX }] }}>
       {gates.map((g) => (
         <GateArt key={g.id} g={g} s={s} />
       ))}

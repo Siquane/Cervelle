@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, AppState, Easing, Platform, Pressable, View } from "react-native";
 import { router, Stack, useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -111,6 +111,8 @@ function Game({ learnerId, wear, lid, asParent }: { learnerId: string; wear: str
   const tilt = useRef(new Animated.Value(0)).current;
   const squash = useRef(new Animated.Value(0)).current;
   const shake = useRef(new Animated.Value(0)).current;
+
+  const lift = useMemo(() => Animated.multiply(heroY, s), [heroY, s]);
 
   useEffect(() => toNative([back, scroll, heroY, tilt]), [back, scroll, heroY, tilt]);
   useEffect(() => {
@@ -252,7 +254,7 @@ function Game({ learnerId, wear, lid, asParent }: { learnerId: string; wear: str
                     left: (flight.current?.x ?? 0) * s - heroSize / 2,
                     top: -38 * s,
                     transform: [
-                      { translateY: Animated.multiply(heroY, s) },
+                      { translateY: lift },
                       { rotate: tilt.interpolate({ inputRange: [-1, 1], outputRange: ["-1rad", "1rad"] }) },
                       { scaleX: squash.interpolate({ inputRange: [0, 1], outputRange: [1, 0.86] }) },
                       { scaleY: squash.interpolate({ inputRange: [0, 1], outputRange: [1, 1.16] }) },

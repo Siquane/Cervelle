@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Pressable, View } from "react-native";
+import { Alert, Pressable, useWindowDimensions, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
@@ -21,11 +21,13 @@ const BOXES = themed(() => [
   { key: "ui", urgent: true, important: true, title: "Tout de suite", hint: "Urgent et important", fg: color.red, bg: color.redSoft, icon: "flame" },
   { key: "i", urgent: false, important: true, title: "À prévoir", hint: "Important, pas urgent", fg: color.violet, bg: color.violetSoft, icon: "calendar" },
   { key: "u", urgent: true, important: false, title: "Vite fait", hint: "Urgent, pas important", fg: color.skyDark, bg: color.skySoft, icon: "flash" },
-  { key: "n", urgent: false, important: false, title: "Plus tard", hint: "Ni urgent ni important", fg: color.green, bg: color.greenSoft, icon: "leaf" },
+  { key: "n", urgent: false, important: false, title: "Plus tard", hint: "Quand j'aurai le temps", fg: color.green, bg: color.greenSoft, icon: "leaf" },
 ] as const);
 
 export default function Todos() {
   const { lid } = useLid();
+  // Texte agrandi sur le téléphone : une case par ligne, sinon les mots se coupent.
+  const bigText = useWindowDimensions().fontScale > 1.15;
   const params = useLocalSearchParams<{ add?: string }>();
   const todos = useTodos(lid);
   const qc = useQueryClient();
@@ -97,7 +99,7 @@ export default function Todos() {
   return (
     <Page header={<TopBar title="Mes tâches" />}>
       {todos.error ? <ErrorBox message={errorMessage(todos.error)} onRetry={() => todos.refetch()} /> : null}
-      <Segmented options={[{ key: "matrix", label: "Matrice" }, { key: "list", label: "Liste" }]} value={view} onChange={setView} />
+      <Segmented options={[{ key: "matrix", label: "Mes 4 cases" }, { key: "list", label: "Liste" }]} value={view} onChange={setView} />
       <SlideIn k={view} direction={view === "list" ? 1 : -1} style={{ gap: space.lg }}>
       {view === "matrix" ? (
         <>
@@ -106,7 +108,7 @@ export default function Todos() {
             {BOXES.map((b) => {
               const items = open_.filter((t) => t.urgent === b.urgent && t.important === b.important);
               return (
-                <View key={b.key} style={{ width: "48.5%", minHeight: 170, borderRadius: radius.lg, backgroundColor: b.bg, padding: space.md, gap: space.sm }}>
+                <View key={b.key} style={{ width: bigText ? "100%" : "48.5%", minHeight: bigText ? 96 : 170, borderRadius: radius.lg, backgroundColor: b.bg, padding: space.md, gap: space.sm }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                     <Ionicons name={b.icon} size={18} color={b.fg} />
                     <T v="bodyBold" style={{ color: b.fg, flex: 1 }} numberOfLines={2}>
@@ -116,7 +118,7 @@ export default function Todos() {
                       <Ionicons name="add-circle" size={30} color={b.fg} />
                     </Pressable>
                   </View>
-                  <T v="small" style={{ fontSize: 12 }}>
+                  <T v="small" style={{ fontSize: 13 }}>
                     {b.hint}
                   </T>
                   {items.map((t) => (

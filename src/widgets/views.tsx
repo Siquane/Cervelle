@@ -235,7 +235,7 @@ function Interro({ d, style }: { d: WidgetData; style: WidgetStyle }) {
         <Gap h={6} />
         <Txt th={th} text="Pas d'interro prévue" size={17} font={TITLE} />
         <Gap h={4} />
-        <Txt th={th} text="Ajoute la date dans une révision pour la voir ici." size={13} color={th.soft} lines={2} />
+        <Txt th={th} text="Ajoute la date dans une leçon pour la voir ici." size={13} color={th.soft} lines={2} />
       </Frame>
     );
   }

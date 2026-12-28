@@ -38,6 +38,12 @@
 - Gels de série : calculés par le serveur (`server/src/lib/cervelle/game.ts`
   de Passerelle : 1 gel tous les 7 jours de révision, 2 au plus, utilisé tout
   seul) ; textes dans `src/lib/freezes.ts`, icône `snow` en `sky`.
+- Barre d'une leçon : `NotionsBar` (une part par notion apprise, même chiffre que
+  `notionsLabel`), jamais `progress`. Une leçon s'appelle « leçon », pas « révision ».
+- Texte jamais sous 13 (sauf un mot très long dans `FitLabel`) ; zone à toucher de
+  44 au moins ; vérifier avec le texte du téléphone agrandi (`fontScale`).
+- Entre amis : un but commun (`src/lib/team.ts`), pas de classement. Une note
+  d'interro s'affiche en petit, après ce qui est réussi.
 - Étiquettes : new = « En cours » (ciel), review = « À revoir » (soleil),
   mastered = « Maîtrisé » (vert).
 - Textes en français, tutoiement, phrases courtes lisibles par un enfant de 8 ans.

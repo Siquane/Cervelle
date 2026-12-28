@@ -177,8 +177,8 @@ export default function PrideScreen() {
       ) : null}
 
       <View style={{ flexDirection: "row", gap: space.sm }}>
-        <Stat value={p.activeDays} label={p.activeDays > 1 ? "jours de travail" : "jour de travail"} tint={color.teal} />
-        {/* Pas de « 0 notion » ni de « 0 minute » : la page montre ce qui est fait. */}
+        {/* Pas de « 0 jour », « 0 notion » ni « 0 minute » : la page montre ce qui est fait. */}
+        {p.activeDays ? <Stat value={p.activeDays} label={p.activeDays > 1 ? "jours de travail" : "jour de travail"} tint={color.teal} /> : null}
         {p.notions.length ? <Stat value={p.notions.length} label={p.notions.length > 1 ? "notions apprises" : "notion apprise"} tint={color.brand} /> : null}
         {p.minutes ? <Stat value={p.minutes} label={p.minutes > 1 ? "minutes de révision" : "minute de révision"} tint={color.sky} /> : null}
       </View>
@@ -211,7 +211,7 @@ export default function PrideScreen() {
 
       {asParent || (!thisWeek && !p.sent) ? null : (
         <>
-          <Field label="Un mot pour mes parents (si tu veux)" value={message} onChangeText={setMessage} multiline maxLength={400} placeholder="Cette semaine, je suis le plus fier de…" />
+          <Field label="Un mot pour mes parents (si tu veux)" value={message} onChangeText={setMessage} multiline maxLength={400} placeholder="Cette semaine, ma plus grande fierté, c'est…" />
           <Button icon={p.sent ? "refresh" : "send"} label={p.sent ? "Mettre à jour ma page" : "Envoyer à mes parents"} loading={send.isPending} onPress={() => send.mutate()} />
           {p.sent ? (
             <T v="small" style={{ textAlign: "center" }}>

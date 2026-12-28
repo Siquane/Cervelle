@@ -175,7 +175,7 @@ function IslandPath({ islands, here, onOpen }: { islands: Island[]; here: Island
                   {isl.name}
                 </T>
                 <View style={{ marginTop: 2, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 1, backgroundColor: isl.complete ? GOLD : "#FFFFFF" }}>
-                  <T style={{ fontFamily: font.textBold, fontSize: 12, color: isl.complete ? INK : fog ? "#5E5794" : look.dark }}>{isl.complete ? "Explorée !" : fog ? "Dans le brouillard" : `${isl.explored}/${isl.spots}`}</T>
+                  <T style={{ fontFamily: font.textBold, fontSize: 13, color: isl.complete ? INK : fog ? "#5E5794" : look.dark }}>{isl.complete ? "Explorée !" : fog ? "Dans le brouillard" : `${isl.explored}/${isl.spots}`}</T>
                 </View>
               </Pressable>
             );
@@ -246,7 +246,7 @@ export default function TreasureMapScreen() {
                 <T style={{ fontFamily: font.title, fontSize: size.lg, color: "#FFFFFF" }}>
                   {found ? `${found} lieu${found > 1 ? "x" : ""} découvert${found > 1 ? "s" : ""}` : "À l'aventure !"}
                 </T>
-                <T style={{ color: SOFT, fontSize: size.sm }}>Chaque notion « Maîtrisé » chasse un nuage. 12 lieux et le coffre de l'île s'ouvre !</T>
+                <T style={{ color: SOFT, fontSize: size.sm }}>Chaque notion « Maîtrisé » chasse un nuage. 12 lieux et le coffre de l'île s'ouvre{"\u00a0"}!</T>
               </View>
             </View>
             <IslandPath islands={m.islands} here={here} onOpen={setOpen} />

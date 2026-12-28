@@ -45,19 +45,19 @@ export default function Sheets() {
   const s = sheets[index];
   if (revision.isLoading) return <Loading />;
   if (revision.error && !revision.data) return <Page header={<TopBar title="Fiches" />}><ErrorBox message={errorMessage(revision.error)} onRetry={() => revision.refetch()} /></Page>;
-  if (!s) return <Page header={<TopBar title="Fiches" />}><T v="body">Pas de fiche pour cette révision. Fais le quiz pour t'entraîner.</T></Page>;
+  if (!s) return <Page header={<TopBar title="Fiches" />}><T v="body">Pas de fiche pour cette leçon. Fais le quiz pour t'entraîner.</T></Page>;
   const last = index === sheets.length - 1;
 
   return (
     <Page
       header={<TopBar title={`Fiche ${index + 1}/${sheets.length}`} />}
       footer={
-        <View style={{ flexDirection: "row", gap: space.md, padding: 20 }}>
-          <Button tone="white" icon="arrow-back" label="Avant" disabled={index === 0} onPress={() => setIndex(index - 1)} style={{ flex: 1 }} />
+        <View style={{ flexDirection: "row", gap: space.sm, padding: 20 }}>
+          <Button tone="white" icon="arrow-back" label="Précédente" disabled={index === 0} onPress={() => setIndex(index - 1)} style={{ flex: 1 }} />
           {last ? (
-            <Button icon="checkmark" label="J'ai fini" loading={finish.isPending} onPress={() => finish.mutate()} style={{ flex: 1.4 }} />
+            <Button icon="checkmark" label="J'ai fini" loading={finish.isPending} onPress={() => finish.mutate()} style={{ flex: 1 }} />
           ) : (
-            <Button icon="arrow-forward" label="Suivante" onPress={() => setIndex(index + 1)} style={{ flex: 1.4 }} />
+            <Button icon="arrow-forward" label="Suivante" onPress={() => setIndex(index + 1)} style={{ flex: 1 }} />
           )}
         </View>
       }

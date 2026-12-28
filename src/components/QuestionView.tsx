@@ -170,7 +170,7 @@ export function QuestionView({ q, onAnswer, locked, verdict, mode, frame }: { q:
             autoCorrect={false}
             returnKeyType="done"
             onSubmitEditing={() => text.trim() && !locked && onAnswer(text.trim())}
-            style={{ flex: 1, minHeight: 56, borderRadius: radius.md, borderWidth: 2, borderColor: verdict ? (verdict.correct ? color.green : color.red) : color.line, backgroundColor: color.card, paddingHorizontal: 16, fontFamily: font.readBold, fontSize: readSize(size.lg), color: color.ink }}
+            style={{ flex: 1, minHeight: 56, borderRadius: radius.md, borderWidth: 2, borderColor: verdict ? (verdict.correct ? color.green : color.red) : color.trackEdge, backgroundColor: color.card, paddingHorizontal: 16, fontFamily: font.readBold, fontSize: readSize(size.lg), color: color.ink }}
           />
           <MicButton onText={setText} disabled={locked} />
           </View>
@@ -203,13 +203,6 @@ function Prompt({ q, extra = [], frame }: { q: Question; extra?: string[]; frame
               <SpeakButton id={`q-${q.id}`} text={[said, ...extra].join(". ")} />
             </View>
             {q.type === "trous" ? <BlankPrompt prompt={q.prompt} big /> : <T read v="title">{q.prompt}</T>}
-            <View style={{ flex: 1 }} />
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <Ionicons name="layers" size={14} color={color.muted} />
-              <T v="small">
-                Carte {frame.index} sur {frame.total}
-              </T>
-            </View>
           </View>
         )}
       </View>

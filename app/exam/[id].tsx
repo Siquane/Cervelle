@@ -7,7 +7,7 @@ import { keys, learnerPath, useExam } from "../../src/api/hooks";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { Button, Card, ErrorBox, Loading, Page, T, TopBar } from "../../src/components/ui";
 import { useLid } from "../../src/lib/lid";
-import { color, font, space } from "../../src/theme/tokens";
+import { color, space } from "../../src/theme/tokens";
 
 export default function ExamScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -43,13 +43,8 @@ export default function ExamScreen() {
       ) : null}
       {a ? (
         <>
-          <Card style={{ alignItems: "center", gap: space.sm, backgroundColor: color.brandSoft, borderColor: color.brandSoft }}>
-            {a.note ? <T style={{ fontFamily: font.title, fontSize: 48, lineHeight: 58, color: color.brandDark }}>{a.note}</T> : null}
-            {e?.revisionTitle ? <T v="bodyBold">{e.revisionTitle}</T> : null}
-            <T v="body" style={{ textAlign: "center" }}>
-              {a.resume}
-            </T>
-          </Card>
+          {/* D'abord ce qui est réussi. La note reste en petit : elle sert à repérer, pas à juger. */}
+          {e?.revisionTitle ? <T v="h2">{e.revisionTitle}</T> : null}
           {a.points_forts.length ? (
             <Card style={{ gap: space.sm }}>
               <T v="label" style={{ color: color.green }}>
@@ -65,6 +60,14 @@ export default function ExamScreen() {
               ))}
             </Card>
           ) : null}
+          <Card style={{ gap: space.sm }}>
+            <T v="body">{a.resume}</T>
+            {a.note ? (
+              <T v="small" style={{ textAlign: "right" }}>
+                Note : {a.note}
+              </T>
+            ) : null}
+          </Card>
           {a.erreurs.length ? <T v="h2">Tes erreurs expliquées</T> : null}
           {a.erreurs.map((er, i) => (
             <Card key={i} style={{ gap: space.sm }}>
@@ -96,7 +99,7 @@ export default function ExamScreen() {
               ))}
             </Card>
           ) : null}
-          {e?.revisionId ? <Button tone="sun" icon="refresh" label="Revoir les notions ratées" onPress={() => router.push({ pathname: "/quiz", params: { lid, mode: "a_revoir" } })} /> : null}
+          {e?.revisionId ? <Button tone="sun" icon="refresh" label="Travailler ce qu'il me reste" onPress={() => router.push({ pathname: "/quiz", params: { lid, mode: "a_revoir" } })} /> : null}
           <Button tone="white" emoji="💬" label="Demander une explication" onPress={() => router.push({ pathname: "/assistant", params: { lid, revisionId: e?.revisionId ?? undefined } })} />
         </>
       ) : null}

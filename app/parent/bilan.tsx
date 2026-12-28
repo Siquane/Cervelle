@@ -85,11 +85,11 @@ export default function Bilan() {
             <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, height: 120 }}>
               {w.perDay.map((d, i) => (
                 <View key={d.day} style={{ flex: 1, alignItems: "center", gap: 4 }}>
-                  <T v="small" style={{ fontSize: 11 }}>
+                  <T v="small" style={{ fontSize: 13 }}>
                     {d.minutes || ""}
                   </T>
                   <View style={{ width: "100%", height: Math.max(4, (d.minutes / maxDay) * 80), borderRadius: 6, backgroundColor: d.minutes ? tint.main : color.line }} />
-                  <T v="label" style={{ fontSize: 11 }}>
+                  <T v="label" style={{ fontSize: 13 }}>
                     {WEEKDAYS_LETTER[i]}
                   </T>
                 </View>

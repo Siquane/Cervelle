@@ -40,7 +40,7 @@ function RewardArt({ r, big = false }: { r: AdventReward; big?: boolean }) {
   return (
     <View style={{ alignItems: "center" }}>
       <Ionicons name="trophy" size={big ? 60 : 26} color="#1B7A4A" />
-      {big ? null : <T style={{ fontFamily: font.textBold, fontSize: 11, color: INK }}>Défi</T>}
+      {big ? null : <T style={{ fontFamily: font.textBold, fontSize: 13, color: INK }}>Défi</T>}
     </View>
   );
 }
@@ -85,7 +85,7 @@ function Door({ c, isToday, onPress }: { c: AdventCell; isToday: boolean; onPres
       {c.opened && c.reward ? (
         <>
           <RewardArt r={c.reward} />
-          <T style={{ position: "absolute", top: 4, left: 7, fontFamily: font.textBold, fontSize: 12, color: INK }}>{c.day}</T>
+          <T style={{ position: "absolute", top: 4, left: 7, fontFamily: font.textBold, fontSize: 13, color: INK }}>{c.day}</T>
         </>
       ) : (
         <>

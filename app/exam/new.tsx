@@ -69,7 +69,7 @@ export default function NewExam() {
       )}
       {ready.length ? (
         <View style={{ gap: space.sm }}>
-          <T v="bodyBold">Sur quelle révision ? (facultatif)</T>
+          <T v="bodyBold">Sur quelle leçon ? (facultatif)</T>
           <T v="small">Les notions ratées repasseront en « À revoir ».</T>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
             <Chip label="Aucune" on={revisionId === null} onPress={() => setRevisionId(null)} />

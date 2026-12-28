@@ -83,7 +83,7 @@ export default function Learners() {
       {learners.data?.map((l) => <LearnerCard key={l.id} l={l} />)}
       <Button label="Ajouter un enfant" icon="person-add" onPress={() => router.push("/parent/learner")} />
       <T v="small" style={{ color: color.muted }}>
-        Chaque enfant a son espace, ses révisions et sa mascotte. Tu peux tout voir et tout faire depuis ton espace parent.
+        Chaque enfant a son espace, ses leçons et sa mascotte. Tu peux tout voir et tout faire depuis ton espace parent.
       </T>
     </Page>
   );

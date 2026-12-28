@@ -97,7 +97,7 @@ export default function Duo() {
               placeholder={p === 0 ? `Personne 1 (${home.data?.learner.name ?? "toi"})` : "Prénom de la personne 2"}
               placeholderTextColor={color.faint}
               accessibilityLabel={p === 0 ? "Prénom de la personne 1" : "Prénom de la personne 2"}
-              style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, paddingHorizontal: 16, fontFamily: font.text, fontSize: size.md, color: color.ink }}
+              style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, paddingHorizontal: 16, fontFamily: font.text, fontSize: size.md, color: color.ink }}
             />
           ))}
           <Button emoji="🤝" label="C'est parti" disabled={!names[1].trim()} onPress={() => setPhase("handoff")} />
@@ -159,7 +159,7 @@ export default function Duo() {
             {who[0]} {scores[0]} – {scores[1]} {who[1]}
           </T>
           <Button icon="refresh" label="Rejouer" onPress={restart} style={{ alignSelf: "stretch" }} />
-          <Button tone="white" icon="arrow-back" label="Retour à la révision" onPress={() => router.back()} style={{ alignSelf: "stretch" }} />
+          <Button tone="white" icon="arrow-back" label="Retour à la leçon" onPress={() => router.back()} style={{ alignSelf: "stretch" }} />
         </Card>
       ) : null}
     </Page>

@@ -156,11 +156,11 @@ export default function ProgressTab() {
           <View style={{ flexDirection: "row", alignItems: "flex-end", height: 140, gap: space.sm }} accessibilityLabel={s.week.map((d) => `${d.minutes} minutes`).join(", ")}>
             {s.week.map((d) => (
               <View key={d.day} style={{ flex: 1, alignItems: "center", gap: 4 }}>
-                <T v="small" style={{ fontSize: 11 }}>
+                <T v="small" style={{ fontSize: 13 }}>
                   {d.minutes ? d.minutes : ""}
                 </T>
                 <View style={{ width: "100%", height: Math.max(4, (d.minutes / maxWeek) * 100), borderRadius: 8, backgroundColor: d.minutes ? tint.main : color.line }} />
-                <T v="label" style={{ fontSize: 11 }}>
+                <T v="label" style={{ fontSize: 13 }}>
                   {WEEKDAYS_LETTER[weekdayOf(d.day)]}
                 </T>
               </View>

@@ -49,7 +49,7 @@ export default function Brevet() {
                 <View style={{ flex: 1 }}>
                   <T v="bodyBold">{s.label}</T>
                   <T v="small">
-                    {s.revisions ? `Basé sur ${s.revisions} révision${s.revisions > 1 ? "s" : ""} et le programme de 3e` : "Basé sur le programme de 3e (pas encore de révision dans cette matière)"}
+                    {s.revisions ? `Basé sur ${s.revisions} leçon${s.revisions > 1 ? "s" : ""} et le programme de 3e` : "Basé sur le programme de 3e (pas encore de leçon dans cette matière)"}
                   </T>
                 </View>
               </View>

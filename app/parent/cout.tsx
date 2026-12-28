@@ -12,7 +12,7 @@ import { color, font, size, space } from "../../src/theme/tokens";
 // but have no cost: the average uses only the measured ones.
 
 const KIND_LABEL: Record<UsageKind, string> = {
-  revision: "Révisions préparées",
+  revision: "Leçons préparées",
   exam: "Interros corrigées",
   assistant: "Questions à Cervelle",
   grading: "Réponses courtes corrigées",

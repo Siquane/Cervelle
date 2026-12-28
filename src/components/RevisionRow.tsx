@@ -2,10 +2,10 @@ import { ActivityIndicator, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import type { RevisionCard } from "../api/types";
-import { notionsLabel, shortDate, whenLabel } from "../lib/format";
+import { shortDate, whenLabel } from "../lib/format";
 import { color, space } from "../theme/tokens";
 import { RevisionIcon } from "./bits";
-import { Card, ProgressBar, T } from "./ui";
+import { Card, NotionsBar, T } from "./ui";
 
 export function RevisionRow({ r, lid }: { r: RevisionCard; lid: string }) {
   return (
@@ -29,10 +29,8 @@ export function RevisionRow({ r, lid }: { r: RevisionCard; lid: string }) {
             <T v="small" numberOfLines={1}>
               {[r.subject, r.examDate ? `interro ${whenLabel(r.examDate)}` : `ajoutée le ${shortDate(r.createdAt)}`].filter(Boolean).join(" · ")}
             </T>
-            {/* Une barre, sans pourcentage : on montre le chemin parcouru, pas une note. */}
-            <View accessible accessibilityLabel={notionsLabel(r.counts)}>
-              <ProgressBar value={r.progress} height={8} tint={color.teal} />
-            </View>
+            {/* Une part par notion, sans pourcentage : on montre le chemin parcouru, pas une note. */}
+            <NotionsBar counts={r.counts} />
           </>
         )}
       </View>

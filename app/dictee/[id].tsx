@@ -201,7 +201,7 @@ export default function DictationRun() {
           accessibilityLabel="Écris la phrase"
           placeholder="Écris la phrase ici"
           placeholderTextColor={color.faint}
-          style={{ minHeight: 130, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, padding: 16, textAlignVertical: "top", fontFamily: font.textSemi, fontSize: size.lg, color: color.ink }}
+          style={{ minHeight: 130, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, backgroundColor: color.card, padding: 16, textAlignVertical: "top", fontFamily: font.textSemi, fontSize: size.lg, color: color.ink }}
         />
       )}
       {answer.error ? <ErrorBox message={errorMessage(answer.error)} onRetry={() => answer.reset()} /> : null}

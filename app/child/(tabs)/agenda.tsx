@@ -60,10 +60,10 @@ export default function AgendaTab() {
           <T v="h2" style={{ flex: 1 }}>
             {MONTHS[m - 1].charAt(0).toUpperCase() + MONTHS[m - 1].slice(1)} {y}
           </T>
-          <Pressable accessibilityRole="button" accessibilityLabel="Semaine d'avant" hitSlop={8} onPress={() => setDay(addDays(day, -7))}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Semaine d'avant" onPress={() => setDay(addDays(day, -7))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="chevron-back-circle" size={34} color={color.ink} />
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Semaine d'après" hitSlop={8} onPress={() => setDay(addDays(day, 7))}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Semaine d'après" onPress={() => setDay(addDays(day, 7))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="chevron-forward-circle" size={34} color={color.ink} />
           </Pressable>
         </View>
@@ -80,7 +80,7 @@ export default function AgendaTab() {
                 onPress={() => setDay(d)}
                 style={{ flex: 1, alignItems: "center", paddingVertical: 8, borderRadius: radius.md, backgroundColor: on ? color.brandFill : d === today ? color.brandSoft : "transparent", gap: 2 }}
               >
-                <T v="label" style={{ color: on ? color.white : color.muted, fontSize: 11 }}>
+                <T v="label" style={{ color: on ? color.white : color.muted, fontSize: 13 }}>
                   {WEEKDAYS_SHORT[i]}
                 </T>
                 <T style={{ fontFamily: font.title, fontSize: size.lg, lineHeight: 26, color: on ? color.white : color.ink }}>{dayNumber(d)}</T>

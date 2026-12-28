@@ -11,7 +11,7 @@ import { DateField } from "../../src/components/DateField";
 import { Mascot } from "../../src/components/mascot/Mascot";
 import { BossArt, bossName } from "../../src/components/Boss";
 import { SlideIn } from "../../src/components/motion";
-import { Button, Card, ErrorBox, Loading, Page, ProgressBar, Segmented, T, TopBar } from "../../src/components/ui";
+import { Button, Card, ErrorBox, Loading, NotionsBar, Page, Segmented, T, TopBar } from "../../src/components/ui";
 import { notionsLabel, shortDate, whenLabel } from "../../src/lib/format";
 import { useLid } from "../../src/lib/lid";
 import { color, font, radius, space } from "../../src/theme/tokens";
@@ -63,12 +63,13 @@ function BossCard({ r, lid }: { r: RevisionDetail; lid: string }) {
 
 function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
   const [open, setOpen] = useState<string | null>(r.notions[0]?.id ?? null);
+  const { asParent } = useLid();
   const [more, setMore] = useState(false);
   // What is left to learn, rather than a mark.
   const toReview = r.notions.flatMap((n): { mastery: string }[] => (n.children.length ? n.children : [n])).filter((n) => n.mastery !== "mastered").length;
   const toReviewLabel = toReview ? `${toReview} notion${toReview > 1 ? "s" : ""} à revoir` : "tout est compris";
   const leaves = r.notions.flatMap((n): { mastery: string }[] => (n.children.length ? n.children : [n]));
-  const learned = notionsLabel({ mastered: leaves.filter((n) => n.mastery === "mastered").length, review: leaves.filter((n) => n.mastery === "review").length, new: leaves.filter((n) => n.mastery === "new").length });
+  const counts = { mastered: leaves.filter((n) => n.mastery === "mastered").length, review: leaves.filter((n) => n.mastery === "review").length, new: leaves.filter((n) => n.mastery === "new").length };
   const play = (mode: QuizMode) => router.push({ pathname: "/quiz", params: { lid, revisionId: r.id, mode } });
   // « Apprends-le à papa/maman » : 5 questions de la leçon envoyées aux parents (dans Passerelle).
   const teach = useMutation({
@@ -85,8 +86,8 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
       <Card style={{ gap: space.sm }}>
         {/* Ce qui est appris, en notions : pas de pourcentage qui ressemble à une note. */}
         <View style={{ gap: space.xs, marginBottom: space.sm }}>
-          <T v="bodyBold">{learned}</T>
-          <ProgressBar value={r.progress} tint={color.teal} />
+          <T v="bodyBold">{notionsLabel(counts)}</T>
+          <NotionsBar counts={counts} height={12} />
         </View>
         {/* Un seul gros bouton : Cervelle choisit les questions (les notions à revoir d'abord). */}
         <Button emoji="⚡" label="Réviser · 5 minutes" onPress={() => play("express")} />
@@ -115,7 +116,7 @@ function Progression({ r, lid }: { r: RevisionDetail; lid: string }) {
 
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <T v="h2" style={{ flex: 1 }}>
-          Ses connaissances
+          {asParent ? "Ses connaissances" : "Ce que je sais"}
         </T>
         <MasteryHelp />
       </View>
@@ -235,7 +236,7 @@ export default function RevisionScreen() {
                 <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.md, rowGap: 2 }}>
                   <Meta icon="calendar-outline" text={r.examDate ? `Interro ${whenLabel(r.examDate)}` : shortDate(r.createdAt)} />
                   <Meta icon="camera-outline" text={`${r.photoCount} ${r.photoCount > 1 ? "pages" : "page"}`} />
-                  <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push({ pathname: "/revision/pages", params: { lid, id: r.id } })} style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+                  <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/revision/pages", params: { lid, id: r.id } })} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 2 }}>
                     <Ionicons name="add-circle" size={18} color={color.sky} />
                     <T v="small" style={{ color: color.sky, fontFamily: font.textBold }}>
                       Ajouter des pages
@@ -282,12 +283,12 @@ export default function RevisionScreen() {
         <Button
           tone="danger"
           icon="trash"
-          label="Supprimer la révision"
+          label="Supprimer la leçon"
           loading={remove.isPending}
           onPress={() =>
-            Alert.alert("Supprimer la révision ?", "Les fiches, les questions et les progrès de cette révision seront effacés.", [
+            Alert.alert("Supprimer la leçon ?", "Les fiches, les questions et les progrès de cette leçon seront effacés.", [
               { text: "Garder", style: "cancel" },
-              { text: "Supprimer la révision", style: "destructive", onPress: () => { setMenu(false); remove.mutate(undefined, { onSuccess: () => router.back(), onError: (e) => Alert.alert("Oups, la révision n'est pas supprimée", errorMessage(e)) }); } },
+              { text: "Supprimer la leçon", style: "destructive", onPress: () => { setMenu(false); remove.mutate(undefined, { onSuccess: () => router.back(), onError: (e) => Alert.alert("Oups, la leçon n'est pas supprimée", errorMessage(e)) }); } },
             ])
           }
         />

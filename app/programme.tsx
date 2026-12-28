@@ -7,7 +7,7 @@ import { useProgramme } from "../src/api/hooks";
 import type { ProgrammeChapter } from "../src/api/types";
 import { Chip } from "../src/components/Chip";
 import { Mascot } from "../src/components/mascot/Mascot";
-import { Button, Card, ErrorBox, Loading, Page, ProgressBar, T, TopBar } from "../src/components/ui";
+import { Button, Card, ErrorBox, Loading, NotionsBar, Page, ProgressBar, T, TopBar } from "../src/components/ui";
 import { useLid } from "../src/lib/lid";
 import { color, radius, space, themed } from "../src/theme/tokens";
 
@@ -65,7 +65,7 @@ function ChapterCard({ c, lid, subject }: { c: ProgrammeChapter; lid: string; su
               <T v="bodyBold" numberOfLines={1}>
                 {r.title}
               </T>
-              <ProgressBar value={r.progress} tint={color.teal} height={8} />
+              {r.counts ? <NotionsBar counts={r.counts} /> : null}
             </Card>
           ))}
           <Button small tone="white" emoji="📷" label={c.revisions.length ? "Ajouter un autre cours" : "Réviser ce chapitre"} onPress={() => router.push({ pathname: "/revision/new", params: { lid, subject } })} />

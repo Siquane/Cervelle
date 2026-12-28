@@ -25,6 +25,19 @@ describe.each(["light", "dark"] as const)("couleurs de l'accueil, thème %s", (s
       expect(ratio(color.muted, bg)).toBeGreaterThanOrEqual(4.5);
     }
   });
+  it("les teintes de texte se lisent sur la carte, le fond et leur fond pâle", () => {
+    for (const [fg, soft] of [
+      [color.brandDark, color.brandSoft],
+      [color.tealDark, color.tealSoft],
+      [color.skyDark, color.skySoft],
+      [color.redDark, color.redSoft],
+    ])
+      for (const bg of [color.card, color.bg, soft]) expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+  it("le bord d'un champ à remplir se voit", () => {
+    expect(ratio(color.trackEdge, color.card)).toBeGreaterThanOrEqual(3);
+    expect(ratio(color.trackEdge, color.bg)).toBeGreaterThanOrEqual(3);
+  });
   it("les pastilles de l'Avent se lisent", () => {
     expect(ratio(color.white, color.adventNight)).toBeGreaterThanOrEqual(4.5);
     expect(ratio(color.adventText, color.adventNight)).toBeGreaterThanOrEqual(4.5);

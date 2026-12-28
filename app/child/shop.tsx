@@ -69,34 +69,34 @@ function Tile({ item, tried, onTry, tileW, level }: { item: ShopItem; tried: boo
   let foot: React.ReactNode;
   if (item.equipped) {
     foot = (
-      <T v="small" style={{ color: color.teal, fontFamily: font.textBold, fontSize: 12 }}>
+      <T v="small" style={{ color: color.teal, fontFamily: font.textBold, fontSize: 13 }}>
         Porté
       </T>
     );
   } else if (item.gift) {
     foot = (
       <View style={{ backgroundColor: color.brandSoft, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
-        <T v="small" numberOfLines={1} style={{ color: color.brand, fontFamily: font.textBold, fontSize: 10 }}>
+        <T v="small" numberOfLines={1} style={{ color: color.brand, fontFamily: font.textBold, fontSize: 13 }}>
           Offert
         </T>
       </View>
     );
   } else if (item.owned) {
-    foot = <T v="small" style={{ fontSize: 12 }}>À toi</T>;
+    foot = <T v="small" style={{ fontSize: 13 }}>À toi</T>;
   } else if (tag) {
     foot = (
       <View style={{ backgroundColor: tag.bg, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
-        <T v="small" numberOfLines={1} style={{ color: tag.fg, fontFamily: font.textBold, fontSize: 10 }}>
+        <T v="small" numberOfLines={1} style={{ color: tag.fg, fontFamily: font.textBold, fontSize: 13 }}>
           {item.kind === "legendaire" ? tag.label : item.kind === "badge" ? "Badge" : "À gagner"}
         </T>
       </View>
     );
   } else if (!item.onSale && item.season) {
-    foot = <T v="small" style={{ fontSize: 11, textAlign: "center" }}>Le {nextDate(item.season[0])}</T>;
+    foot = <T v="small" style={{ fontSize: 13, textAlign: "center" }}>Le {nextDate(item.season[0])}</T>;
   } else if (waits) {
     foot = (
       <View style={{ backgroundColor: color.skySoft, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 1 }}>
-        <T v="small" numberOfLines={1} style={{ color: color.sky, fontFamily: font.textBold, fontSize: 10 }}>
+        <T v="small" numberOfLines={1} style={{ color: color.sky, fontFamily: font.textBold, fontSize: 13 }}>
           Niveau {item.level}
         </T>
       </View>
@@ -127,7 +127,7 @@ function Tile({ item, tried, onTry, tileW, level }: { item: ShopItem; tried: boo
       ) : item.gift ? (
         <View style={{ position: "absolute", top: 4, left: 4, flexDirection: "row", alignItems: "center", gap: 2, backgroundColor: color.brandFill, borderRadius: radius.pill, paddingHorizontal: 5, zIndex: 2 }}>
           <Ionicons name="gift" size={10} color={color.white} />
-          <T v="small" style={{ color: color.white, fontFamily: font.textBold, fontSize: 10 }}>
+          <T v="small" style={{ color: color.white, fontFamily: font.textBold, fontSize: 13 }}>
             Cadeau
           </T>
         </View>
@@ -137,7 +137,7 @@ function Tile({ item, tried, onTry, tileW, level }: { item: ShopItem; tried: boo
         </View>
       ) : item.kind === "saison" ? (
         <View style={{ position: "absolute", top: 4, left: 4, backgroundColor: color.sunSoft, borderRadius: radius.pill, paddingHorizontal: 5, zIndex: 2 }}>
-          <T v="small" style={{ color: color.sunDark, fontFamily: font.textBold, fontSize: 10 }}>
+          <T v="small" style={{ color: color.sunDark, fontFamily: font.textBold, fontSize: 13 }}>
             Saison
           </T>
         </View>
@@ -149,7 +149,7 @@ function Tile({ item, tried, onTry, tileW, level }: { item: ShopItem; tried: boo
       ) : (
         <Mascot size={62} accessories={[item.id]} />
       )}
-      <FitLabel text={item.name} base={12} style={{ fontFamily: font.textBold, color: color.ink }} />
+      <FitLabel text={item.name} base={13} style={{ fontFamily: font.textBold, color: color.ink }} />
       {foot}
     </Pressable>
   );
@@ -185,8 +185,8 @@ function NoneTile({ label, on, disabled, onPress, tileW, decor }: { label: strin
       <View style={{ height: decor ? 56 : (62 * 214) / 220, paddingBottom: decor ? 0 : 2, alignItems: "center", justifyContent: decor ? "center" : "flex-end" }}>
         <Ionicons name="ban-outline" size={40} color={color.muted} />
       </View>
-      <FitLabel text="Aucun" base={12} style={{ fontFamily: font.textBold, color: color.ink }} />
-      <T v="small" style={{ fontSize: 12, ...(on ? { color: color.teal, fontFamily: font.textBold } : {}) }}>
+      <FitLabel text="Aucun" base={13} style={{ fontFamily: font.textBold, color: color.ink }} />
+      <T v="small" style={{ fontSize: 13, ...(on ? { color: color.teal, fontFamily: font.textBold } : {}) }}>
         {on ? "Choisi" : "Enlever"}
       </T>
     </Pressable>
@@ -287,9 +287,9 @@ export default function Shop() {
               </View>
             </Scene>
             <View style={{ position: "absolute", top: space.md, left: space.md, right: 64, flexDirection: "row" }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: color.card, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 }}>
+              <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: color.card, borderRadius: radius.lg, paddingHorizontal: 12, paddingVertical: 6 }}>
                 <Ionicons name="sparkles" size={14} color={color.brand} />
-                <T v="small" numberOfLines={1} style={{ fontFamily: font.textBold, color: color.ink, flexShrink: 1 }}>
+                <T v="small" numberOfLines={2} style={{ fontFamily: font.textBold, color: color.ink, flexShrink: 1 }}>
                   {tried ? `Tu essaies : ${tried.name}` : "Touche un objet pour l'essayer"}
                 </T>
               </View>
@@ -352,7 +352,7 @@ export default function Shop() {
                 <Mascot size={52} accessories={[gift.id]} />
               )}
               <View style={{ flex: 1 }}>
-                <T v="small" style={{ color: "rgba(255,255,255,0.85)", fontFamily: font.textBold, fontSize: 11 }}>
+                <T v="small" style={{ color: "rgba(255,255,255,0.85)", fontFamily: font.textBold, fontSize: 13 }}>
                   CADEAU DU JOUR
                 </T>
                 <T v="bodyBold" style={{ color: color.white }}>
@@ -365,7 +365,7 @@ export default function Shop() {
             <Pressable accessibilityRole="button" accessibilityLabel={`En ce moment : ${seasonal.name}. Touche pour l'essayer.`} onPress={() => tryItem(seasonal)} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, backgroundColor: color.brandFill, paddingHorizontal: space.md, paddingVertical: space.sm, opacity: pressed ? 0.9 : 1 })}>
               <Mascot size={52} accessories={seasonal.slot === "decor" ? [] : [seasonal.id]} />
               <View style={{ flex: 1 }}>
-                <T v="small" style={{ color: "rgba(255,255,255,0.85)", fontFamily: font.textBold, fontSize: 11 }}>
+                <T v="small" style={{ color: "rgba(255,255,255,0.85)", fontFamily: font.textBold, fontSize: 13 }}>
                   EN CE MOMENT
                 </T>
                 <T v="bodyBold" style={{ color: color.white }}>
@@ -384,7 +384,7 @@ export default function Shop() {
                 return (
                   <Pressable key={r.slot} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={r.label} onPress={() => setSlot(r.slot)} style={{ minWidth: 62, alignItems: "center", gap: 2, paddingHorizontal: 10, paddingVertical: 8, borderRadius: radius.md, backgroundColor: on ? color.brandFill : color.bg }}>
                     <Ionicons name={r.icon} size={22} color={on ? color.white : color.ink} />
-                    <T v="small" style={{ fontFamily: font.textBold, fontSize: 12, color: on ? color.white : color.ink }}>
+                    <T v="small" style={{ fontFamily: font.textBold, fontSize: 13, color: on ? color.white : color.ink }}>
                       {r.label}
                     </T>
                   </Pressable>

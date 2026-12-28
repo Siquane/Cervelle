@@ -13,7 +13,7 @@ import { Alive, Cascade, useBlink } from "../../../src/components/motion";
 import { Mascot } from "../../../src/components/mascot/Mascot";
 import { Scene } from "../../../src/components/mascot/Scene";
 import { RevisionRow } from "../../../src/components/RevisionRow";
-import { Button, Card, ErrorBox, Loading, ProgressBar, T } from "../../../src/components/ui";
+import { Button, Card, ErrorBox, Loading, NotionsBar, ProgressBar, T } from "../../../src/components/ui";
 import { Emoji } from "../../../src/components/Emoji";
 import { daysUntil, notionsLabel, untilLabel, whenLabel } from "../../../src/lib/format";
 import { flightOpen } from "../../../src/lib/flight";
@@ -229,7 +229,7 @@ export default function ChildHome() {
                     <T v="small">{today.sub}</T>
                   </View>
                 </View>
-                {today.r ? <ProgressBar value={today.r.progress} tint={tint.main} track={color.line} height={8} /> : null}
+                {today.r ? <NotionsBar counts={today.r.counts} /> : null}
                 <Button emoji="⚡" label="Réviser · 5 minutes" onPress={today.run} />
                 {/* Le coffre du jour : il s'ouvre quand les 3 missions de révision sont faites. */}
                 <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>

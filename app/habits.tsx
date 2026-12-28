@@ -120,9 +120,9 @@ export default function Habits() {
                     accessibilityLabel={`${h.title}, ${WEEKDAYS[i]}`}
                     disabled={!tickable}
                     onPress={() => tick.mutate({ id: h.id, day: d, on })}
-                    style={{ alignItems: "center", gap: 4 }}
+                    style={{ flex: 1, alignItems: "center", gap: 4 }}
                   >
-                    <T v="label" style={{ fontSize: 11, color: d === today ? color.ink : color.muted }}>
+                    <T v="label" style={{ fontSize: 13, color: d === today ? color.ink : color.muted }}>
                       {WEEKDAYS_LETTER[i]}
                     </T>
                     <View
@@ -171,9 +171,9 @@ export default function Habits() {
             </Pressable>
           ))}
         </View>
-        <View style={{ flexDirection: "row", gap: space.md }}>
+        <View style={{ flexDirection: "row", gap: space.sm }}>
           {Object.entries(learnerColor).map(([k, c]) => (
-            <Pressable key={k} accessibilityRole="radio" accessibilityState={{ selected: tint === k }} accessibilityLabel={k} onPress={() => setTint(k)} style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: c.main, borderWidth: 3, borderColor: tint === k ? color.ink : "transparent" }} />
+            <Pressable key={k} accessibilityRole="radio" accessibilityState={{ selected: tint === k }} accessibilityLabel={k} onPress={() => setTint(k)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.main, borderWidth: 3, borderColor: tint === k ? color.ink : "transparent" }} />
           ))}
         </View>
         <T v="bodyBold">Quels jours ?</T>

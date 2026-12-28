@@ -24,6 +24,20 @@ import { useSession } from "../../src/state/session";
 import { useParentWidget } from "../../src/widgets/useParentWidget";
 import { color, font, learnerColorOf, space } from "../../src/theme/tokens";
 
+/** Leçons montrées d'abord ; les autres se déplient. */
+const LESSONS = 3;
+
+function Fold({ open, label, onPress }: { open: boolean; label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ expanded: open }} style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.xs, minHeight: 48 }}>
+      <T v="bodyBold" style={{ color: color.brand }}>
+        {label}
+      </T>
+      <Ionicons name={open ? "chevron-up" : "chevron-down"} size={22} color={color.brand} />
+    </Pressable>
+  );
+}
+
 export default function ParentHome() {
   useParentWeeklyReminder();
   useParentWidget();
@@ -34,6 +48,7 @@ export default function ParentHome() {
   const pride = usePrideToAnswer(selected?.id ?? "");
   const [range, setRange] = useState<"total" | "week">("week");
   const [allSessions, setAllSessions] = useState(false);
+  const [allLessons, setAllLessons] = useState(false);
   const [orga, setOrga] = useState(false);
   const [menu, setMenu] = useState(false);
   const session = useSession((s) => s.session);
@@ -130,7 +145,29 @@ export default function ParentHome() {
             </Card>
           ) : null}
           <Button label="Ajouter une leçon" icon="camera" onPress={() => router.push({ pathname: "/revision/new", params: { lid: selected.id } })} style={{ minHeight: 72 }} />
+          <Button tone="white" emoji="🎮" label={`Ouvrir l'espace ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child", params: { lid: selected.id } })} />
           <Button tone="white" icon="stats-chart" label={`Bilan de la semaine ${de(selected.name)}`} onPress={() => router.push("/parent/bilan")} />
+          {/* Le reste, replié : on l'ouvre quand on en a besoin. */}
+          <Pressable accessibilityRole="button" accessibilityState={{ expanded: orga }} onPress={() => setOrga(!orga)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 48 }}>
+            <T v="h3" style={{ flex: 1 }}>
+              Organisation et réglages
+            </T>
+            <Ionicons name={orga ? "chevron-up" : "chevron-down"} size={24} color={color.ink} />
+          </Pressable>
+          {orga ? (
+            <View style={{ gap: space.md }}>
+              <Button tone="white" icon="flag" label={`Objectifs ${de(selected.name)}`} onPress={() => router.push("/parent/objectifs")} />
+              <Button tone="white" icon="sunny" label={selected.holiday?.current ? `Mode vacances : ${selected.holiday.current.name.toLowerCase()}` : "Mode vacances"} onPress={() => router.push({ pathname: "/parent/vacances", params: { lid: selected.id } })} />
+              <Button tone="white" icon="document-text" label="Interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid: selected.id } })} />
+              <Button tone="white" icon="calendar" label={`Agenda ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child/agenda", params: { lid: selected.id } })} />
+              <Button tone="white" icon="checkbox" label="Tâches" onPress={() => router.push({ pathname: "/todos", params: { lid: selected.id } })} />
+              <Button tone="white" icon="repeat" label="Habitudes" onPress={() => router.push({ pathname: "/habits", params: { lid: selected.id } })} />
+              <Button tone="white" icon="journal" label="Journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid: selected.id } })} />
+              <Button tone="white" icon="star" label="Journal de fierté de la semaine" onPress={() => router.push({ pathname: "/fierte", params: { lid: selected.id } })} />
+              <Button tone="white" icon="calculator" label="Calcul mental : niveau et tables" onPress={() => router.push({ pathname: "/parent/calcul", params: { lid: selected.id } })} />
+              <Button tone="white" icon="school" label={`Programme de ${selected.grade || "l'année"}`} onPress={() => router.push({ pathname: "/programme", params: { lid: selected.id } })} />
+            </View>
+          ) : null}
 
           {overview.isLoading ? <Loading /> : null}
           {overview.error ? <ErrorBox message={errorMessage(overview.error)} onRetry={() => overview.refetch()} /> : null}
@@ -177,7 +214,7 @@ export default function ParentHome() {
               <T v="h2">Les prochaines interros</T>
               {o.upcoming.length === 0 ? (
                 <T v="body" style={{ color: color.muted }}>
-                  Aucune date prévue. Ajoute la date de l'interro dans une révision pour la voir ici.
+                  Aucune date prévue. Ajoute la date de l'interro dans une leçon pour la voir ici.
                 </T>
               ) : (
                 o.upcoming.map((r) => (
@@ -205,68 +242,35 @@ export default function ParentHome() {
                   Pas encore de leçon. Prends-la en photo avec le bouton en haut.
                 </T>
               ) : (
-                o.revisions.map((r) => <RevisionRow key={r.id} r={r} lid={selected.id} />)
+                (allLessons ? o.revisions : o.revisions.slice(0, LESSONS)).map((r) => <RevisionRow key={r.id} r={r} lid={selected.id} />)
               )}
+              {o.revisions.length > LESSONS ? <Fold open={allLessons} onPress={() => setAllLessons(!allLessons)} label={allLessons ? "Voir moins de leçons" : `Voir les ${o.revisions.length - LESSONS} autres leçons`} /> : null}
 
               {o.recentSessions.length ? (
                 <>
-                  <T v="h2">Dernières séances</T>
-                  {/* Les 4 dernières, et les autres en dépliant (accordéon). */}
-                  <Card style={{ gap: space.md }}>
-                    {(allSessions ? o.recentSessions : o.recentSessions.slice(0, 4)).map((s) => (
-                      <View key={s.id} style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
-                        <T v="small" style={{ width: 64 }}>
-                          {shortDate(s.createdAt)}
-                        </T>
-                        <T v="body" style={{ flex: 1 }} numberOfLines={1}>
-                          {MODE_LABEL[s.mode] ?? s.mode}
-                          {s.revisionTitle ? ` · ${s.revisionTitle}` : ""}
-                        </T>
-                        <T v="bodyBold" style={{ fontVariant: ["tabular-nums"] }}>
-                          {s.total ? `${s.correct}/${s.total}` : duration(s.seconds)}
-                        </T>
-                      </View>
-                    ))}
-                  </Card>
-                  {o.recentSessions.length > 4 ? (
-                    <Pressable
-                      onPress={() => setAllSessions((v) => !v)}
-                      accessibilityRole="button"
-                      accessibilityState={{ expanded: allSessions }}
-                      accessibilityLabel={allSessions ? "Voir moins de séances" : `Voir les ${o.recentSessions.length - 4} autres séances`}
-                      style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.xs, paddingVertical: space.sm }}
-                    >
-                      <T v="bodyBold" style={{ color: color.brand }}>
-                        {allSessions ? "Voir moins" : `Voir les ${o.recentSessions.length - 4} autres`}
-                      </T>
-                      <Ionicons name={allSessions ? "chevron-up" : "chevron-down"} size={22} color={color.brand} />
-                    </Pressable>
+                  {/* Repliées : on les ouvre quand on veut le détail. */}
+                  <Fold open={allSessions} onPress={() => setAllSessions(!allSessions)} label={allSessions ? "Cacher les dernières séances" : `Voir les ${o.recentSessions.length} dernières séances`} />
+                  {allSessions ? (
+                    <Card style={{ gap: space.md }}>
+                      {o.recentSessions.map((s) => (
+                        <View key={s.id} style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+                          <T v="small" style={{ width: 64 }}>
+                            {shortDate(s.createdAt)}
+                          </T>
+                          <T v="body" style={{ flex: 1 }} numberOfLines={1}>
+                            {MODE_LABEL[s.mode] ?? s.mode}
+                            {s.revisionTitle ? ` · ${s.revisionTitle}` : ""}
+                          </T>
+                          <T v="bodyBold" style={{ fontVariant: ["tabular-nums"] }}>
+                            {s.total ? `${s.correct}/${s.total}` : duration(s.seconds)}
+                          </T>
+                        </View>
+                      ))}
+                    </Card>
                   ) : null}
                 </>
               ) : null}
 
-              <Button tone="white" emoji="🎮" label={`Ouvrir l'espace ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child", params: { lid: selected.id } })} />
-              {/* Le reste, replié : on l'ouvre quand on en a besoin. */}
-              <Pressable accessibilityRole="button" accessibilityState={{ expanded: orga }} onPress={() => setOrga(!orga)} style={{ flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 48 }}>
-                <T v="h3" style={{ flex: 1 }}>
-                  Organisation et réglages
-                </T>
-                <Ionicons name={orga ? "chevron-up" : "chevron-down"} size={24} color={color.ink} />
-              </Pressable>
-              {orga ? (
-                <View style={{ gap: space.md }}>
-                  <Button tone="white" icon="flag" label={`Objectifs ${de(selected.name)}`} onPress={() => router.push("/parent/objectifs")} />
-                  <Button tone="white" icon="sunny" label={selected.holiday?.current ? `Mode vacances : ${selected.holiday.current.name.toLowerCase()}` : "Mode vacances"} onPress={() => router.push({ pathname: "/parent/vacances", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="document-text" label="Interros corrigées" onPress={() => router.push({ pathname: "/exam", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="calendar" label={`Agenda ${de(selected.name)}`} onPress={() => router.push({ pathname: "/child/agenda", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="checkbox" label="Tâches" onPress={() => router.push({ pathname: "/todos", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="repeat" label="Habitudes" onPress={() => router.push({ pathname: "/habits", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="journal" label="Journal de bord" onPress={() => router.push({ pathname: "/journal", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="star" label="Journal de fierté de la semaine" onPress={() => router.push({ pathname: "/fierte", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="calculator" label="Calcul mental : niveau et tables" onPress={() => router.push({ pathname: "/parent/calcul", params: { lid: selected.id } })} />
-                  <Button tone="white" icon="school" label={`Programme de ${selected.grade || "l'année"}`} onPress={() => router.push({ pathname: "/programme", params: { lid: selected.id } })} />
-                </View>
-              ) : null}
             </>
           ) : null}
           </SlideIn>

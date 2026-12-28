@@ -348,7 +348,7 @@ export default function Quiz() {
           <T v="h3" style={{ flex: 1, color: color.white }}>
             {result.correct ? "Tu la sais !" : selfGraded ? "Pas de souci, on la reverra !" : "Presque ! On la reverra"}
           </T>
-          <SpeakButton id={`r-${q.id}`} text={[result.correct ? "" : `La réponse : ${result.expected}`, result.comment, result.explanation].filter(Boolean).join(". ")} />
+          <SpeakButton tint={color.white} id={`r-${q.id}`} text={[result.correct ? "" : `La réponse : ${result.expected}`, result.comment, result.explanation].filter(Boolean).join(". ")} />
         </View>
         {!result.correct && result.expected && !selfGraded ? (
           <View style={{ borderRadius: radius.md, backgroundColor: "rgba(255,255,255,0.16)", padding: space.md }}>
@@ -382,7 +382,7 @@ export default function Quiz() {
     </Reaction>
   ) : undefined;
   const typed = q.type === "courte" || q.type === "trous";
-  const hint = typed ? "Écris ta réponse, ou dis-la au micro !" : q.type === "ordre" ? "Touche les éléments dans le bon ordre." : "Choisis ta réponse : la carte va se retourner !";
+  const hint = mode === "cartes" ? "Cherche la réponse dans ta tête, touche la carte, puis dis si tu savais." : typed ? "Écris ta réponse, ou dis-la au micro !" : q.type === "ordre" ? "Touche les éléments dans le bon ordre." : "Choisis ta réponse : la carte va se retourner !";
   const footer = result ? (
     <View style={{ paddingHorizontal: 20, paddingTop: space.md, paddingBottom: 20, gap: space.md, backgroundColor: result.correct ? color.greenSoft : color.sunSoft, borderTopLeftRadius: 28, borderTopRightRadius: 28 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>

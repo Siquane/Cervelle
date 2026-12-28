@@ -11,7 +11,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
         {...props}
         accessibilityLabel={label}
         style={[
-          { minHeight: 54, borderRadius: radius.md, borderWidth: 2, borderColor: color.line, backgroundColor: color.card, paddingHorizontal: 16, fontFamily: font.textSemi, fontSize: size.md, color: color.ink },
+          { minHeight: 54, borderRadius: radius.md, borderWidth: 2, borderColor: color.trackEdge, backgroundColor: color.card, paddingHorizontal: 16, fontFamily: font.textSemi, fontSize: size.md, color: color.ink },
           props.multiline && { minHeight: 100, paddingTop: 14, textAlignVertical: "top" },
           props.style,
         ]}

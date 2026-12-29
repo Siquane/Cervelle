@@ -1054,7 +1054,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   moustaches_chat_blanc: {
-    // Museau de chat blanc qui cache la bouche, avec les yeux de chat en amande bleu ciel (LIGHT_EYES_ITEMS).
+    // Museau de chat blanc qui cache la bouche, avec les yeux bleu ciel à pupille en amande (LIGHT_EYES_ITEMS).
     shapes: [
       { kind: "path", d: "M 87.6 126.7 Q 63 122.9 40 113 Q 63.2 122 88.4 123.3 Z M 88 131.8 Q 62 134 36 130 Q 62 133.1 88 128.2 Z M 88.6 136.7 Q 66.2 146.3 42 150 Q 66 145.4 87.4 133.3 Z M 118.4 126.7 Q 143 122.9 166 113 Q 142.8 122 117.6 123.3 Z M 118 131.8 Q 144 134 170 130 Q 144 133.1 118 128.2 Z M 117.4 136.7 Q 139.8 146.3 164 150 Q 140 145.4 118.6 133.3 Z", fill: "#6E3558" },
       { kind: "ellipse", cx: 94, cy: 136, rx: 13, ry: 12, fill: "#FFFDFB", stroke: "#B98AA0", strokeWidth: 2 },

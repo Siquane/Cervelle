@@ -30,18 +30,32 @@ export const EYES = [
 ];
 
 /** Objets portés sur les yeux : Cervelle a alors des yeux bleu clair (Anaïs), pour bien les voir. */
-export const LIGHT_EYES_ITEMS = ["masque", "masque_ski", "moustaches_chat_blanc"];
+export const LIGHT_EYES_ITEMS = ["masque", "masque_ski"];
+/** Couleurs des yeux clairs : iris, bas plus clair, pupille de chat. */
+export type EyePalette = { iris: string; low: string; pupil: string };
+export const EYE_PALETTES = {
+  bleu: { iris: "#5FBDFA", low: "#A9DFFF", pupil: "#2F6DC0" },
+  vert: { iris: "#7ED36A", low: "#C4F0B5", pupil: "#3E8A3A" },
+  or: { iris: "#F5C232", low: "#FFE79A", pupil: "#B07A12" },
+} satisfies Record<string, EyePalette>;
+/** Museaux de chat : yeux de chat avec une pupille en amande (seulement les chats). */
+export const CAT_EYES_ITEMS: Record<string, EyePalette> = {
+  moustaches_chat_blanc: EYE_PALETTES.bleu,
+  moustaches_chat: EYE_PALETTES.vert,
+  moustaches_chat_noir: EYE_PALETTES.or,
+};
 
 /**
  * One kawaii eye: a single dark oval, a violet glint at the bottom and three
  * white sparkles. `big` (mood « wow ») scales it up a little. Shared by the
  * app and the icon generator.
  */
-export function eyeShapes(e: { cx: number; cy: number }, big = false, light = false): Shape[] {
+export function eyeShapes(e: { cx: number; cy: number }, big = false, light = false, cat?: EyePalette): Shape[] {
   const k = big ? 1.15 : 1;
   const x = (d: number) => e.cx + d * k;
   const y = (d: number) => e.cy + d * k;
-  // Yeux bleu clair (peau galaxie, masques, chat blanc) : pupille de chat en amande.
+  // Yeux bleu clair (peau galaxie, masques, chat blanc) ; pupille en amande pour les chats seulement.
+  if (cat) return lightEyeShapes(x(0), y(0), k, cat, true);
   if (light) return lightEyeShapes(x(0), y(0), k);
   return [
     { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: INK },
@@ -53,8 +67,8 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false, light = fa
 }
 
 /** Les yeux de chat choisis par Anaïs : ovale bleu ciel cerclé d'encre, bas plus
- * clair, pupille en amande verticale (« comme quand ils chassent »), petite étoile. */
-export function lightEyeShapes(cx: number, cy: number, k = 1): Shape[] {
+ * clair, petite étoile ; pour les chats, pupille en amande verticale bleue (« comme quand ils chassent »). */
+export function lightEyeShapes(cx: number, cy: number, k = 1, c: EyePalette = EYE_PALETTES.bleu, cat = false): Shape[] {
   const X = (d: number) => (cx + d * k).toFixed(2);
   const Y = (d: number) => (cy + d * k).toFixed(2);
   const star = Array.from({ length: 8 }, (_, i) => {
@@ -63,9 +77,9 @@ export function lightEyeShapes(cx: number, cy: number, k = 1): Shape[] {
     return `${(cx + 5.2 * k + r * Math.cos(a)).toFixed(2)} ${(cy - 5 * k + r * Math.sin(a)).toFixed(2)}`;
   });
   return [
-    { kind: "ellipse", cx, cy: cy + k, rx: 11.5 * k, ry: 14.5 * k, fill: "#5FBDFA", stroke: INK, strokeWidth: 2.4 },
-    { kind: "ellipse", cx, cy: cy + 8 * k, rx: 8 * k, ry: 4.8 * k, fill: "#A9DFFF" },
-    { kind: "path", d: `M ${X(0)} ${Y(-11)} Q ${X(7.5)} ${Y(1)} ${X(0)} ${Y(13)} Q ${X(-7.5)} ${Y(1)} ${X(0)} ${Y(-11)} Z`, fill: INK },
+    { kind: "ellipse", cx, cy: cy + k, rx: 11.5 * k, ry: 14.5 * k, fill: c.iris, stroke: INK, strokeWidth: 2.4 },
+    { kind: "ellipse", cx, cy: cy + 8 * k, rx: 8 * k, ry: 4.8 * k, fill: c.low },
+    ...(cat ? [{ kind: "path" as const, d: `M ${X(0)} ${Y(-11)} Q ${X(7.5)} ${Y(1)} ${X(0)} ${Y(13)} Q ${X(-7.5)} ${Y(1)} ${X(0)} ${Y(-11)} Z`, fill: c.pupil }] : []),
     { kind: "path", d: `M ${star.join(" L ")} Z`, fill: "#FFFFFF" },
   ];
 }

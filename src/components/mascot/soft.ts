@@ -1,4 +1,4 @@
-import { ACCESSORIES, BRAIN, EYES, eyeShapes, FOLDS, INK_COLOR, LIGHT_EYES_ITEMS, VIEWBOX, type Shape } from "./geometry";
+import { ACCESSORIES, BRAIN, EYES, eyeShapes, FOLDS, INK_COLOR, LIGHT_EYES_ITEMS, CAT_EYES_ITEMS, VIEWBOX, type Shape } from "./geometry";
 import { BRAIN_COLORS, WARDROBE, type Item } from "./wardrobe";
 
 // Cervelle in the « 3D douce » style of the card album (Fluent Emoji 3D): no
@@ -125,6 +125,7 @@ export function mascotTree(accessories: string[] = [], mood: Mood = "happy", pre
   const edge = shade(tint.folds, -0.1);
   const kids: El[] = [];
   const lightEyes = !!tint.lightEyes || accessories.some((id) => LIGHT_EYES_ITEMS.includes(id));
+  const catEyes = accessories.map((id) => CAT_EYES_ITEMS[id]).find(Boolean);
 
   if (opts.shadow !== false) kids.push(el("ellipse", { cx: 103, cy: 172, rx: 78, ry: 10, fill: p.glow("ground", "#3A1530", 0.28) }));
   kids.push(...layer("behind"));
@@ -137,7 +138,7 @@ export function mascotTree(accessories: string[] = [], mood: Mood = "happy", pre
 
   for (const e of EYES) {
     if (mood === "sleep") kids.push(el("path", { d: `M ${e.cx - 11} ${e.cy + 2} Q ${e.cx} ${e.cy + 10} ${e.cx + 11} ${e.cy + 2}`, fill: "none", stroke: "#2A2150", strokeWidth: 4, strokeLinecap: "round" }));
-    else kids.push(...eyeShapes(e, mood === "wow", lightEyes).map((s) => soft(s, p)));
+    else kids.push(...eyeShapes(e, mood === "wow", lightEyes, catEyes).map((s) => soft(s, p)));
   }
   const cheek = p.glow(`cheek${tint.cheeks.slice(1)}`, tint.cheeks, 0.75);
   kids.push(el("ellipse", { cx: 64, cy: 131, rx: 13, ry: 8, fill: cheek }), el("ellipse", { cx: 140, cy: 131, rx: 13, ry: 8, fill: cheek }));

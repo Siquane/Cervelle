@@ -27,8 +27,8 @@ export const WARDROBE: Record<string, Item> = {
   bandeau: {
     // Bandeau de sport en éponge : côtes du tissu, une bande blanche au milieu.
     shapes: [
-      { kind: "path", d: "M 44 74 C 80 52 128 52 164 74 L 160 88 C 126 68 82 68 48 88 Z", fill: "#E5484D", ...st },
-      { kind: "path", d: "M 48 80 C 82 60 126 60 160 80", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
+      { kind: "path", d: "M 32 86 C 70 52 140 52 179 86 L 176 100 C 138 68 70 68 35 100 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 35 93 C 72 60 138 60 177 93", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
       { kind: "rect", x: 92, y: 58, width: 22, height: 16, rx: 4, fill: "#FFFFFF", ...st },
       { kind: "path", d: "M 97 66 C 100 62 104 70 109 64", fill: "none", stroke: "#E5484D", strokeWidth: 2.5 },
     ],
@@ -61,6 +61,7 @@ export const WARDROBE: Record<string, Item> = {
   antennes: {
     // Antennes à ressort : une petite base sur la tête, des boules qui brillent doucement.
     shapes: [
+      { kind: "path", d: "M 30 96 C 32 66 66 52 104 52 C 142 52 176 66 178 96 C 178 99 172 99 172 96 C 170 70 140 59 104 59 C 68 59 38 70 36 96 C 36 99 30 99 30 96 Z", fill: "#3A3170", ...st },
       { kind: "path", d: "M 84 48 C 80 30 72 18 64 8", fill: "none", stroke: INK, strokeWidth: 4 },
       { kind: "path", d: "M 122 48 C 126 30 134 18 142 8", fill: "none", stroke: INK, strokeWidth: 4 },
       { kind: "path", d: "M 80 36 l 6 -2 M 76 28 l 6 -3 M 126 34 l 6 2 M 130 25 l 6 3", fill: "none", stroke: "#2A2150", strokeWidth: 2 },
@@ -148,7 +149,7 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 124 42 C 122 20 126 -4 132 -8 C 137 -5 139 6 138 14 L 133 16 C 134 26 134 36 132 44 Z", fill: "#FFB3C9" },
       { kind: "path", d: "M 136 16 L 146 20", fill: "none", stroke: "#D5D8E8", strokeWidth: 2 },
       { kind: "path", d: "M 75 38 C 72 24 72 8 74 0 M 127 36 C 126 22 127 8 130 0", fill: "none", stroke: "#F290AE", strokeWidth: 1.4 },
-      { kind: "path", d: "M 44 70 C 74 46 132 44 164 66 L 162 72 C 132 51 74 53 46 76 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 30 92 C 32 60 66 46 104 46 C 142 46 178 60 180 92 C 180 95 174 95 174 92 C 172 64 140 53 104 53 C 68 53 38 64 36 92 C 36 95 30 95 30 92 Z", fill: "#FFFFFF", ...st },
     ],
   },
   couronne_diamant: {
@@ -470,6 +471,7 @@ export const WARDROBE: Record<string, Item> = {
   bois_renne: {
     // Bois de renne en velours : des branches qui s'affinent, des stries plus foncées.
     shapes: [
+      { kind: "path", d: "M 30 96 C 32 66 66 52 104 52 C 142 52 176 66 178 96 C 178 99 172 99 172 96 C 170 70 140 59 104 59 C 68 59 38 70 36 96 C 36 99 30 99 30 96 Z", fill: "#7A4A1E", ...st },
       { kind: "path", d: "M 78 52 C 72 34 62 20 48 8 M 66 32 C 56 32 46 28 38 20 M 58 20 C 56 12 58 4 62 -4", fill: "none", stroke: INK, strokeWidth: 13 },
       { kind: "path", d: "M 128 52 C 134 34 144 20 158 8 M 140 32 C 150 32 160 28 168 20 M 148 20 C 150 12 148 4 144 -4", fill: "none", stroke: INK, strokeWidth: 13 },
       { kind: "path", d: "M 78 52 C 72 34 62 20 48 8 M 66 32 C 56 32 46 28 38 20 M 58 20 C 56 12 58 4 62 -4", fill: "none", stroke: "#A0652E", strokeWidth: 7 },
@@ -670,12 +672,12 @@ export const WARDROBE: Record<string, Item> = {
     // en V sous l'oreille et se ferment sous le menton.
     fit: "translate(0 -6)",
     shapes: [
-      { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 50.0 146 76.0 156 94.0 156 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 156.0 146 130.0 156 112.0 156", fill: "none", stroke: "#1F1A3D", strokeWidth: 4.6 },
-      { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 50.0 146 76.0 156 94.0 156 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 156.0 146 130.0 156 112.0 156", fill: "none", stroke: "#3C4258", strokeWidth: 2.8 },
+      { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 48.0 152 74.0 166 94.0 166 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 158.0 152 132.0 166 112.0 166", fill: "none", stroke: "#1F1A3D", strokeWidth: 4.6 },
+      { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 48.0 152 74.0 166 94.0 166 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 158.0 152 132.0 166 112.0 166", fill: "none", stroke: "#3C4258", strokeWidth: 2.8 },
       { kind: "rect", x: 36.0, y: 120, width: 8, height: 7, rx: 2, fill: "#C9CEDB", ...st },
       { kind: "rect", x: 162.0, y: 120, width: 8, height: 7, rx: 2, fill: "#C9CEDB", ...st },
-      { kind: "rect", x: 92, y: 151, width: 22, height: 10, rx: 3.5, fill: "#2A2E45", ...st },
-      { kind: "rect", x: 97, y: 154, width: 12, height: 4, rx: 1.5, fill: "#5A6078" },
+      { kind: "rect", x: 92, y: 161, width: 22, height: 10, rx: 3.5, fill: "#2A2E45", ...st },
+      { kind: "rect", x: 97, y: 164, width: 12, height: 4, rx: 1.5, fill: "#5A6078" },
       { kind: "path", d: "M 29 90 C 24 40 60 8 103 8 C 146 8 182 40 177 90 C 170 82 160 78 150 78 C 132 72 74 72 56 78 C 46 78 36 82 29 90 Z", fill: "#DED8CC", ...st },
       { kind: "path", d: "M 108.3 70.3 Q 111.1 73.7 114.9 71.5 L 117.0 59.7 Q 114.3 56.0 110.4 58.5 Z M 110.0 54.4 Q 113.9 58.0 118.8 56.0 L 126.6 19.8 Q 121.6 15.7 115.5 17.8 Z M 91.1 71.5 Q 94.9 73.7 97.7 70.3 L 95.6 58.5 Q 91.7 56.0 89.0 59.7 Z M 87.2 56.0 Q 92.1 58.0 96.0 54.4 L 90.5 17.8 Q 84.4 15.7 79.4 19.8 Z M 124.7 75.2 Q 126.1 79.4 130.5 78.7 L 136.7 68.3 Q 135.4 64.0 130.9 64.9 Z M 132.0 60.9 Q 134.4 65.7 139.7 65.5 L 155.6 40.5 Q 152.7 35.1 146.6 35.1 Z M 75.5 78.7 Q 79.9 79.4 81.3 75.2 L 75.1 64.9 Q 70.6 64.0 69.3 68.3 Z M 66.3 65.5 Q 71.6 65.7 74.0 60.9 L 59.4 35.1 Q 53.3 35.1 50.4 40.5 Z M 137.3 87.3 Q 136.7 91.3 140.7 91.6 L 169.5 70.2 Q 169.5 65.2 164.7 64.1 Z M 65.3 91.6 Q 69.3 91.3 68.7 87.3 L 41.3 64.1 Q 36.5 65.2 36.5 70.2 Z", fill: "#2E2A33" },
       { kind: "path", d: "M 98.0 76.3 L 92.7 15.0 Q 103.0 9.5 113.3 15.0 L 108.0 76.3 Z M 113.8 77.4 L 130.2 22.2 Q 139.9 20.1 145.8 28.0 L 121.7 80.4 Z M 84.3 80.4 L 60.2 28.0 Q 66.1 20.1 75.8 22.2 L 92.2 77.4 Z M 128.1 84.3 L 157.4 46.8 Q 165.4 46.9 166.5 54.7 L 133.2 88.8 Z M 72.8 88.8 L 39.5 54.7 Q 40.6 46.9 48.6 46.8 L 77.9 84.3 Z M 138.8 96.0 L 169.0 78.3 Q 175.3 79.3 172.7 85.2 L 141.2 100.5 Z M 64.8 100.5 L 33.3 85.2 Q 30.7 79.3 37.0 78.3 L 67.2 96.0 Z", fill: "#FBFAF7" },
@@ -970,6 +972,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_chat: {
+    fit: "translate(105.6 0) scale(1.055 1) translate(-103 0)",
     // Oreilles de chat sur un bonnet doux en fourrure tigrée, bord festonné :
     // des oreilles arrondies tournées vers l'extérieur, l'intérieur rose et duveteux.
     shapes: [
@@ -984,6 +987,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_ours: {
+    fit: "translate(105.6 0) scale(1.12 1) translate(-103 0)",
     // Grandes oreilles d'ourson rondes sur un bonnet doux.
     shapes: [
       { kind: "circle", cx: 50, cy: 34, r: 24, fill: "#A0652E", ...st },

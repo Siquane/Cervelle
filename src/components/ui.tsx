@@ -60,8 +60,10 @@ export function T({ v = "body", read = false, style, children, ...rest }: TextPr
   // Un titre s'annonce comme un titre au lecteur d'écran (sauf une question ou une fiche : c'est du texte à lire).
   const heading = !read && (v === "title" || v === "h2" || v === "h3");
   // Emojis become 3D images (Emoji.tsx), at the size of the letters.
+  // textBreakStrategy : sur certains Android, la coupure « équilibrée » par défaut
+  // passe le dernier mot sur une ligne invisible quand le texte a sa largeur juste.
   return (
-    <RNText accessibilityRole={heading ? "header" : undefined} {...rest} style={[flat, { lineHeight }]}>
+    <RNText accessibilityRole={heading ? "header" : undefined} textBreakStrategy="simple" {...rest} style={[flat, { lineHeight }]}>
       {withEmojis(children, fontSize)}
     </RNText>
   );
@@ -180,7 +182,7 @@ export function Button({
       ) : (
         <>
           {emoji ? <Emoji e={emoji} size={small ? 22 : 28} /> : icon === "coin" ? <Coin size={small ? 18 : 22} /> : icon ? <Ionicons name={icon} size={small ? 18 : 22} color={t.fg} /> : null}
-          <RNText style={[styles.btnText, { fontFamily: font.textBlack }, small && { fontSize: size.sm }, { color: t.fg, lineHeight: lineFor(small ? size.sm : size.md) }]}>{withEmojis(label, small ? size.sm : size.md)}</RNText>
+          <RNText textBreakStrategy="simple" style={[styles.btnText, { fontFamily: font.textBlack }, small && { fontSize: size.sm }, { color: t.fg, lineHeight: lineFor(small ? size.sm : size.md) }]}>{withEmojis(label, small ? size.sm : size.md)}</RNText>
         </>
       )}
     </Pressable>

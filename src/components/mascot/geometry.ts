@@ -42,10 +42,9 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false, light = fa
   const x = (d: number) => e.cx + d * k;
   const y = (d: number) => e.cy + d * k;
   return [
-    light
-      ? { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: "#3FA4F0", stroke: INK, strokeWidth: 2 }
-      : { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: INK },
-    { kind: "ellipse", cx: x(0), cy: y(7.5), rx: 7 * k, ry: 4.5 * k, fill: light ? "#A8DCFF" : "#5B4FD6" },
+    { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: light ? "#1B3F8F" : INK },
+    ...(light ? [{ kind: "ellipse" as const, cx: x(0), cy: y(1.5), rx: 7.6 * k, ry: 10.4 * k, fill: "#4AAEF5" }] : []),
+    { kind: "ellipse", cx: x(0), cy: y(7.5), rx: 7 * k, ry: 4.5 * k, fill: light ? "#B5E2FF" : "#5B4FD6" },
     { kind: "ellipse", cx: x(2.8), cy: y(-4.5), rx: 4.8 * k, ry: 5.3 * k, fill: "#FFFFFF" },
     { kind: "circle", cx: x(-4.4), cy: y(3.8), r: 2 * k, fill: "#FFFFFF" },
     { kind: "circle", cx: x(4.4), cy: y(6.4), r: 1.2 * k, fill: "#FFFFFF" },

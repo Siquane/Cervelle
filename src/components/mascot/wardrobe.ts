@@ -148,7 +148,7 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 124 42 C 122 20 126 -4 132 -8 C 137 -5 139 6 138 14 L 133 16 C 134 26 134 36 132 44 Z", fill: "#FFB3C9" },
       { kind: "path", d: "M 136 16 L 146 20", fill: "none", stroke: "#D5D8E8", strokeWidth: 2 },
       { kind: "path", d: "M 75 38 C 72 24 72 8 74 0 M 127 36 C 126 22 127 8 130 0", fill: "none", stroke: "#F290AE", strokeWidth: 1.4 },
-      { kind: "path", d: "M 44 70 C 74 46 132 44 164 66 L 162 72 C 132 51 74 53 46 76 Z", fill: "#FFFFFF", ...st },
+      { kind: "path", d: "M 30 92 C 32 60 66 46 104 46 C 142 46 178 60 180 92 C 180 95 174 95 174 92 C 172 64 140 53 104 53 C 68 53 38 64 36 92 C 36 95 30 95 30 92 Z", fill: "#FFFFFF", ...st },
     ],
   },
   couronne_diamant: {

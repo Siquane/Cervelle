@@ -112,9 +112,10 @@ export default function ChildTabs() {
             title: t.title,
             tabBarIcon: ({ focused, color: c }) =>
               t.name === "photo" ? (
-                // La photo : un rond rose en relief, au centre.
-                <View style={{ width: 56, height: 56, borderRadius: 28, marginTop: -22, backgroundColor: color.brandFill, borderBottomWidth: 4, borderColor: color.brandEdge, alignItems: "center", justifyContent: "center", boxShadow: `0 4px 12px ${color.glow}` }}>
-                  <Ionicons name="camera" size={28} color={color.white} />
+                // La photo : une pastille rose dans la barre. Le livre dans un cadre de visée dit « prends ta leçon en photo ».
+                <View style={{ width: 68, height: 34, borderRadius: 17, marginTop: -6, backgroundColor: color.brandFill, alignItems: "center", justifyContent: "center" }}>
+                  <Ionicons name="scan-outline" size={30} color={color.white} />
+                  <Ionicons name="book" size={16} color={color.white} style={{ position: "absolute" }} />
                 </View>
               ) : (
                 <Ionicons name={focused ? t.on : t.icon} size={26} color={c as string} />

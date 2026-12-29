@@ -83,7 +83,6 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 36 34 C 42 38 48 38 52 36 M 42 46 C 48 48 54 48 58 46 M 170 34 C 164 38 158 38 154 36 M 164 46 C 158 48 152 48 148 46", fill: "none", stroke: "#D9C79E", strokeWidth: 1.8 },
       { kind: "path", d: "M 56 66 C 56 18 150 18 150 66 Z", fill: "#A7ACC9", ...st },
       { kind: "path", d: "M 103 24 L 103 60", fill: "none", stroke: "#8A8FB0", strokeWidth: 5 },
-      { kind: "path", d: "M 70 36 C 76 30 84 27 92 26", fill: "none", stroke: "#C4C8DE", strokeWidth: 1.4 },
       ...[[96, 34], [96, 46], [110, 34], [110, 46]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.8, fill: "#6E7396" })),
       { kind: "rect", x: 52, y: 58, width: 102, height: 14, rx: 6, fill: "#C98F0E", ...st },
       ...[62, 78, 94, 112, 128, 144].map((cx) => ({ kind: "circle" as const, cx, cy: 65, r: 2.4, fill: "#8A5F06" })),
@@ -149,7 +148,6 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 124 42 C 122 20 126 -4 132 -8 C 137 -5 139 6 138 14 L 133 16 C 134 26 134 36 132 44 Z", fill: "#FFB3C9" },
       { kind: "path", d: "M 136 16 L 146 20", fill: "none", stroke: "#D5D8E8", strokeWidth: 2 },
       { kind: "path", d: "M 75 38 C 72 24 72 8 74 0 M 127 36 C 126 22 127 8 130 0", fill: "none", stroke: "#F290AE", strokeWidth: 1.4 },
-      { kind: "path", d: "M 60 22 C 58 10 62 -6 68 -12 M 96 18 C 94 6 98 -6 104 -10", fill: "none", stroke: "#E6E8F2", strokeWidth: 1.4 },
       { kind: "path", d: "M 44 70 C 74 46 132 44 164 66 L 162 72 C 132 51 74 53 46 76 Z", fill: "#FFFFFF", ...st },
     ],
   },
@@ -667,16 +665,22 @@ export const WARDROBE: Record<string, Item> = {
   // ── Séries à collectionner ──
   // Sport
   casque_velo: {
-    // Casque de vélo vu de face : une coque bleue percée de grandes aérations,
-    // une petite visière et une sangle qui passe sous le menton.
+    // Casque de vélo vu de face : coque blanche en éventail de nervures, aérations
+    // sombres, bord bas creusé, deux sangles de chaque côté qui se rejoignent
+    // en V sous l'oreille et se ferment sous le menton.
+    fit: "translate(0 -6)",
     shapes: [
-      { kind: "path", d: "M 40 82 C 44 110 72 132 92 138 M 166 82 C 162 110 134 132 114 138", fill: "none", stroke: "#2A2150", strokeWidth: 2.5 },
-      { kind: "rect", x: 92, y: 134, width: 22, height: 8, rx: 3, fill: "#2A2150", stroke: INK, strokeWidth: 1.4 },
-      { kind: "path", d: "M 34 80 C 30 40 64 12 103 12 C 142 12 176 40 172 80 C 140 62 66 62 34 80 Z", fill: "#3D8BFD", ...st },
-      { kind: "path", d: "M 98 20 C 96 34 96 46 98 58 L 108 58 C 110 46 110 34 108 20 Z M 84 24 C 76 34 72 46 72 60 L 82 59 C 82 47 86 36 92 26 Z M 122 24 C 130 34 134 46 134 60 L 124 59 C 124 47 120 36 114 26 Z M 62 36 C 54 46 48 56 46 68 L 56 65 C 58 56 62 48 68 42 Z M 144 36 C 152 46 158 56 160 68 L 150 65 C 148 56 144 48 138 42 Z", fill: "#16205A" },
-      { kind: "path", d: "M 30 78 C 66 58 140 58 176 78 L 176 87 C 140 67 66 67 30 87 Z", fill: "#1F66D1", ...st },
-      { kind: "path", d: "M 78 70 C 94 64 112 64 128 70 L 124 77 C 112 73 94 73 82 77 Z", fill: "#2A2150", ...st, strokeWidth: 2.5 },
-      { kind: "path", d: "M 38 50 C 46 36 58 26 72 20 M 168 50 C 160 36 148 26 134 20", fill: "none", stroke: "#FFC23D", strokeWidth: 3 },
+      { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 50.0 146 76.0 156 94.0 156 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 156.0 146 130.0 156 112.0 156", fill: "none", stroke: "#1F1A3D", strokeWidth: 4.6 },
+      { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 50.0 146 76.0 156 94.0 156 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 156.0 146 130.0 156 112.0 156", fill: "none", stroke: "#3C4258", strokeWidth: 2.8 },
+      { kind: "rect", x: 36.0, y: 120, width: 8, height: 7, rx: 2, fill: "#C9CEDB", ...st },
+      { kind: "rect", x: 162.0, y: 120, width: 8, height: 7, rx: 2, fill: "#C9CEDB", ...st },
+      { kind: "rect", x: 92, y: 151, width: 22, height: 10, rx: 3.5, fill: "#2A2E45", ...st },
+      { kind: "rect", x: 97, y: 154, width: 12, height: 4, rx: 1.5, fill: "#5A6078" },
+      { kind: "path", d: "M 29 90 C 24 40 60 8 103 8 C 146 8 182 40 177 90 C 170 82 160 78 150 78 C 132 72 74 72 56 78 C 46 78 36 82 29 90 Z", fill: "#DED8CC", ...st },
+      { kind: "path", d: "M 108.3 70.3 Q 111.1 73.7 114.9 71.5 L 117.0 59.7 Q 114.3 56.0 110.4 58.5 Z M 110.0 54.4 Q 113.9 58.0 118.8 56.0 L 126.6 19.8 Q 121.6 15.7 115.5 17.8 Z M 91.1 71.5 Q 94.9 73.7 97.7 70.3 L 95.6 58.5 Q 91.7 56.0 89.0 59.7 Z M 87.2 56.0 Q 92.1 58.0 96.0 54.4 L 90.5 17.8 Q 84.4 15.7 79.4 19.8 Z M 124.7 75.2 Q 126.1 79.4 130.5 78.7 L 136.7 68.3 Q 135.4 64.0 130.9 64.9 Z M 132.0 60.9 Q 134.4 65.7 139.7 65.5 L 155.6 40.5 Q 152.7 35.1 146.6 35.1 Z M 75.5 78.7 Q 79.9 79.4 81.3 75.2 L 75.1 64.9 Q 70.6 64.0 69.3 68.3 Z M 66.3 65.5 Q 71.6 65.7 74.0 60.9 L 59.4 35.1 Q 53.3 35.1 50.4 40.5 Z M 137.3 87.3 Q 136.7 91.3 140.7 91.6 L 169.5 70.2 Q 169.5 65.2 164.7 64.1 Z M 65.3 91.6 Q 69.3 91.3 68.7 87.3 L 41.3 64.1 Q 36.5 65.2 36.5 70.2 Z", fill: "#2E2A33" },
+      { kind: "path", d: "M 98.0 76.3 L 92.7 15.0 Q 103.0 9.5 113.3 15.0 L 108.0 76.3 Z M 113.8 77.4 L 130.2 22.2 Q 139.9 20.1 145.8 28.0 L 121.7 80.4 Z M 84.3 80.4 L 60.2 28.0 Q 66.1 20.1 75.8 22.2 L 92.2 77.4 Z M 128.1 84.3 L 157.4 46.8 Q 165.4 46.9 166.5 54.7 L 133.2 88.8 Z M 72.8 88.8 L 39.5 54.7 Q 40.6 46.9 48.6 46.8 L 77.9 84.3 Z M 138.8 96.0 L 169.0 78.3 Q 175.3 79.3 172.7 85.2 L 141.2 100.5 Z M 64.8 100.5 L 33.3 85.2 Q 30.7 79.3 37.0 78.3 L 67.2 96.0 Z", fill: "#FBFAF7" },
+      { kind: "path", d: "M 30 88 C 36 74 52 66 70 64 C 90 60 116 60 136 64 C 154 66 170 74 176 88 C 168 80 158 78 150 78 C 132 72 74 72 56 78 C 46 78 38 80 30 88 Z", fill: "#FBFAF7" },
+      { kind: "path", d: "M 29 90 C 36 82 46 78 56 78 C 74 72 132 72 150 78 C 160 78 170 82 177 90 C 178 96 174 100 170 98 C 160 90 150 86 140 86 C 120 82 86 82 66 86 C 56 86 46 90 36 98 C 32 100 28 96 29 90 Z", fill: "#D3CCBE", ...st },
     ],
   },
   lunettes_piscine: {
@@ -1219,7 +1223,6 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 178 158 L 183 130", fill: "none", stroke: "#8A8FB0", strokeWidth: 1.6 },
       { kind: "path", d: "M 176 122 C 172 108 178 96 190 94 L 188 106 L 196 110 L 204 102 C 208 114 200 126 188 126 Z", fill: "#A7ACC9", ...st },
       { kind: "circle", cx: 184, cy: 116, r: 2.5, fill: "#6E7396" },
-      { kind: "path", d: "M 190 96 l -1 4 M 194 98 l -2 3 M 200 104 l -3 2", fill: "none", stroke: "#6E7396", strokeWidth: 1.2 },
       { kind: "path", d: "M 180 124 L 192 124 M 181 121 L 191 121", fill: "none", stroke: "#6E7396", strokeWidth: 1 },
       { kind: "ellipse", cx: 176.5, cy: 172, rx: 2, ry: 3, fill: "#6E7396" },
     ],
@@ -1378,7 +1381,7 @@ export const WARDROBE: Record<string, Item> = {
       { kind: "path", d: "M 40 58 C 34 36 30 14 34 -8 C 56 4 76 20 90 32 Z M 166 58 C 172 36 176 14 172 -8 C 150 4 130 20 116 32 Z", fill: "#FF8A3D", ...st },
       { kind: "path", d: "M 34 -8 C 42 -3 50 2 57 8 C 50 10 42 10 36 8 C 34 3 34 -3 34 -8 Z M 172 -8 C 164 -3 156 2 149 8 C 156 10 164 10 170 8 C 172 3 172 -3 172 -8 Z", fill: "#3A2E2A" },
       { kind: "path", d: "M 48 48 C 44 32 42 18 44 6 C 58 14 70 23 80 32 Z M 158 48 C 162 32 164 18 162 6 C 148 14 136 23 126 32 Z", fill: "#FFF4EA" },
-      { kind: "path", d: "M 52 40 l -3 -9 M 58 36 l -2 -10 M 64 34 l 0 -9 M 154 40 l -3 -9 M 148 36 l -2 -10 M 142 34 l 0 -9", fill: "none", stroke: "#E3D6CC", strokeWidth: 1.4 },
+      { kind: "path", d: "M 52 40 l -3 -9 M 58 36 l -2 -10 M 64 34 l 0 -9 M 154 40 l 3 -9 M 148 36 l 2 -10 M 142 34 l -0 -9", fill: "none", stroke: "#E3D6CC", strokeWidth: 1.4 },
       { kind: "path", d: "M 34 80 C 30 44 64 22 103 22 C 142 22 176 44 172 80 Q 165.9 81.2 163.2 75.4 Q 156.8 77.2 152.9 71.7 Q 146.3 74.0 141.4 68.8 Q 134.7 71.5 129.1 66.7 Q 122.3 69.9 116.2 65.4 Q 109.5 69.1 103.0 65.0 Q 96.5 69.1 89.8 65.4 Q 83.7 69.9 76.9 66.7 Q 71.3 71.5 64.6 68.8 Q 59.7 74.0 53.1 71.7 Q 49.2 77.2 42.8 75.4 Q 40.1 81.2 34.0 80.0 Z", fill: "#FF8A3D", ...st },
       { kind: "path", d: "M 90 26 C 96 40 100 50 103 58 C 106 50 110 40 116 26 C 110 30 106 34 103 38 C 100 34 96 30 90 26 Z", fill: "#FFF4EA" },
     ],
@@ -1432,7 +1435,7 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "path", d: "M 36 66 C 22 58 14 46 12 34 C 22 38 30 40 40 48 C 34 40 30 32 30 24 C 40 32 46 40 48 54 Z M 170 66 C 184 58 192 46 194 34 C 184 38 176 40 166 48 C 172 40 176 32 176 24 C 166 32 160 40 158 54 Z", fill: "#7A5CF0", ...st },
       { kind: "path", d: "M 66 34 C 58 18 50 4 36 -6 C 52 -4 66 6 80 26 Z M 140 34 C 148 18 156 4 170 -6 C 154 -4 140 6 126 26 Z", fill: "#FFC23D", ...st },
-      { kind: "path", d: "M 62 26 l 7 -4 M 55 16 l 6 -4 M 47 7 l 5 -4 M 144 26 l 7 -4 M 151 16 l 6 -4 M 159 7 l 5 -4", fill: "none", stroke: "#C98A12", strokeWidth: 1.6 },
+      { kind: "path", d: "M 62 26 l 7 -4 M 55 16 l 6 -4 M 47 7 l 5 -4 M 144 26 l -7 -4 M 151 16 l -6 -4 M 159 7 l -5 -4", fill: "none", stroke: "#C98A12", strokeWidth: 1.6 },
       { kind: "path", d: "M 34 80 C 30 44 64 22 103 22 C 142 22 176 44 172 80 Q 165.9 81.2 163.2 75.4 Q 156.8 77.2 152.9 71.7 Q 146.3 74.0 141.4 68.8 Q 134.7 71.5 129.1 66.7 Q 122.3 69.9 116.2 65.4 Q 109.5 69.1 103.0 65.0 Q 96.5 69.1 89.8 65.4 Q 83.7 69.9 76.9 66.7 Q 71.3 71.5 64.6 68.8 Q 59.7 74.0 53.1 71.7 Q 49.2 77.2 42.8 75.4 Q 40.1 81.2 34.0 80.0 Z", fill: "#8A6CFF", ...st },
       { kind: "path", d: "M 53.6 56.5 Q 62.0 54.0 62.7 46.8 M 62.7 46.8 Q 71.7 46.3 74.5 39.3 M 74.5 39.3 Q 83.4 41.0 88.2 34.6 M 88.2 34.6 Q 96.3 38.2 103.0 33.0 M 103.0 33.0 Q 109.7 38.2 117.8 34.6 M 117.8 34.6 Q 122.6 41.0 131.5 39.3 M 131.5 39.3 Q 134.3 46.3 143.3 46.8 M 143.3 46.8 Q 144.0 54.0 152.4 56.5 M 64.0 62.5 Q 72.8 60.3 74.1 53.2 M 74.1 53.2 Q 83.5 53.8 87.6 47.1 M 87.6 47.1 Q 96.3 50.4 103.0 45.0 M 103.0 45.0 Q 109.7 50.4 118.4 47.1 M 118.4 47.1 Q 122.5 53.8 131.9 53.2 M 131.9 53.2 Q 133.2 60.3 142.0 62.5 M 86.5 60.1 Q 96.4 62.7 103.0 57.0 M 103.0 57.0 Q 109.6 62.7 119.5 60.1", fill: "none", stroke: "#B7A4FF", strokeWidth: 1.4 },
     ],

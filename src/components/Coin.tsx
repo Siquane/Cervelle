@@ -1,5 +1,5 @@
 import Svg, { Circle, Path } from "react-native-svg";
-import { BRAIN, FOLDS } from "./mascot/geometry";
+import { BRAIN, FOLDS, MID_FOLD } from "./mascot/geometry";
 import { color } from "../theme/tokens";
 
 /** Under this size (px) only the middle fold is drawn: the others would blur. */
@@ -27,7 +27,7 @@ export function Coin({ size: px = 20 }: { size?: number }) {
         strokeLinejoin="round"
       />
       <Path
-        d={(detailed ? FOLDS : FOLDS.slice(0, 1)).join(" ")}
+        d={(detailed ? FOLDS : [MID_FOLD]).join(" ")}
         transform={`translate(50 50) scale(${scale}) translate(-104 -101)`}
         fill="none"
         stroke="#8E1F45"

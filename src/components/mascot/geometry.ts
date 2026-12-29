@@ -7,8 +7,10 @@ export const VIEWBOX = "-10 -24 220 214";
 export const BRAIN =
   "M 40 140 C 20 136 18 108 35 98 C 26 77 46 57 66 62 C 70 41 96 35 108 50 C 122 35 151 41 152 62 C 173 59 186 82 174 98 C 189 112 181 139 160 140 C 156 159 132 165 118 154 C 108 167 86 167 78 154 C 62 165 40 159 40 140 Z";
 
+/** Le pli du milieu : enlevé de Cervelle (il gênait entre les yeux), gardé pour la petite pièce. */
+export const MID_FOLD = "M 104 53 C 98 66 110 76 103 90";
+
 export const FOLDS = [
-  "M 104 53 C 98 66 110 76 103 90",
   "M 48 102 C 56 93 66 96 63 106",
   "M 156 98 C 148 90 138 94 141 104",
   "M 70 70 C 78 64 86 70 81 78",

@@ -120,22 +120,17 @@ export function mascotTree(accessories: string[] = [], mood: Mood = "happy", pre
         return it.fit ? [el("g", { transform: it.fit }, shapes)] : shapes;
       });
 
-  const brainFill = tint.gradient ? p.linear("brain", tint.gradient) : p.ball(tint.fill);
+  // Corps de Cervelle à plat (Anaïs : pas d'ombre 3D sur Cervelle) ; les objets gardent leur volume.
+  const brainFill = tint.gradient ? p.linear("brain", tint.gradient) : tint.fill;
   const edge = shade(tint.folds, -0.1);
-  const shine = p.glow("shine", "#FFFFFF", 0.85);
   const kids: El[] = [];
 
   if (opts.shadow !== false) kids.push(el("ellipse", { cx: 103, cy: 172, rx: 78, ry: 10, fill: p.glow("ground", "#3A1530", 0.28) }));
   kids.push(...layer("behind"));
   kids.push(el("path", { d: BRAIN, fill: brainFill, stroke: edge, strokeOpacity: 0.6, strokeWidth: 3, strokeLinejoin: "round" }));
-  // A gradient-coloured brain (gold, rainbow, galaxy) gets its volume from a light/shadow veil on top.
-  if (tint.gradient) kids.push(el("path", { d: BRAIN, fill: p.veil() }));
   for (const d of FOLDS) {
     kids.push(el("path", { d, fill: "none", stroke: tint.folds, strokeOpacity: 0.7, strokeWidth: 5, strokeLinecap: "round" }));
-    kids.push(el("path", { d, transform: "translate(-1.5,-2)", fill: "none", stroke: "#FFFFFF", strokeOpacity: 0.45, strokeWidth: 2, strokeLinecap: "round" }));
   }
-  kids.push(el("ellipse", { cx: 72, cy: 62, rx: 26, ry: 13, transform: "rotate(-25 72 62)", fill: shine }));
-  kids.push(el("ellipse", { cx: 136, cy: 58, rx: 14, ry: 7, transform: "rotate(15 136 58)", fill: shine, opacity: 0.7 }));
   if (tint.stars) for (const [cx, cy, r] of STARS) kids.push(el("circle", { cx, cy, r, fill: "#FFFFFF" }));
   kids.push(...layer("face"));
 

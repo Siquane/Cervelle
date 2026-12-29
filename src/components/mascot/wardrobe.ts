@@ -1030,9 +1030,9 @@ export const WARDROBE: Record<string, Item> = {
     // et de longues moustaches.
     shapes: [
       { kind: "path", d: "M 90 124 L 52 116 M 90 130 L 50 130 M 90 136 L 54 146 M 116 124 L 154 116 M 116 130 L 156 130 M 116 136 L 152 146", fill: "none", stroke: "#2A2150", strokeWidth: 2 },
-      { kind: "ellipse", cx: 94, cy: 134, rx: 12, ry: 10, fill: "#FFE6EE", ...st, strokeWidth: 3 },
-      { kind: "ellipse", cx: 112, cy: 134, rx: 12, ry: 10, fill: "#FFE6EE", ...st, strokeWidth: 3 },
-      { kind: "ellipse", cx: 103, cy: 141, rx: 6, ry: 4.5, fill: "#FFD1DF" },
+      { kind: "ellipse", cx: 94, cy: 136, rx: 13, ry: 12, fill: "#FFE6EE", ...st, strokeWidth: 3 },
+      { kind: "ellipse", cx: 112, cy: 136, rx: 13, ry: 12, fill: "#FFE6EE", ...st, strokeWidth: 3 },
+      { kind: "ellipse", cx: 103, cy: 144, rx: 7, ry: 5, fill: "#FFD1DF" },
       { kind: "path", d: "M 97 123 L 109 123 C 109 127 105 130 103 130 C 101 130 97 127 97 123 Z", fill: "#FF8FB1", ...st, strokeWidth: 2.5 },
       ...[[89, 131], [94, 137], [87, 137], [117, 131], [112, 137], [119, 137]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.2, fill: "#C98AA0" })),
       { kind: "path", d: "M 103 130 L 103 134", fill: "none", stroke: "#2A2150", strokeWidth: 1.6 },
@@ -1041,7 +1041,7 @@ export const WARDROBE: Record<string, Item> = {
   museau_chien: {
     // Museau de chiot : une truffe brune et une petite langue.
     shapes: [
-      { kind: "ellipse", cx: 102, cy: 128, rx: 18, ry: 12, fill: "#F5E2C8", ...st },
+      { kind: "ellipse", cx: 102, cy: 131, rx: 20, ry: 17, fill: "#F5E2C8", ...st },
       { kind: "path", d: "M 102 124 L 102 132 M 102 132 C 98 136 94 136 92 133 M 102 132 C 106 136 110 136 112 133", fill: "none", stroke: "#5A3A22", strokeWidth: 2 },
       { kind: "ellipse", cx: 102, cy: 120, rx: 8, ry: 5.5, fill: "#3E2716", ...st },
       { kind: "path", d: "M 98 135 C 98 142 106 142 106 135 Z", fill: "#FF5C8A", stroke: "#D63D6C", strokeWidth: 1.4 },
@@ -1054,9 +1054,9 @@ export const WARDROBE: Record<string, Item> = {
     // Museau de chat noir qui cache la bouche : joues noires, truffe rose, moustaches blanches.
     shapes: [
       { kind: "path", d: "M 90 124 L 52 116 M 90 130 L 50 130 M 90 136 L 54 146 M 116 124 L 154 116 M 116 130 L 156 130 M 116 136 L 152 146", fill: "none", stroke: "#FFFFFF", strokeWidth: 2.2 },
-      { kind: "ellipse", cx: 94, cy: 134, rx: 12, ry: 10, fill: "#34303F", ...st, strokeWidth: 3 },
-      { kind: "ellipse", cx: 112, cy: 134, rx: 12, ry: 10, fill: "#34303F", ...st, strokeWidth: 3 },
-      { kind: "ellipse", cx: 103, cy: 141, rx: 6, ry: 4.5, fill: "#26222F" },
+      { kind: "ellipse", cx: 94, cy: 136, rx: 13, ry: 12, fill: "#34303F", ...st, strokeWidth: 3 },
+      { kind: "ellipse", cx: 112, cy: 136, rx: 13, ry: 12, fill: "#34303F", ...st, strokeWidth: 3 },
+      { kind: "ellipse", cx: 103, cy: 144, rx: 7, ry: 5, fill: "#26222F" },
       { kind: "path", d: "M 97 123 L 109 123 C 109 127 105 130 103 130 C 101 130 97 127 97 123 Z", fill: "#FF8FB1", ...st, strokeWidth: 2.5 },
       ...[[89, 131], [94, 137], [87, 137], [117, 131], [112, 137], [119, 137]].map(([cx, cy]) => ({ kind: "circle" as const, cx, cy, r: 1.2, fill: "#5A5468" })),
       { kind: "path", d: "M 103 130 L 103 134", fill: "none", stroke: "#2A2150", strokeWidth: 1.6 },
@@ -1065,7 +1065,7 @@ export const WARDROBE: Record<string, Item> = {
   museau_chien_blanc: {
     // Museau de chien blanc : une truffe noire et une petite langue.
     shapes: [
-      { kind: "ellipse", cx: 102, cy: 128, rx: 18, ry: 12, fill: "#FFFDF8", ...st },
+      { kind: "ellipse", cx: 102, cy: 131, rx: 20, ry: 17, fill: "#FFFDF8", ...st },
       { kind: "path", d: "M 102 124 L 102 132 M 102 132 C 98 136 94 136 92 133 M 102 132 C 106 136 110 136 112 133", fill: "none", stroke: "#4A3F48", strokeWidth: 2 },
       { kind: "ellipse", cx: 102, cy: 120, rx: 8, ry: 5.5, fill: "#2A2430", ...st },
       { kind: "path", d: "M 98 135 C 98 142 106 142 106 135 Z", fill: "#FF5C8A", stroke: "#D63D6C", strokeWidth: 1.4 },

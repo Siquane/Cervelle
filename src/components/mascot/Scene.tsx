@@ -116,7 +116,8 @@ function Palm({ x, base, ht, lean, p }: { x: number; base: number; ht: number; l
   }).join(" ");
   // Fronds: angle from the top (0 = right), length, how much they droop.
   const fronds: [number, number, number][] = [
-    [-160, 0.62, 0.3], [-125, 0.5, 0.18], [-95, 0.38, 0.1], [-60, 0.52, 0.18], [-20, 0.64, 0.3], [170, 0.5, 0.42], [12, 0.5, 0.42],
+    [-170, 0.72, 0.38], [-150, 0.66, 0.26], [-128, 0.58, 0.16], [-108, 0.48, 0.1], [-88, 0.42, 0.06], [-68, 0.5, 0.1],
+    [-48, 0.6, 0.16], [-26, 0.68, 0.26], [-6, 0.72, 0.38], [160, 0.6, 0.5], [22, 0.6, 0.5], [140, 0.5, 0.62], [40, 0.5, 0.62],
   ];
   const leaf = ([deg, len, droop]: [number, number, number]) => {
     const a = (deg * Math.PI) / 180;
@@ -129,7 +130,7 @@ function Palm({ x, base, ht, lean, p }: { x: number; base: number; ht: number; l
       const u = 1 - t;
       return [u * u * tx + 2 * u * t * mx + t * t * ex, u * u * ty + 2 * u * t * my + t * t * ey];
     };
-    const W = ht * 0.085;
+    const W = ht * 0.1;
     const edge = (sgn: number) =>
       Array.from({ length: 13 }, (_, i) => {
         const t = i / 12;
@@ -203,7 +204,7 @@ function Art({ id, p }: { id: DecorId; p: Paints }) {
           <Circle cx={168} cy={28} r={16} fill={p.ball("#FFD45C")} stroke={shade("#FFD45C", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />
           <Rect x={0} y={78} width={200} height={26} fill={p.ball("#2C9BE0")} stroke={shade("#2C9BE0", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />
           <Path d="M 0 100 Q 100 90 200 100 L 200 140 L 0 140 Z" fill={p.ball("#F7DC94")} stroke={shade("#F7DC94", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />
-          <Palm x={24} base={106} ht={46} lean={8} p={p} />
+          <Palm x={32} base={108} ht={64} lean={8} p={p} />
         </>
       );
     case "foret":
@@ -254,7 +255,7 @@ function Art({ id, p }: { id: DecorId; p: Paints }) {
           <Circle cx={30} cy={26} r={14} fill={p.ball("#FFD45C")} stroke={shade("#FFD45C", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />
           <Rect x={0} y={70} width={200} height={70} fill={p.ball("#1E88C7")} stroke={shade("#1E88C7", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />
           <Ellipse cx={150} cy={104} rx={56} ry={18} fill={p.ball("#F7DC94")} stroke={shade("#F7DC94", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />
-          <Palm x={150} base={104} ht={44} lean={7} p={p} />
+          <Palm x={150} base={104} ht={58} lean={8} p={p} />
           <Rect x={168} y={94} width={22} height={14} rx={2} fill={p.ball("#A0652E")} stroke="#5A3519" strokeWidth={2} />
           <Rect x={168} y={90} width={22} height={6} rx={2} fill={p.ball("#C98F0E")} stroke="#5A3519" strokeWidth={2} />
           <Path d="M 30 96 L 40 96 L 36 104 L 22 104 Z" fill={p.ball("#8A5A2B")} stroke={shade("#8A5A2B", -0.45)} strokeOpacity={0.6} strokeWidth={1.5} strokeLinejoin="round" />

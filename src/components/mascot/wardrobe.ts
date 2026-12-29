@@ -27,8 +27,8 @@ export const WARDROBE: Record<string, Item> = {
   bandeau: {
     // Bandeau de sport en éponge : côtes du tissu, une bande blanche au milieu.
     shapes: [
-      { kind: "path", d: "M 44 74 C 80 52 128 52 164 74 L 160 88 C 126 68 82 68 48 88 Z", fill: "#E5484D", ...st },
-      { kind: "path", d: "M 48 80 C 82 60 126 60 160 80", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
+      { kind: "path", d: "M 32 86 C 70 52 140 52 179 86 L 176 100 C 138 68 70 68 35 100 Z", fill: "#E5484D", ...st },
+      { kind: "path", d: "M 35 93 C 72 60 138 60 177 93", fill: "none", stroke: "#C93A40", strokeWidth: 1.6 },
       { kind: "rect", x: 92, y: 58, width: 22, height: 16, rx: 4, fill: "#FFFFFF", ...st },
       { kind: "path", d: "M 97 66 C 100 62 104 70 109 64", fill: "none", stroke: "#E5484D", strokeWidth: 2.5 },
     ],
@@ -61,6 +61,7 @@ export const WARDROBE: Record<string, Item> = {
   antennes: {
     // Antennes à ressort : une petite base sur la tête, des boules qui brillent doucement.
     shapes: [
+      { kind: "path", d: "M 30 96 C 32 66 66 52 104 52 C 142 52 176 66 178 96 C 178 99 172 99 172 96 C 170 70 140 59 104 59 C 68 59 38 70 36 96 C 36 99 30 99 30 96 Z", fill: "#3A3170", ...st },
       { kind: "path", d: "M 84 48 C 80 30 72 18 64 8", fill: "none", stroke: INK, strokeWidth: 4 },
       { kind: "path", d: "M 122 48 C 126 30 134 18 142 8", fill: "none", stroke: INK, strokeWidth: 4 },
       { kind: "path", d: "M 80 36 l 6 -2 M 76 28 l 6 -3 M 126 34 l 6 2 M 130 25 l 6 3", fill: "none", stroke: "#2A2150", strokeWidth: 2 },
@@ -470,6 +471,7 @@ export const WARDROBE: Record<string, Item> = {
   bois_renne: {
     // Bois de renne en velours : des branches qui s'affinent, des stries plus foncées.
     shapes: [
+      { kind: "path", d: "M 30 96 C 32 66 66 52 104 52 C 142 52 176 66 178 96 C 178 99 172 99 172 96 C 170 70 140 59 104 59 C 68 59 38 70 36 96 C 36 99 30 99 30 96 Z", fill: "#7A4A1E", ...st },
       { kind: "path", d: "M 78 52 C 72 34 62 20 48 8 M 66 32 C 56 32 46 28 38 20 M 58 20 C 56 12 58 4 62 -4", fill: "none", stroke: INK, strokeWidth: 13 },
       { kind: "path", d: "M 128 52 C 134 34 144 20 158 8 M 140 32 C 150 32 160 28 168 20 M 148 20 C 150 12 148 4 144 -4", fill: "none", stroke: INK, strokeWidth: 13 },
       { kind: "path", d: "M 78 52 C 72 34 62 20 48 8 M 66 32 C 56 32 46 28 38 20 M 58 20 C 56 12 58 4 62 -4", fill: "none", stroke: "#A0652E", strokeWidth: 7 },
@@ -970,6 +972,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_chat: {
+    fit: "translate(105.6 0) scale(1.055 1) translate(-103 0)",
     // Oreilles de chat sur un bonnet doux en fourrure tigrée, bord festonné :
     // des oreilles arrondies tournées vers l'extérieur, l'intérieur rose et duveteux.
     shapes: [
@@ -984,6 +987,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_ours: {
+    fit: "translate(105.6 0) scale(1.12 1) translate(-103 0)",
     // Grandes oreilles d'ourson rondes sur un bonnet doux.
     shapes: [
       { kind: "circle", cx: 50, cy: 34, r: 24, fill: "#A0652E", ...st },

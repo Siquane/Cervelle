@@ -988,7 +988,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_ours: {
-    fit: "translate(105.75 0) scale(1.01 1) translate(-102.6 0)",
+    fit: "translate(105.6 0) scale(1.12 1) translate(-103 0)",
     // Grandes oreilles d'ourson rondes sur un bonnet doux.
     shapes: [
       { kind: "circle", cx: 50, cy: 34, r: 24, fill: "#A0652E", ...st },

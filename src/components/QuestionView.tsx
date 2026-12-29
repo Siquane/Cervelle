@@ -18,7 +18,8 @@ function Choice({ label, state, onPress, letter, tile }: { label: string; letter
     // Une grosse tuile (réponses courtes, 2 par ligne).
     return (
       <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: state !== "idle" }} onPress={onPress} disabled={!onPress} style={{ flex: 1, minHeight: 96, borderRadius: 22, borderWidth: 2, borderBottomWidth: 5, borderColor: border, backgroundColor: bg, alignItems: "center", justifyContent: "center", padding: space.md }}>
-        <T read v="h3" style={{ textAlign: "center" }}>
+        {/* Toute la largeur de la tuile : à sa largeur « juste », Android peut cacher le dernier mot (« je suis » devenait « je »). */}
+        <T read v="h3" style={{ alignSelf: "stretch", textAlign: "center" }}>
           {label}
         </T>
         {state === "right" ? <Ionicons name="checkmark-circle" size={24} color={color.green} style={{ position: "absolute", top: 8, right: 8 }} /> : state === "wrong" ? <Ionicons name="close-circle" size={24} color={color.red} style={{ position: "absolute", top: 8, right: 8 }} /> : null}
@@ -75,7 +76,7 @@ export function QuestionView({ q, onAnswer, locked, verdict, mode, frame }: { q:
       <View style={{ gap: space.lg }}>
         <Pressable accessibilityRole="button" accessibilityLabel={flipped ? "Réponse" : "Retourner la fiche"} onPress={() => setFlipped(true)} style={{ minHeight: 220, borderRadius: radius.lg, backgroundColor: flipped ? color.tealSoft : color.card, borderWidth: 2, borderBottomWidth: 6, borderColor: flipped ? color.teal : color.line, alignItems: "center", justifyContent: "center", padding: space.xl, gap: space.md }}>
           <T v="label">{flipped ? "Réponse" : "Question"}</T>
-          <T read v="h3" style={{ textAlign: "center" }}>
+          <T read v="h3" style={{ alignSelf: "stretch", textAlign: "center" }}>
             {flipped ? back ?? "Dis la réponse à voix haute, puis vérifie avec la correction." : q.prompt}
           </T>
           {!flipped ? <T v="small">Touche pour retourner</T> : null}

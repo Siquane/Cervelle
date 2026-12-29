@@ -483,6 +483,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   bonnet_lutin: {
+    fit: "translate(105.75 0) scale(1.07 1) translate(-103 0)",
     // Bonnet de lutin en feutre : la pointe qui se plie, une bordure rouge
     // découpée en pointes avec des grelots, un grelot doré au bout.
     shapes: [
@@ -670,7 +671,7 @@ export const WARDROBE: Record<string, Item> = {
     // Casque de vélo vu de face : coque blanche en éventail de nervures, aérations
     // sombres, bord bas creusé, deux sangles de chaque côté qui se rejoignent
     // en V sous l'oreille et se ferment sous le menton.
-    fit: "translate(0 -6)",
+    fit: "translate(105.75 -6) scale(0.985 1) translate(-103 0)",
     shapes: [
       { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 48.0 152 74.0 166 94.0 166 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 158.0 152 132.0 166 112.0 166", fill: "none", stroke: "#1F1A3D", strokeWidth: 4.6 },
       { kind: "path", d: "M 33.0 90 L 40.0 124 M 48.0 84 L 40.0 124 M 40.0 124 C 48.0 152 74.0 166 94.0 166 M 173.0 90 L 166.0 124 M 158.0 84 L 166.0 124 M 166.0 124 C 158.0 152 132.0 166 112.0 166", fill: "none", stroke: "#3C4258", strokeWidth: 2.8 },
@@ -756,7 +757,7 @@ export const WARDROBE: Record<string, Item> = {
 
   // Sciences
   lampe_frontale: {
-    fit: "translate(103 64) scale(1.22) translate(-103 -64)",
+    fit: "translate(105.75 64) scale(1.102 1.22) translate(-103.8 -64)",
     // Lampe frontale : une sangle élastique qui cache les bosses, un boîtier et son verre.
     shapes: [
       { kind: "path", d: "M 38 72 C 68 46 138 44 168 68 L 168 80 C 138 56 68 58 38 84 Z", fill: "#3A3170", ...st },
@@ -987,7 +988,7 @@ export const WARDROBE: Record<string, Item> = {
     ],
   },
   oreilles_ours: {
-    fit: "translate(105.6 0) scale(1.12 1) translate(-103 0)",
+    fit: "translate(105.75 0) scale(1.01 1) translate(-102.6 0)",
     // Grandes oreilles d'ourson rondes sur un bonnet doux.
     shapes: [
       { kind: "circle", cx: 50, cy: 34, r: 24, fill: "#A0652E", ...st },
@@ -1104,6 +1105,7 @@ export const WARDROBE: Record<string, Item> = {
 
   // Histoire et géo
   casque_romain: {
+    fit: "translate(105.75 0) scale(1.058 1) translate(-102.75 0)",
     // Casque de centurion : un grand panache rouge en éventail, une calotte de métal,
     // un bandeau de bronze riveté et deux couvre-joues.
     shapes: [
@@ -1252,9 +1254,9 @@ export const WARDROBE: Record<string, Item> = {
     // Bonnet de bain bien moulé : il couvre tout le haut de la tête, avec deux
     // rayures et des petits plis au bord.
     shapes: [
-      { kind: "path", d: "M 26 84 C 22 40 60 10 103 10 C 146 10 184 40 180 84 C 146 66 60 66 26 84 Z", fill: "#10B5A5", ...st },
-      { kind: "path", d: "M 36 62 C 66 40 140 40 170 62 M 46 44 C 72 26 134 26 160 44", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
-      { kind: "path", d: "M 44 74 l 2 -6 M 62 68 l 1 -6 M 144 68 l -1 -6 M 162 74 l -2 -6", fill: "none", stroke: "#0B8A7E", strokeWidth: 1.4 },
+      { kind: "path", d: "M 32 86 C 28 40 64 10 105.6 10 C 147 10 183 40 179 86 C 146 66 66 66 32 86 Z", fill: "#10B5A5", ...st },
+      { kind: "path", d: "M 40 62 C 70 40 142 40 172 62 M 50 44 C 76 26 136 26 162 44", fill: "none", stroke: "#0B8A7E", strokeWidth: 3 },
+      { kind: "path", d: "M 48 75 l 2 -6 M 66 69 l 1 -6 M 146 69 l -1 -6 M 164 75 l -2 -6", fill: "none", stroke: "#0B8A7E", strokeWidth: 1.4 },
     ],
   },
   masque_ski: {

@@ -29,18 +29,23 @@ export const EYES = [
   { cx: 122, cy: 100 },
 ];
 
+/** Objets portés sur les yeux : Cervelle a alors des yeux bleu clair (Anaïs), pour bien les voir. */
+export const LIGHT_EYES_ITEMS = ["masque", "masque_ski"];
+
 /**
  * One kawaii eye: a single dark oval, a violet glint at the bottom and three
  * white sparkles. `big` (mood « wow ») scales it up a little. Shared by the
  * app and the icon generator.
  */
-export function eyeShapes(e: { cx: number; cy: number }, big = false): Shape[] {
+export function eyeShapes(e: { cx: number; cy: number }, big = false, light = false): Shape[] {
   const k = big ? 1.15 : 1;
   const x = (d: number) => e.cx + d * k;
   const y = (d: number) => e.cy + d * k;
   return [
-    { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: INK },
-    { kind: "ellipse", cx: x(0), cy: y(7.5), rx: 7 * k, ry: 4.5 * k, fill: "#5B4FD6" },
+    light
+      ? { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: "#3FA4F0", stroke: INK, strokeWidth: 2 }
+      : { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: INK },
+    { kind: "ellipse", cx: x(0), cy: y(7.5), rx: 7 * k, ry: 4.5 * k, fill: light ? "#A8DCFF" : "#5B4FD6" },
     { kind: "ellipse", cx: x(2.8), cy: y(-4.5), rx: 4.8 * k, ry: 5.3 * k, fill: "#FFFFFF" },
     { kind: "circle", cx: x(-4.4), cy: y(3.8), r: 2 * k, fill: "#FFFFFF" },
     { kind: "circle", cx: x(4.4), cy: y(6.4), r: 1.2 * k, fill: "#FFFFFF" },

@@ -1044,7 +1044,7 @@ export const WARDROBE: Record<string, Item> = {
     // Museau de chat qui cache la bouche : deux joues rebondies, une truffe rose
     // et de longues moustaches.
     shapes: [
-      { kind: "path", d: "M 87.6 126.7 Q 70.3 123.9 54 117 Q 70.5 123.1 88.4 123.3 Z M 88 131.7 Q 70 133 52 130 Q 70 132.2 88 128.3 Z M 88.5 136.6 Q 72.8 142.4 56 144 Q 72.6 141.6 87.5 133.4 Z M 118.4 126.7 Q 135.7 123.9 152 117 Q 135.5 123.1 117.6 123.3 Z M 118 131.7 Q 136 133 154 130 Q 136 132.2 118 128.3 Z M 117.5 136.6 Q 133.2 142.4 150 144 Q 133.4 141.6 118.5 133.4 Z", fill: "#6E3558" },
+      { kind: "path", d: "M 87.6 126.7 Q 63 122.9 40 113 Q 63.2 122 88.4 123.3 Z M 88 131.8 Q 62 134 36 130 Q 62 133.1 88 128.2 Z M 88.6 136.7 Q 66.2 146.3 42 150 Q 66 145.4 87.4 133.3 Z M 118.4 126.7 Q 143 122.9 166 113 Q 142.8 122 117.6 123.3 Z M 118 131.8 Q 144 134 170 130 Q 144 133.1 118 128.2 Z M 117.4 136.7 Q 139.8 146.3 164 150 Q 140 145.4 118.6 133.3 Z", fill: "#6E3558" },
       { kind: "ellipse", cx: 94, cy: 136, rx: 13, ry: 12, fill: "#FFE6EE", stroke: "#B98AA0", strokeWidth: 2 },
       { kind: "ellipse", cx: 112, cy: 136, rx: 13, ry: 12, fill: "#FFE6EE", stroke: "#B98AA0", strokeWidth: 2 },
       { kind: "ellipse", cx: 103, cy: 144, rx: 7, ry: 5, fill: "#FFD1DF" },
@@ -1058,13 +1058,11 @@ export const WARDROBE: Record<string, Item> = {
     shapes: [
       { kind: "ellipse", cx: 82, cy: 101, rx: 11.5, ry: 14.5, fill: "#2F8FE8", stroke: "#1F1A3D", strokeWidth: 2 },
       { kind: "ellipse", cx: 82, cy: 104, rx: 7.5, ry: 8.5, fill: "#7CC8FF" },
-      { kind: "ellipse", cx: 82, cy: 101, rx: 3.2, ry: 9, fill: "#1F1A3D" },
       { kind: "circle", cx: 77.6, cy: 104.8, r: 1.8, fill: "#FFFFFF" },
       { kind: "ellipse", cx: 122, cy: 101, rx: 11.5, ry: 14.5, fill: "#2F8FE8", stroke: "#1F1A3D", strokeWidth: 2 },
       { kind: "ellipse", cx: 122, cy: 104, rx: 7.5, ry: 8.5, fill: "#7CC8FF" },
-      { kind: "ellipse", cx: 122, cy: 101, rx: 3.2, ry: 9, fill: "#1F1A3D" },
       { kind: "circle", cx: 117.6, cy: 104.8, r: 1.8, fill: "#FFFFFF" },
-      { kind: "path", d: "M 87.6 126.7 Q 70.3 123.9 54 117 Q 70.5 123.1 88.4 123.3 Z M 88 131.7 Q 70 133 52 130 Q 70 132.2 88 128.3 Z M 88.5 136.6 Q 72.8 142.4 56 144 Q 72.6 141.6 87.5 133.4 Z M 118.4 126.7 Q 135.7 123.9 152 117 Q 135.5 123.1 117.6 123.3 Z M 118 131.7 Q 136 133 154 130 Q 136 132.2 118 128.3 Z M 117.5 136.6 Q 133.2 142.4 150 144 Q 133.4 141.6 118.5 133.4 Z", fill: "#6E3558" },
+      { kind: "path", d: "M 87.6 126.7 Q 63 122.9 40 113 Q 63.2 122 88.4 123.3 Z M 88 131.8 Q 62 134 36 130 Q 62 133.1 88 128.2 Z M 88.6 136.7 Q 66.2 146.3 42 150 Q 66 145.4 87.4 133.3 Z M 118.4 126.7 Q 143 122.9 166 113 Q 142.8 122 117.6 123.3 Z M 118 131.8 Q 144 134 170 130 Q 144 133.1 118 128.2 Z M 117.4 136.7 Q 139.8 146.3 164 150 Q 140 145.4 118.6 133.3 Z", fill: "#6E3558" },
       { kind: "ellipse", cx: 94, cy: 136, rx: 13, ry: 12, fill: "#FFFDFB", stroke: "#B98AA0", strokeWidth: 2 },
       { kind: "ellipse", cx: 112, cy: 136, rx: 13, ry: 12, fill: "#FFFDFB", stroke: "#B98AA0", strokeWidth: 2 },
       { kind: "ellipse", cx: 103, cy: 144, rx: 7, ry: 5, fill: "#F4EEE8" },
@@ -1088,7 +1086,7 @@ export const WARDROBE: Record<string, Item> = {
   moustaches_chat_noir: {
     // Museau de chat noir qui cache la bouche : joues noires, truffe rose, moustaches blanches.
     shapes: [
-      { kind: "path", d: "M 87.6 126.7 Q 70.3 123.9 54 117 Q 70.5 123.1 88.4 123.3 Z M 88 131.7 Q 70 133 52 130 Q 70 132.2 88 128.3 Z M 88.5 136.6 Q 72.8 142.4 56 144 Q 72.6 141.6 87.5 133.4 Z M 118.4 126.7 Q 135.7 123.9 152 117 Q 135.5 123.1 117.6 123.3 Z M 118 131.7 Q 136 133 154 130 Q 136 132.2 118 128.3 Z M 117.5 136.6 Q 133.2 142.4 150 144 Q 133.4 141.6 118.5 133.4 Z", fill: "#FFFFFF" },
+      { kind: "path", d: "M 87.6 126.7 Q 63 122.9 40 113 Q 63.2 122 88.4 123.3 Z M 88 131.8 Q 62 134 36 130 Q 62 133.1 88 128.2 Z M 88.6 136.7 Q 66.2 146.3 42 150 Q 66 145.4 87.4 133.3 Z M 118.4 126.7 Q 143 122.9 166 113 Q 142.8 122 117.6 123.3 Z M 118 131.8 Q 144 134 170 130 Q 144 133.1 118 128.2 Z M 117.4 136.7 Q 139.8 146.3 164 150 Q 140 145.4 118.6 133.3 Z", fill: "#FFFFFF" },
       { kind: "ellipse", cx: 94, cy: 136, rx: 13, ry: 12, fill: "#34303F", stroke: "#4A4458", strokeWidth: 2 },
       { kind: "ellipse", cx: 112, cy: 136, rx: 13, ry: 12, fill: "#34303F", stroke: "#4A4458", strokeWidth: 2 },
       { kind: "ellipse", cx: 103, cy: 144, rx: 7, ry: 5, fill: "#26222F" },

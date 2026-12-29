@@ -116,8 +116,7 @@ function Palm({ x, base, ht, lean, p }: { x: number; base: number; ht: number; l
   }).join(" ");
   // Fronds: angle from the top (0 = right), length, how much they droop.
   const fronds: [number, number, number][] = [
-    [-170, 0.72, 0.38], [-150, 0.66, 0.26], [-128, 0.58, 0.16], [-108, 0.48, 0.1], [-88, 0.42, 0.06], [-68, 0.5, 0.1],
-    [-48, 0.6, 0.16], [-26, 0.68, 0.26], [-6, 0.72, 0.38], [160, 0.6, 0.5], [22, 0.6, 0.5], [140, 0.5, 0.62], [40, 0.5, 0.62],
+    [-165, 0.68, 0.34], [-135, 0.6, 0.2], [-105, 0.46, 0.1], [-75, 0.48, 0.1], [-45, 0.6, 0.2], [-15, 0.68, 0.34], [160, 0.56, 0.5], [20, 0.56, 0.5],
   ];
   const leaf = ([deg, len, droop]: [number, number, number]) => {
     const a = (deg * Math.PI) / 180;
@@ -130,7 +129,7 @@ function Palm({ x, base, ht, lean, p }: { x: number; base: number; ht: number; l
       const u = 1 - t;
       return [u * u * tx + 2 * u * t * mx + t * t * ex, u * u * ty + 2 * u * t * my + t * t * ey];
     };
-    const W = ht * 0.1;
+    const W = ht * 0.09;
     const edge = (sgn: number) =>
       Array.from({ length: 13 }, (_, i) => {
         const t = i / 12;

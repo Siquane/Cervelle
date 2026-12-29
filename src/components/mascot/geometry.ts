@@ -41,7 +41,7 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false, light = fa
   const k = big ? 1.15 : 1;
   const x = (d: number) => e.cx + d * k;
   const y = (d: number) => e.cy + d * k;
-  // Yeux bleu clair (peau galaxie, masques) : yeux de chat en amande.
+  // Yeux bleu clair (peau galaxie, masques, chat blanc) : pupille de chat en amande.
   if (light) return lightEyeShapes(x(0), y(0), k);
   return [
     { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: INK },
@@ -52,21 +52,20 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false, light = fa
   ];
 }
 
-/** Les yeux de chat en amande choisis par Anaïs (« comme quand ils chassent ») :
- * bleu ciel cerclé d'encre, coin extérieur relevé, bas plus clair, petite étoile blanche. */
-export function lightEyeShapes(cx: number, cy: number, size = 1): Shape[] {
-  const k = size * 1.12;
-  const s = cx < 102 ? -1 : 1; // côté du coin extérieur
-  const X = (d: number) => (cx + s * d * k).toFixed(2);
+/** Les yeux de chat choisis par Anaïs : ovale bleu ciel cerclé d'encre, bas plus
+ * clair, pupille en amande verticale (« comme quand ils chassent »), petite étoile. */
+export function lightEyeShapes(cx: number, cy: number, k = 1): Shape[] {
+  const X = (d: number) => (cx + d * k).toFixed(2);
   const Y = (d: number) => (cy + d * k).toFixed(2);
   const star = Array.from({ length: 8 }, (_, i) => {
     const a = (i * Math.PI) / 4 - Math.PI / 2;
-    const r = (i % 2 ? 1.6 : 4.4) * k;
-    return `${(cx + 2.5 * k + r * Math.cos(a)).toFixed(2)} ${(cy - 1 * k + r * Math.sin(a)).toFixed(2)}`;
+    const r = (i % 2 ? 1.3 : 3.6) * k;
+    return `${(cx + 5.2 * k + r * Math.cos(a)).toFixed(2)} ${(cy - 5 * k + r * Math.sin(a)).toFixed(2)}`;
   });
   return [
-    { kind: "path", d: `M ${X(-13)} ${Y(4)} Q ${X(-3)} ${Y(-12)} ${X(14)} ${Y(-5)} Q ${X(5)} ${Y(14)} ${X(-13)} ${Y(4)} Z`, fill: "#5FBDFA", stroke: INK, strokeWidth: 2.4 },
-    { kind: "path", d: `M ${X(-8)} ${Y(6)} Q ${X(1)} ${Y(2)} ${X(8)} ${Y(2)} Q ${X(3)} ${Y(9.5)} ${X(-8)} ${Y(6)} Z`, fill: "#A9DFFF" },
+    { kind: "ellipse", cx, cy: cy + k, rx: 11.5 * k, ry: 14.5 * k, fill: "#5FBDFA", stroke: INK, strokeWidth: 2.4 },
+    { kind: "ellipse", cx, cy: cy + 8 * k, rx: 8 * k, ry: 4.8 * k, fill: "#A9DFFF" },
+    { kind: "path", d: `M ${X(0)} ${Y(-11)} Q ${X(7.5)} ${Y(1)} ${X(0)} ${Y(13)} Q ${X(-7.5)} ${Y(1)} ${X(0)} ${Y(-11)} Z`, fill: INK },
     { kind: "path", d: `M ${star.join(" L ")} Z`, fill: "#FFFFFF" },
   ];
 }

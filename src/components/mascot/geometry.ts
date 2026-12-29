@@ -30,7 +30,7 @@ export const EYES = [
 ];
 
 /** Objets portés sur les yeux : Cervelle a alors des yeux bleu clair (Anaïs), pour bien les voir. */
-export const LIGHT_EYES_ITEMS = ["masque", "masque_ski"];
+export const LIGHT_EYES_ITEMS = ["masque", "masque_ski", "moustaches_chat_blanc"];
 
 /**
  * One kawaii eye: a single dark oval, a violet glint at the bottom and three
@@ -41,13 +41,33 @@ export function eyeShapes(e: { cx: number; cy: number }, big = false, light = fa
   const k = big ? 1.15 : 1;
   const x = (d: number) => e.cx + d * k;
   const y = (d: number) => e.cy + d * k;
+  // Yeux bleu clair (peau galaxie, masques) : yeux de chat en amande.
+  if (light) return lightEyeShapes(x(0), y(0), k);
   return [
-    { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: light ? "#1B3F8F" : INK },
-    ...(light ? [{ kind: "ellipse" as const, cx: x(0), cy: y(1.5), rx: 7.6 * k, ry: 10.4 * k, fill: "#4AAEF5" }] : []),
-    { kind: "ellipse", cx: x(0), cy: y(7.5), rx: 7 * k, ry: 4.5 * k, fill: light ? "#B5E2FF" : "#5B4FD6" },
+    { kind: "ellipse", cx: x(0), cy: y(1), rx: 11 * k, ry: 14 * k, fill: INK },
+    { kind: "ellipse", cx: x(0), cy: y(7.5), rx: 7 * k, ry: 4.5 * k, fill: "#5B4FD6" },
     { kind: "ellipse", cx: x(2.8), cy: y(-4.5), rx: 4.8 * k, ry: 5.3 * k, fill: "#FFFFFF" },
     { kind: "circle", cx: x(-4.4), cy: y(3.8), r: 2 * k, fill: "#FFFFFF" },
     { kind: "circle", cx: x(4.4), cy: y(6.4), r: 1.2 * k, fill: "#FFFFFF" },
+  ];
+}
+
+/** Les yeux de chat en amande choisis par Anaïs (« comme quand ils chassent ») :
+ * bleu ciel cerclé d'encre, coin extérieur relevé, bas plus clair, petite étoile blanche. */
+export function lightEyeShapes(cx: number, cy: number, size = 1): Shape[] {
+  const k = size * 1.12;
+  const s = cx < 102 ? -1 : 1; // côté du coin extérieur
+  const X = (d: number) => (cx + s * d * k).toFixed(2);
+  const Y = (d: number) => (cy + d * k).toFixed(2);
+  const star = Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4 - Math.PI / 2;
+    const r = (i % 2 ? 1.6 : 4.4) * k;
+    return `${(cx + 2.5 * k + r * Math.cos(a)).toFixed(2)} ${(cy - 1 * k + r * Math.sin(a)).toFixed(2)}`;
+  });
+  return [
+    { kind: "path", d: `M ${X(-13)} ${Y(4)} Q ${X(-3)} ${Y(-12)} ${X(14)} ${Y(-5)} Q ${X(5)} ${Y(14)} ${X(-13)} ${Y(4)} Z`, fill: "#5FBDFA", stroke: INK, strokeWidth: 2.4 },
+    { kind: "path", d: `M ${X(-8)} ${Y(6)} Q ${X(1)} ${Y(2)} ${X(8)} ${Y(2)} Q ${X(3)} ${Y(9.5)} ${X(-8)} ${Y(6)} Z`, fill: "#A9DFFF" },
+    { kind: "path", d: `M ${star.join(" L ")} Z`, fill: "#FFFFFF" },
   ];
 }
 
